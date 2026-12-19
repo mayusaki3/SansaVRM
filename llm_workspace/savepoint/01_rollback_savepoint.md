@@ -1,4 +1,8 @@
+[作業記録](./) > rollback savepoint
+
 # rollback savepoint
+
+> **2026-12-19 方針更新:** この文書は過去の復元検討記録として保持する。現在は Git の巻き戻しを前提とせず、現行 develop を基準に目標機能範囲から既存仕様を再構成する。下記の戻し候補や手順を現行の実行指示として扱わない。最新の作業方針・対象範囲は [コンテンツ先行再構成 WORK](05_content_first_reconstruction_work.md) を参照する。
 
 ## 1. 目的
 
@@ -147,3 +151,7 @@ feedback != canonical invariant
 現在の状態は reconstruction completion ではなく、exploration-heavy reconstruction candidate である。
 
 そのため、reconstruction freeze 後に discovery review を行い、採用する内容のみ requirement/spec addition として再投入する。
+ 
+---
+
+[作業記録](./) > rollback savepoint
