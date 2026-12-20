@@ -5,10 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
+- 更新日: 2026-12-20
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様の棚卸し。正式仕様・スキーマ・プログラム・テストの変更は未実施。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、既存デモ照合・要件整理中。正式仕様・スキーマ・プログラム・テストの変更は未実施。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -66,15 +67,49 @@
 - ISSUE-05 移行途上の文書: 旧共通仕様と Layer 別文書が併存する。5001_JSONスキーマ仕様は明示的に dry-run placeholder であり、旧 04_JSONスキーマ仕様からの全文移行が未実施。移行先だけを参照し、旧文書の記述を落とさない。正式仕様セットも旧パスを列挙する暫定基準であり、両方の内容と migration 情報を参照する。
 - 補足: schemas/extension-layer.schema.json の layers と glTF 拡張仕様 §15 の extension_layers は表現が異なる。Property の constraints / metadata の仕様記述と schemas/defs.schema.json の Property にも差がある。Phase 1A に関わる範囲をまず整理し、他の不整合は別途扱う。
 
-### 4.3 設計判断待ち（未承認）
+### 4.3 ISSUE-01 設計方針確定（2026-12-20）
 
-ISSUE-01 の解消案:
+ユーザーは C 案を採用した。以下は比較した案の記録:
 
 - A: 汎用 Property を正本とし、剛体・コライダー専用構造を参照または派生表現にする。
 - B: 既知の物理データは専用構造だけを正本とし、物理用途の Property を使用しない。
-- C（推奨）: 既知の構造化物理データを Physics Extension の専用構造で一元管理し、Property は汎用・追加属性として残す。標準の物理値を Property と専用構造に重複して正本格納しない。Module や Slot との意味的参照、Property ベースの既存用途、Adapter 向け派生出力を整理する。エンジン固有属性は現行 Preservation / Adapter Extension の責任を維持する。
+- C（採用）: 既知の構造化物理データを Physics Extension の専用構造で一元管理し、Property は汎用・追加属性として残す。標準の物理値を Property と専用構造に重複して正本格納しない。Module や Slot との意味的参照、Property ベースの既存用途、Adapter 向け派生出力を整理する。エンジン固有属性は現行 Preservation / Adapter Extension の責任を維持する。
 
-C案は既存の専用データモデルを再利用しつつ、既存 Property の拡張性と将来の制御・変換用途を保持できる。採用時は要件・仕様の整合性判断として扱い、未承認の形式変更を単なる再構成に混入させない。フィールド名、参照方向、状態から物理値を変更する方法は未確定。
+C案は既存の専用データモデルを再利用しつつ、既存 Property の拡張性と将来の制御・変換用途を保持できる。採用を要件・仕様の整合性判断として記録する。正式仕様への反映は後続工程で行い、未承認の形式変更を単なる再構成に混入させない。フィールド名、参照方向、状態から物理値を変更する方法は未確定。
+
+### 4.4 既存 SansaXR デモとの照合（2026-12-20）
+
+照合対象: [SansaXR develop のコミット 3b57f7c4a4443616089383c0aa019e9c38123290](https://github.com/mayusaki3/SansaXR/tree/3b57f7c4a4443616089383c0aa019e9c38123290)。
+
+- [Godot main.tscn](https://github.com/mayusaki3/SansaXR/blob/3b57f7c4a4443616089383c0aa019e9c38123290/demo/demo1/godot/sansa-xr-demo-1-godot/main.tscn) を取得した。
+  - Floor: BoxMesh の size は (10, 0.1, 10)。床のワールド配置は y=-0.05。
+  - FrontCube / LeftCube / RightCube: 3 インスタンスが同じ BoxMesh (0.5, 0.5, 0.5) を参照する。配置はそれぞれ別。
+  - LeftHandMarker / RightHandMarker: BoxMesh (0.08, 0.08, 0.15)。コントローラーを可視化するものであり、検証ルーム用オブジェクトとは区別する。
+  - Floor と各 Cube は MeshInstance3D であり、保存されたシーン内には RigidBody3D / StaticBody3D / CollisionShape3D や物理値の設定がない。main.gd も XR 初期化処理のみである。したがってこのシーンを根拠に衝突や剛体属性を確定しない。
+  - 寸法はシーン記載の数値。SansaVRM の座標・単位へのマッピングは後続設計で確定する。配置座標は照合根拠のみであり、SansaVRM コンテンツの定義に取り込まない。
+- [Demo1 比較要求仕様 SXR-D1-REQ-006 / UGC 関連](https://github.com/mayusaki3/SansaXR/blob/3b57f7c4a4443616089383c0aa019e9c38123290/docs/ja-JP/仕様/10_Demo/01_Demo1_O3DE_Godot比較要求仕様.md) は床、位置を判断可能な Grid 相当、複数固定 Object、照明を比較用ワールド最低構成とする。UGC の正本はエンジン固有 Scene / Prefab に固定しない。
+- [Demo1 基本設計](https://github.com/mayusaki3/SansaXR/blob/3b57f7c4a4443616089383c0aa019e9c38123290/docs/ja-JP/仕様/10_Demo/02_Demo1基本設計.md) は Content ID で事前配置 asset を参照する方式も許容する。Content ID の配布・ワールド参照は SansaXR 側の設計事項である。
+- [O3DE 検証環境構築手順 §8](https://github.com/mayusaki3/SansaXR/blob/3b57f7c4a4443616089383c0aa019e9c38123290/docs/ja-JP/マニュアル/開発向け/10_Demo/01_Demo1_O3DE検証環境構築手順.md) は最小 level に Floor、照明、HMD、左右コントローラー表示を置くことを記載する。develop の再帰ツリーには O3DE 実シーン／Prefab およびテーブルの実データを確認できなかった。
+- 現在ユーザーが利用中の Godot / O3DE テストルームが、この GitHub 登録済み Godot シーンと同一時点の内容であるかは未確認。両実シーンに基づく寸法・外観・物理の共通化は未完了。
+
+### 4.5 Phase 1A 要件整理案（未承認の新仕様は含めない）
+
+以下の番号は WORK 内の照合用仮番号であり、正式要求 ID ではない。§3 の決定と既存定義を実用単位に整理したもの。具体的なフィールド構造、数値、格納方式の追加は個別の不足整理・承認を経て確定する。
+
+- OBJ-01 識別と構成: 各再利用可能なオブジェクトを独立した Model として定義でき、Module、基本メタデータ、ID、Property を関連付けられること。複数配置で同一オブジェクト定義を再利用できること。既存 Model / Module / Property を活用し、Module の分割は制作者が決める。
+- OBJ-02 外観形状: 床、キューブ、テーブル等の形状をメッシュとして保持し、必要に応じて複数 Mesh / Primitive を関連付けられること。既存 Geometry Extension の mesh / primitive 構造を活用し、Module と Geometry の参照ルールを補完する。
+- OBJ-03 オブジェクト内座標: Node 階層、ローカル変換、座標系・単位をエンジンに依存せず解釈できること。オブジェクトの原点とモデル内配置を保持する。ワールド上のインスタンス位置、回転等は SansaXR 責任とする。Core Semantic の Transform Semantic を活用し、具体的データと変換ルールを補完する。
+- OBJ-04 外観材質: オブジェクトの基本的な Material / Texture を保持し、Mesh / Primitive と対応付けられること。既存 Material Slot と glTF 標準表現を利用する方向で具体化する。エンジン固有のシェーダー等は範囲外。
+- OBJ-05 基本物理: 物理を必要としない Module を許容する。必要な場合は 0 個以上の Rigid Body と各 Body の Collider 群を定義でき、§3 の対応 Shape、Body Type、質量、重心、慣性、摩擦、反発を解釈できること。Physics Extension を正本とし標準値を Property と二重管理しない（C 案）。既定値・自動算出方法、参照、形状寸法は未確定。
+- OBJ-06 交換・検証: 既存 glTF 拡張 Format を活用して共通データを作成でき、対応 Schema で構造を検証できること。標準 glTF で表現できる要素の重複格納は避け、SansaVRM 固有構造の格納規則を整備する。意味・参照検証や Core API の実装は Phase 1B。
+- OBJ-07 先行利用: SansaXR 側で同一のオブジェクト定義を参照して両エンジンで使用できること。技術検証の権利情報はテストデータ扱いとし、ネットワーク同期、ワールド構成、描画実装、エンジン固有物理は SansaVRM の今回の対象外。
+
+先行検証データ候補（未作成）:
+
+- Floor と Cube: 登録済み Godot シーンで定義される寸法を照合基準とする。同一 Cube 定義を複数配置する利用例と、描画のみのオブジェクト定義を確認できる。ワールド位置は含めない。
+- Table: ユーザーが示した対象として保持。最新の実オブジェクトの形状・寸法・材質・物理設定を参照して作成する。任意の寸法やモジュール分割を新たに決定しない。
+- 基本物理: 登録済み Godot シーンには明示された物理がないため、物理ありの既存シーンの確認を優先する。既存値がない場合は仕様に従った別の検証用サンプルとして明示し、現行ルームの仕様と混同しない。
+- 完了判定: 取得可能な現行オブジェクト定義の外観・モデル内構成・物理属性（定義がある場合）を共通 Format で表現できること。両エンジン上の表示と挙動は SansaXR 側で検証する。物理演算の数値完全一致は要求しない。
 
 ## 5. 保持する追加タスク
 
@@ -82,12 +117,12 @@ C案は既存の専用データモデルを再利用しつつ、既存 Property 
 - ISO/IEC 24216-1: [検討記録](03_ISO_IEC_24216-1_review.md) の ISO-001〜003 の確定方針を維持。規格本文入手まで詳細設計保留。
 - MuJoCo Adapter: [申し送り](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_handoff.md)、[回答](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_response.md) を保持。後者では draft schema 作成可・正本ではないと整理されている。Adapter 入力 JSON、schema、Extension Property、更新候補、diagnostics / conversion_report、CLI / export API の正本整理は後続対象。Adapter 入力 JSON はコンテンツの交換 Format とは区別する。
 - Studio AI: [回答](../../traces/cross_project_handoffs/sansavrm_studio_ai_response.md)、[分析](../../traces/cross_project_handoffs/sansavrm_studio_ai_feedback_analysis.md)、[追加フィードバック](../../traces/cross_project_handoffs/sansavrm_studio_ai_governance_feedback.md) を保持。layered asset structure、authoring / distribution / export state separation、reversible / irreversible export、preservation / validation / export への責務分離等の後続検討を消失させない。正式仕様化・採否の状態を別途確認する。
-- SansaXR: §2〜§3 の先行利用対象。本記録時点で Godot / O3DE の実データ・寸法・物理特性は未照合である。既存ルームを参照し、新しいルームを先に設計しない。
+- SansaXR: §2〜§3 の先行利用対象。§4.4 のとおり登録済み Godot シーンを確認済み。最新の両デモの実データ照合は未完了。既存ルームを参照し、新しいルームを先に設計しない。
 
 ## 6. 次工程
 
-1. ISSUE-01 の設計方針を確定する（本記録時点で未承認）。
-2. Phase 1A の既存仕様と不足項目を区別した要件一覧を作成し、既存テストルームのオブジェクト実データと照合する。新規要件候補の採否を別途判断する。
+1. ISSUE-01 の設計方針確定（C 案、完了）。
+2. Phase 1A の要件一覧案を整理（§4.5、完了）。最新の既存テストルーム実データと照合し、要件一覧を確認・確定する。新規要件候補の採否は別途判断する。
 3. 承認後、オブジェクト定義の論理構造、glTF 格納、JSON Schema、番号付き検証ケースを順に整理する。物理値の既定値・算出は実際のオブジェクト構成を基にまとめて設計する。
 4. 仕様に沿った床・テーブル・キューブ等のコンテンツを作成し、SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
