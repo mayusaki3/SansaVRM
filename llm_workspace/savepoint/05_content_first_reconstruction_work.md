@@ -5,11 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
-- 更新日: 2026-12-21
+- 更新日: 2026-12-22
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造案の確認待ち。正式仕様・スキーマ・プログラム・テストの変更は未実施。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細案の確認待ち。正式仕様・スキーマ・プログラム・テストの変更は未実施。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -111,9 +111,9 @@ C案は既存の専用データモデルを再利用しつつ、既存 Property 
 - 基本物理: 登録済み Godot シーンには明示された物理がないため、物理ありの既存シーンの確認を優先する。既存値がない場合は仕様に従った別の検証用サンプルとして明示し、現行ルームの仕様と混同しない。
 - 完了判定: 取得可能な現行オブジェクト定義の外観・モデル内構成・物理属性（定義がある場合）を共通 Format で表現できること。両エンジン上の表示と挙動は SansaXR 側で検証する。物理演算の数値完全一致は要求しない。
 
-### 4.6 Phase 1A 論理データ構造案（2026-12-21、未確定）
+### 4.6 Phase 1A 論理データ構造（2026-12-21 提案、2026-12-22 C 案採用）
 
-基準: [SansaVRM develop 4c2430cf3f1a59a848a8ef2f7168f1b2287daf99](https://github.com/mayusaki3/SansaVRM/tree/4c2430cf3f1a59a848a8ef2f7168f1b2287daf99)。本節は OBJ-01〜07 に対する設計候補であり、正式仕様への反映は未実施。構造名・参照名は論理上の説明用であり、JSON フィールド名の確定ではない。
+基準: [SansaVRM develop 4c2430cf3f1a59a848a8ef2f7168f1b2287daf99](https://github.com/mayusaki3/SansaVRM/tree/4c2430cf3f1a59a848a8ef2f7168f1b2287daf99)。ユーザーの C 案選択により論理構造の方針を確定した。正式仕様への反映は未実施。§4.6.3 の具体的な数値・算出・解釈規則は §4.7 の詳細案として確認する。構造名・参照名は論理上の説明用であり、JSON フィールド名の確定ではない。
 
 #### 4.6.1 既存構造から残すもの
 
@@ -168,14 +168,87 @@ glTF 座標系・Node 変換の参照: [Khronos glTF 2.0 Specification](https://
 - 既存の [変換仕様 §glTF変換](../../docs/ja-JP/02_仕様/01_共通/07_変換仕様.md) は glTF node を Module、node.children を Connection に直接マッピングする。SansaVRM が明示した Module / Node / Connection を保持する場合には、これを強制すると制作者裁量や両構造の独立性を失う。
 - よって、C 案採用時の変更候補は、明示済み SansaVRM 構造の読み込みではその定義を優先し、SansaVRM 拡張を持たない glTF の import 時に限って Node から Module を生成する従来方式を一つの変換方針として扱うこと。変換時の自動生成規則自体は後続で確定する。
 - 物理・制御メタモデルの Property 正本記述は ISSUE-01 で承認済みの専用構造優先方針に合わせる。
-- Node 実体、Module / Body との参照、形状寸法、物理材質等の不足仕様を補完する必要がある。単なる文書並び替えとは区別し、今回の論理構造案の承認後に具体化する。
+- Node 実体、Module / Body との参照、形状寸法、物理材質等の不足仕様を補完する必要がある。単なる文書並び替えとは区別し、承認済みの論理構造方針を基に具体化する。
 - 旧共通文書・Layer 文書の内容とトレーサビリティを保持し、移行先だけで判断しない。未承認の削除・置換は行わない。
 
 比較した選択肢:
 
 - A: 従来変換仕様の Node と Module の一対一対応を全コンテンツに適用する。既決定の制作者裁量に合わない。
 - B: Node と Module を分けるが、Module ごとに独自の Node ツリーを持つ。共通ルートや複数 Module にまたがる階層の表現に追加の仕組みを要する。
-- C（推奨、確認待ち）: Model の共通 Node 階層と Module の論理構造を独立させ、ID 参照で関連付ける。Physics は Rigid Body の anchor と Collider で定義し、Module の分割に依存しない。既存 Geometry / Physics Container と Slot / Connection を再利用する。
+- C（採用）: Model の共通 Node 階層と Module の論理構造を独立させ、ID 参照で関連付ける。Physics は Rigid Body の anchor と Collider で定義し、Module の分割に依存しない。既存 Geometry / Physics Container と Slot / Connection を再利用する。
+
+### 4.7 Phase 1A 座標・基本形状・物理値の詳細案（2026-12-22、未承認）
+
+設計基準: [SansaVRM develop 9b693e7c8597a1b84c42f31f192ff8ceaadcbfef](https://github.com/mayusaki3/SansaVRM/tree/9b693e7c8597a1b84c42f31f192ff8ceaadcbfef)。§4.6 の方針を具体化する設計候補。対象は OBJ-02〜05。フィールド名は論理上の説明用。既存の Physics Extension §5〜8 を活用する。以下の数値・方式はユーザー承認前の提案であり、正式仕様やコードは変更していない。
+
+#### 4.7.1 座標・変換
+
+- 共通座標は右手系、+Y 上、正面を持つモデルは +Z 正面、長さ m、角度 rad、質量 kg、慣性 kg·m²。glTF の座標・長さ単位と一致させる提案。外部形式固有の座標情報は必要に応じ元情報として保持する。
+- Model 原点を基準とし、Node の transform は親 Node に対する相対変換（ルートなら Model 原点）。ローカル変換は TRS または glTF が表現可能な同等の行列。回転は単位 quaternion XYZW。親から子へ T×R×S の順序に従う変換を合成する。
+- Node の transform の省略時は translation=(0,0,0)、rotation=(0,0,0,1)、scale=(1,1,1) とする案。階層は循環を持たず、親 Node は 0 または 1。
+- Collider の局所 pose は Body 基準の translation と rotation。形状寸法は Body 基準で確定した実寸とし、描画 Mesh の Node scale を暗黙には継承しない。Collider に描画用 scale を別管理しない。
+- 物理基準 Node までの変換に非単位 scale、鏡映、せん断等がある場合、先行共通利用では座標・形状への明示的な焼き込みまたは別の正規化された物理基準 Node により剛体 pose と物理寸法を解決する。解決できない物理定義は診断対象とし、エンジン固有の自動解決に委ねない。描画だけの Node の scale を一律禁止しない。
+- ワールド内の位置・姿勢・インスタンス変換は今回の SansaVRM オブジェクト定義の対象外。
+
+#### 4.7.2 Collider の基本形状
+
+すべての primitive 寸法は有限の実数で m 単位。形状の局所原点は形状中心、Collider の局所 pose で Body からのずれと方向を指定する。
+
+- Box: x / y / z の全辺長（すべて正）。
+- Sphere: radius（正）。
+- Capsule: radius（正）、cylinder_length（半球を除いた円筒部の長さ、0 以上）。局所 +Y を軸とし、全長は cylinder_length + 2×radius。円筒部長 0 は球に相当する。
+- Cylinder: radius と全軸長 height（ともに正）。局所 +Y を軸とする。
+- Mesh: 既存 Mesh ID を参照し、その形状データを衝突形状として使用する。描画用と衝突専用のどちらも参照可能。Mesh の局所座標で定義された確定寸法を使用し、別 Node の描画変換を暗黙に取得しない。
+- Convex Mesh: 明示された凸衝突形状の Mesh ID を参照する。自動凸包生成・凸分解は先行定義に含めない。
+- 共通利用の基準: 非凸を含み得る mesh は static を先行基準とする。動的・kinematic な非凸メッシュのエンジン間実行可能性は保証せず、対象 Runtime で対応可否・近似を診断する。convex_mesh と primitive は basic rigid body の共通候補。既存の形状・Body Type の定義や保存対象を削除しない。
+
+#### 4.7.3 Body Type と値の解決
+
+- 物理なし: Rigid Body を持たず、表示形状だけを持つ。static と同一視しない。
+- static: 物理挙動によって位置を変えない。質量・重心・慣性を実行上の必須値としない。
+- kinematic: 外部指示による pose 変更を受ける。質量・重心・慣性をその移動のための必須値としない。
+- dynamic: 力や衝突に応じて物理挙動を行う。有限で正の質量、有限な重心、妥当な慣性を解決できること。
+- static / kinematic に物理量の原情報がある場合は保持可能。dynamic と同じ動作を意味しない。
+
+値の指定方針案:
+
+- mass: dynamic は制作者の明示した正の値を必須とする。質量を Collider 寸法だけから推定しない。材質密度なしで任意の全体質量を暗黙決定することを避ける。質量の密度指定による推定は承認済みの先行範囲に含めず、後続検討とする。
+- center_of_mass: 明示値または規定した自動算出。
+- inertia: 明示値または規定した自動算出。
+- friction: 有限で 0 以上、共通既定値 0.5（提案）。
+- restitution: 0〜1、共通既定値 0.0（提案）。
+- Physics Material は Collider から参照可能とし、未指定の場合は共通既定値を適用する。外観用 Material を物理材質として解釈しない。摩擦・反発の組合せ則やエンジン固有設定は今回の数値完全一致保証の対象としない。適用不能・近似は診断し、エンジン固有既定値への無通知置換はしない。
+- 明示値、規定された既定値、自動算出のどれを利用するかを解釈規則で区別する。null・欠落・自動指定の格納表現は次工程で確定する。未定義値や算出失敗を別の値に黙って置換しない。導出結果を別正本として重複編集しない。
+
+慣性の共通表現案:
+
+- Body のローカル座標軸と center_of_mass を基準にした 3×3 対称慣性テンソル。独立な 6 成分 (Ixx, Iyy, Izz, Ixy, Ixz, Iyz) を保持する。非対角成分は行列要素（例: Ixy = -∫xy dm、重心基準）とする。主軸形式を必要とする Adapter は変換する。
+- dynamic では有限、正の主慣性モーメントおよび物理的に妥当な三角不等式を検証する方向とする。数値許容誤差や丸めはテスト仕様とともに定義する。
+
+#### 4.7.4 自動算出（重要な設計判断、未承認）
+
+C 案を推奨する。算出は SansaVRM 共通処理（Phase 1B）で行うため、Phase 1A は入力と計算結果の意味を規定する。単純形状を含め、適用対象の Collider 寸法・局所 pose が解決済みであることが前提。
+
+- A: すべての衝突形状の実体積の和集合（Mesh も含む）を求めて正確な重心・慣性算出を試みる。複雑なメッシュの閉曲面判定・交差形状処理等が必要。
+- B: 単一の基本 primitive のみ自動算出し、複数 Collider や Mesh の剛体は明示値とする。
+- C（推奨）: 単一・複数の基本 primitive を、均質な独立した体積要素として自動算出できるようにする。複雑な Mesh を含む形状等は明示値を使用する。重複体積の厳密除去や Mesh の質量性質積分を先行範囲に含めない。
+
+C 案の計算定義:
+
+- 各 Collider の体積 V_i を primitive 寸法から求め、ユーザー指定の Body 全質量 M を、m_i = M × V_i / ΣV_i で配分する。すべての対象を共通密度と仮定する。質量の合計は常に M。
+- 各 Collider の重心 c_i をその局所 pose から Body 座標に変換し、全体重心 C = Σ(m_i × c_i) / M を得る。
+- 各 Collider の均質体の慣性テンソルを自身の形状中心基準で求め、局所回転により Body 座標軸へ変換する。平行軸の定理により全体重心へ移し、合計を Body の慣性テンソルとする。数式表現: I = Σ[R_i I_i R_i^T + m_i((d_i·d_i)E - d_i d_i^T)]、d_i = c_i - C、E は単位行列。
+- 重複する Collider は独立要素として加算する（重複部分が二重に寄与する）。これは実体積の和集合や物体の材質分布を厳密に表現する方式ではなく、決定的な近似として明記する。本案は overlap の判定処理を要件としない。正確な値が必要なら明示値を指定できる。
+- Mesh / Convex Mesh を含む場合、または算出可能な Collider がない場合は、自動算出を不適用とする。dynamic では必要な値の明示を要求する。元フォーマットに明示値があれば尊重する。メッシュの有無自体を禁止しない。
+- 自動慣性は上記の均質分布が示す重心と一致した重心を前提とする。任意に明示した重心と自動重心が異なるときは、妥当な慣性を制作者が明示する。明示慣性と自動重心の組合せは妥当な値として検証する。許容誤差は後続テスト設計で定義する。
+- 自動算出に用いる primitive の閉形式、演算順序、許容誤差、数値範囲、エラーケースはこの案の承認後に設計・テスト仕様化する。
+- 説明例（実デモ値ではない）: 一辺 0.5m、全質量 1kg、原点中心の単一 Box は自動重心 (0,0,0)、対角慣性 1/24 kg·m²、非対角 0。物理なしの登録済み Godot キューブにこの値を設定済みとは扱わない。
+
+関連情報源:
+- [Physics Extension Specification](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md) §5〜8 と [Geometry Rig Skinning Extension Specification](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md) §5〜6。
+- [Khronos glTF 2.0 Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) §3.4、§3.5（座標・単位・Node）。
+- [MuJoCo XML Reference](https://mujoco.readthedocs.io/en/3.6.0/XMLreference.html) body/inertial、geom/mass・density（明示された慣性と形状からの推定の参考。MuJoCo の規則を SansaVRM の正本として採用するわけではない）。
+- 旧 [MuJoCo連携仕様](../../docs/ja-JP/02_仕様/01_共通/09_MuJoCo連携仕様.md) に Property ベースの mass/inertia 記述があるため、ISSUE-01 の承認済み方針と整合を取る後続対象に含める。
 
 ## 5. 保持する追加タスク
 
@@ -189,7 +262,7 @@ glTF 座標系・Node 変換の参照: [Khronos glTF 2.0 Specification](https://
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
-3. 論理データ構造案（§4.6、確認待ち）を確定し、物理値・座標・形状の詳細、glTF 格納、JSON Schema、番号付き検証ケースを順に整理する。
+3. 論理データ構造（§4.6、C 案確定済み）。座標・基本形状・物理値の詳細案（§4.7）を確認・確定し、glTF 格納、JSON Schema、番号付き検証ケースを順に整理する。
 4. 最新の既存テストルーム実データを照合し、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
