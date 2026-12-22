@@ -89,7 +89,7 @@ SansaVRM は Geometry / Rig / Skinning を Core Semantic へ過剰に統合し�
 
 Geometry Extension は、モデルに含まれる形状情報を保持する。
 
-最低限以下を持つ。
+Phase 1A の格納形式では、標準 glTF が表現する実体を正本とし、Geometry は論理 ID・対応・追加意味情報を保持する。以下は一般構造であり、未使用の元形式情報を完成配布コンテンツに強制しない。
 
 ```text
 geometry_id
@@ -182,6 +182,12 @@ binding_target
 ```
 
 Material の shader / rendering 詳細は別仕様または Compatibility Extension 側で扱う。
+
+### 5.6 Phase 1A の共通形状
+
+Node から同一 Mesh を複数参照できる。Geometry は Model に属し、Module 分割と独立する。描画材質と Physics Material は区別する。描画用・衝突用 Mesh は実体を共有できるが、専用衝突 Mesh を描画 Node に結び付けない。Collider は参照 Mesh 全体を使用する。
+
+GLB の頂点・インデックス・属性・材質・テクスチャ・Node の変換を拡張領域に複製しない。標準 glTF の正本と論理 ID の対応には [glTF拡張仕様](../01_共通/03_glTF拡張仕様.md) の SansaVRM_geometry を用いる。既存 Rig / Skinning / Preservation の対象は維持する。
 
 ---
 

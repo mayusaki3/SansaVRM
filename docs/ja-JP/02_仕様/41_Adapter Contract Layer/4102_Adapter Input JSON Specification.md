@@ -61,7 +61,7 @@ SansaVRM Rust モジュールは、Adapter 入力用 JSON を出力する機能�
 
 ```powershell
 sansavrm export-adapter-input `
-  --input robot.sansavrm `
+  --input robot.svrm `
   --adapter sansavrm_mujoco_adapter `
   --output sansavrm_adapter_input.json
 ```
@@ -82,9 +82,9 @@ updated_extension_properties.json
 
 ```powershell
 sansavrm import-extension-properties `
-  --input robot.sansavrm `
+  --input robot.svrm `
   --extension-properties output/updated_extension_properties.json `
-  --output robot.updated.sansavrm
+  --output robot.updated.svrm
 ```
 
 ---

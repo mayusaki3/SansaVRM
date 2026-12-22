@@ -5,11 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
-- 更新日: 2026-12-22
+- 更新日: 2026-12-23
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案の確認待ち。正式仕様・スキーマ・プログラム・テストの変更は未実施。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。JSON Schema、番号付きテスト仕様、実コンテンツ、プログラムの変更は未実施。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -22,7 +22,7 @@
 - 全体の仕様構造整理を進めつつ、詳細は先行利用範囲から固める。通常の実装上の詳細は逐一選択肢化せず、設計の結果を示し、仕様の意味や他プロジェクトに影響する判断のみ確認する。
 - 本記録は [旧復元方針](01_rollback_savepoint.md) および [旧テストルーム共通化記録](04_SansaXR_test_room_commonization.md)、[旧タスク記録](04_SansaXR_test_room_task.md) の後続記録である。過去の記録は保持する。
 
-## 3. 先行機能範囲（会話での決定、正式仕様に未反映）
+## 3. 先行機能範囲（決定時点の記録、正式仕様への反映状況は §4.9）
 
 ### Phase 1A: オブジェクト定義・コンテンツ先行利用
 
@@ -250,7 +250,7 @@ C 案の計算定義:
 - [MuJoCo XML Reference](https://mujoco.readthedocs.io/en/3.6.0/XMLreference.html) body/inertial、geom/mass・density（明示された慣性と形状からの推定の参考。MuJoCo の規則を SansaVRM の正本として採用するわけではない）。
 - 旧 [MuJoCo連携仕様](../../docs/ja-JP/02_仕様/01_共通/09_MuJoCo連携仕様.md) に Property ベースの mass/inertia 記述があるため、ISSUE-01 の承認済み方針と整合を取る後続対象に含める。
 
-### 4.8 Phase 1A glTF 格納構造案（未承認）
+### 4.8 Phase 1A glTF 格納構造案（提案時点の記録、§4.9 で採用）
 
 基準: [SansaVRM develop ebb02ba560f7be7ae049ac501cc9671e22fce1f8](https://github.com/mayusaki3/SansaVRM/tree/ebb02ba560f7be7ae049ac501cc9671e22fce1f8)。OBJ-01〜07 および確定済み §4.6〜4.7 を glTF 2.0 にシリアライズする具体案。既存の glTF 拡張仕様 §2、4〜8、17 を優先して活用する。新しい暫定的なコンテンツ形式を設けない。以下の未承認のフィールド名・名前空間・ファイル拡張子・バージョン・解釈規則は詳細案であり、正式仕様・スキーマの変更はまだ行わない。
 
@@ -395,6 +395,28 @@ ID とインデックス:
 
 確認事項: この単一の格納案（標準 glTF の描画データ + ルート拡張の論理・物理データ、GLB 自己完結型、完全な SansaVRM と描画用派生の明確な区別）の採否。承認後にフィールド型、必須／任意、参照・意味検証、JSON Schema、番号付きテスト仕様の作成へ進む。
 
+### 4.9 Phase 1A 格納構造の採用・正式仕様への初回反映（2026-12-23）
+
+ユーザーの「推奨で進めて、拡張子は短いしたい」を受け、§4.8 の格納案を採用する。ただし提案時の .sansavrm は採用せず、短い .svrm を正式な配布コンテンツ拡張子とする（SansaVRM の略称）。内部は自己完結 GLB / glTF 2.0 のまま。スキーマ URI の既存 v1 と整合する format_version = "1.0" を初版の値として採用する。外部の登録・名前の一意性・各エンジンの直接対応を主張するものではない。
+
+既存 develop 10ac3e3ba9a8dde4f6d8fbb8e56f94cee4172586 の各対象ファイルを取得し、既存 doc_id / sec_id を維持したまま承認済み範囲の仕様の具体化・不整合修正を実施。正式仕様への反映先:
+
+- [03_glTF拡張仕様.md](../../docs/ja-JP/02_仕様/01_共通/03_glTF拡張仕様.md)
+- [02_メタモデル仕様.md](../../docs/ja-JP/02_仕様/01_共通/02_メタモデル仕様.md)
+- [15_Geometry Rig Skinning Extension Specification.md](../../docs/ja-JP/02_仕様/01_共通/15_Geometry%20Rig%20Skinning%20Extension%20Specification.md)
+- [3001_Geometry Rig Skinning Extension Specification.md](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md)
+- [3004_Physics Extension Specification.md](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md)
+- [18_Physics Extension Specification.md](../../docs/ja-JP/02_仕様/01_共通/18_Physics%20Extension%20Specification.md)
+- [4001_物理・制御メタモデル仕様.md](../../docs/ja-JP/02_仕様/40_Runtime%20Integration%20Layer/4001_物理・制御メタモデル仕様.md)
+- [08_物理・制御メタモデル仕様.md](../../docs/ja-JP/02_仕様/01_共通/08_物理・制御メタモデル仕様.md)
+- [5003_変換仕様.md](../../docs/ja-JP/02_仕様/50_Validation%20Layer/5003_変換仕様.md)
+- [07_変換仕様.md](../../docs/ja-JP/02_仕様/01_共通/07_変換仕様.md)
+- [4102_Adapter Input JSON Specification.md](../../docs/ja-JP/02_仕様/41_Adapter%20Contract%20Layer/4102_Adapter%20Input%20JSON%20Specification.md)
+
+Geometry / Physics の旧共通文書と Layer 文書は両方に同じ Phase 1A の内容を反映し、移行や削除はしない。詳細の参照先は Layer 文書とする。変換仕様については明示済み SansaVRM の構造を従来 glTF の自動生成から分離した。URDF / MuJoCo の個別マッピング、Validator / Core API、旧スキーマ仕様および実スキーマとの不整合、既存テストとの対応は後続対象。完全な仕様整理またはテスト完了を意味しない。
+
+既存 schema URI は実ファイル schemas/root.schema.json、model.schema.json、modules.schema.json で確認した。HLDocS は main の安定版 v0.6.1 の関連共通規定のみ参照した（develop v0.7.0 は評価版）。包括的な規約確認・適合性評価は引き続き保留する。新規 sec_id は testspec 工程で確定する。新規プログラム・テスト・データは作成していない。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
@@ -407,7 +429,7 @@ ID とインデックス:
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
-3. 論理データ構造（§4.6）と座標・基本形状・物理値（§4.7）は C 案確定済み。glTF 格納案（§4.8）の確認・確定後、正式仕様の整理、JSON Schema、番号付き検証ケースを順に進める。
+3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。次は Phase 1A の JSONスキーマ仕様と実スキーマの整合設計（型、必須／任意、参照・意味検証と既存 rights テストデータの扱い）、残る仕様上の関連不整合を確認し、番号付き検証ケースを作成する。
 4. 最新の既存テストルーム実データを照合し、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元

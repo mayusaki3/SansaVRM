@@ -33,6 +33,15 @@ glTF を物理表現基盤とする外部交換表現へ
 - 部分シリアライズを許容する
 - VRM / URDF / custom 由来情報は Extension Layer に保持する
 
+### 2.1 コンテンツ交換ファイル（Phase 1A）
+
+- 配布・他リポジトリ間の受け渡し用の拡張子は `.svrm` とし、内部形式は glTF 2.0 の GLB とする。独自バイナリヘッダ等は追加しない。
+- GLB 内に形状バッファと必要な画像を内包し、外部ファイルまたは外部 URL に依存しない自己完結型とする。
+- 1 ファイルに 1 Model を格納する。複数 Module を許容する。default scene は当該 Model 自身の Node 群であり、ワールド内のインスタンス配置は含めない。
+- `.gltf` と関連ファイルの構成は編集・検証用途に利用できる。`.glb` と同じ内部表現を使用するが、拡張子だけでは SansaVRM としての適合性を判定しない。内容、glTF のバージョン、独自 format_version、必須拡張を確認する。
+- glTF 標準の scene / nodes / meshes / materials / textures / images / samplers / accessors / bufferViews / buffers は標準領域を正本とする。特に Node の階層、ローカル変換、Mesh 参照、実体の頂点・材質値を SansaVRM 拡張に複製しない。
+- [glTF 2.0 Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) を GLB と標準表現の根拠とする。
+
 ---
 
 ## 3. 適用範囲
@@ -41,6 +50,8 @@ glTF を物理表現基盤とする外部交換表現へ
 
 - Model
 - Module
+- Node / Geometry
+- Physics
 - Slot
 - State
 - Rights
@@ -73,6 +84,8 @@ SansaVRM Format は、glTF の `extensions` 領域に以下の拡張群として
 - `SansaVRM_compatibility`
 - `SansaVRM_diagnostics`
 - `SansaVRM_extension_layer`
+- `SansaVRM_geometry`
+- `SansaVRM_physics`
 
 ### 4.1 extensionsUsed
 
@@ -91,7 +104,9 @@ SansaVRM を含む glTF では、使用する拡張を `extensionsUsed` に列�
     "SansaVRM_revenue",
     "SansaVRM_compatibility",
     "SansaVRM_diagnostics",
-    "SansaVRM_extension_layer"
+    "SansaVRM_extension_layer",
+    "SansaVRM_geometry",
+    "SansaVRM_physics"
   ]
 }
 ```
@@ -107,6 +122,10 @@ SansaVRM Format を完全な SansaVRM モデルとして解釈させる場合、
 
 また、状態・権利・収益・適合条件の解釈を必要とする場合は、
 対応する拡張を extensionsRequired に追加しなければならない。
+
+Phase 1A の完全モデルでは、Geometry を使用する場合は `SansaVRM_geometry`、Physics を定義する場合は `SansaVRM_physics` も必須とする。物理なしの場合は Physics 拡張を要求しない。`extensionsUsed` は使用される全拡張を列挙し、`extensionsRequired` はその部分集合でなければならない。
+
+未知の必須拡張を解釈できない場合、完全な SansaVRM として読込成功としない。SansaVRM を理解する利用側は原本から論理・物理データを取得した上で、必要に応じ描画用の派生 glTF / GLB を生成できる。派生物は完全モデルではなく、必要な非 SansaVRM 拡張を維持し、原本を変更しない。一般 glTF ローダーによる `.svrm` の直接読込は保証しない。
 
 ---
 
@@ -130,7 +149,9 @@ SansaVRM 拡張は原則として glTF ルートの `extensions` に配置する
     "SansaVRM_revenue": { ... },
     "SansaVRM_compatibility": { ... },
     "SansaVRM_diagnostics": { ... },
-    "SansaVRM_extension_layer": { ... }
+    "SansaVRM_extension_layer": { ... },
+    "SansaVRM_geometry": { ... },
+    "SansaVRM_physics": { ... }
   }
 }
 ```
@@ -191,7 +212,9 @@ ID は以下のいずれかを許容する。
 - `texture_index`
 - `animation_index`
 
-これらは glTF 配列インデックスを参照する。
+これらは glTF 配列インデックスを参照する（0 始まり）。
+
+Phase 1A では Node / Mesh / Primitive / Material / Texture / Material Slot / Physics Container / Rigid Body / Collider / Physics Material の ID を Model 内で型ごとに一意とする。Primitive の index は所属 Mesh 内の index とする。論理参照は ID、標準 glTF との対応のみ index を使用する。対応表は対象要素と一対一に対応し、再順序化時に index を更新する。重複・欠落・範囲外・解決不能な参照を検証エラーとする。
 
 ---
 
@@ -203,7 +226,11 @@ ID は以下のいずれかを許容する。
 
 ```json
 {
+  "format_version": "1.0",
   "model_id": "model/main",
+  "nodes": [
+    {"node_id": "node/body", "node_index": 0, "owner_module_id": "module/body"}
+  ],
   "modules": ["module/body", "module/hat_a"],
   "slots": ["module/body.slot/head_mount"],
   "states": ["state/default", "state/hat_a"],
@@ -227,6 +254,8 @@ ID は以下のいずれかを許容する。
 
 - `model_id`
 
+Phase 1A の完成配布モデルでは `format_version`（文字列 `"1.0"`）、`modules`（1 個以上の Module ID）、`nodes`（Node 対応一覧）を追加で必須とする。`format_version` は glTF の `asset.version` と独立した SansaVRM 形式のバージョンで、既存のスキーマ URI `v1` に対応する初版の値である。
+
 ### 7.3 任意項目
 
 - `modules`
@@ -236,6 +265,11 @@ ID は以下のいずれかを許容する。
 - `revenue_ref`
 - `diagnostics_ref`
 - `connections`
+- `properties`（Model 直下 Property）
+
+### 7.4 Node 対応
+
+`nodes` の各要素は `node_id`（ID）、`node_index`（非負整数）、任意の `owner_module_id`（Module ID）を持つ。default scene を明示し、その階層内に対象 Node（空 Node・物理 anchor を含む）を含める。Node の親子関係、ローカル TRS または matrix、Mesh は glTF 標準領域から復元する。Module 側に別の Node 所有一覧を正本として保持せず、階層から意味上の Connection を自動生成しない。
 
 ---
 
@@ -268,11 +302,7 @@ ID は以下のいずれかを許容する。
       ],
       "state_refs": [
         "state/default"
-      ],
-      "glTF_binding": {
-        "node_index": 0,
-        "mesh_index": 0
-      }
+      ]
     }
   ]
 }
@@ -300,6 +330,8 @@ glTF 標準要素との対応を保持する。
 - `mesh_index`
 - `material_indices[]`
 - `animation_indices[]`
+
+従来の単一 `node_index` / `mesh_index` は Phase 1A の Node 所有・Mesh 参照の正本としない。既存データにおける対応情報は保持できるが、Node 対応表と標準 glTF の参照を優先し、不一致を診断する。Module と Node / Mesh の一対一対応を要求しない。
 
 ---
 
@@ -798,7 +830,7 @@ constraints は PropertyConstraints に準拠する。
 - glTF ルート `extensions` に格納する
 - 必要に応じてノード等の局所 `extensions` に補助配置してよい
 - ルート拡張を正本とする
-- 部分シリアライズを許容する
+- 部分シリアライズを許容する。ただし §2.1 の完成配布 `.svrm` は完全モデルの必須条件を満たす。
 
 ### 17.2 部分シリアライズ
 
@@ -810,7 +842,7 @@ constraints は PropertyConstraints に準拠する。
 - diagnostics のみ保持
 
 ただし、部分シリアライズであることが解釈に影響する場合は
-diagnostics に記録する。
+diagnostics に記録する。部分データを完全な `.svrm` として扱わない。
 
 ---
 
@@ -822,6 +854,7 @@ diagnostics に記録する。
 - 参照先 ID は存在しなければならない
 - `slot_bind` の対象 Slot は実在しなければならない
 - `current_connections` は `connections` と整合しなければならない
+- Phase 1A の完成配布モデルでは §2.1、4.2、6.4、7.2、7.4 の条件および Geometry / Physics の参照・値の条件を検証する。JSON Schema で表現できない参照・意味条件は Validator で検証する
 
 ### 18.2 推奨
 
@@ -858,6 +891,74 @@ diagnostics に記録する。
 - 分散状態同期
 - 外部ライセンスサービス連携
 - マーケットプレイス固有拡張
+
+---
+
+
+## 22. SansaVRM_geometry
+
+Geometry Container の共通構造は [Geometry Rig Skinning Extension Specification](../30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md) に従う。Phase 1A の GLB への対応表は以下とする。
+
+```json
+{
+  "geometry_id": "geometry/cube",
+  "mesh_list": [
+    {
+      "mesh_id": "mesh/cube",
+      "mesh_index": 0,
+      "primitive_list": [
+        {"primitive_id": "primitive/cube", "primitive_index": 0, "usage": "visual"}
+      ]
+    }
+  ]
+}
+```
+
+- Mesh ID と標準 `meshes` の index、Primitive ID と所属 Mesh の primitive index を対応付ける。
+- `usage` は Geometry Extension の規定値とする。必要に応じ `material_slot_id` を指定できる。論理的な Material / Texture ID が必要な場合は対応する標準 index との関係を Geometry 拡張に保持する。材質値や標準 Primitive の材質参照は複製しない。
+- 衝突用 Mesh も標準 `meshes` に格納する。専用衝突 Mesh は描画 Node に関連付けない。Collider は Mesh 全体を参照する。一部 Primitive のみを使う場合は別 Mesh として定義する（accessor 等は共有可）。
+- 本節は Rig / Skinning や既存 Preservation 要件を廃止しない。
+
+---
+
+## 23. SansaVRM_physics
+
+Physics の論理構造・単位・値の解釈は [Physics Extension Specification](../30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md) に従う。
+
+```json
+{
+  "physics_container_id": "physics/cube",
+  "rigid_body_list": [
+    {
+      "rigid_body_id": "body/cube",
+      "module_id": "module/cube",
+      "anchor_node_id": "node/root",
+      "body_type": "dynamic",
+      "mass": 1,
+      "center_of_mass": [0, 0, 0],
+      "inertia": [0.0416666666666667, 0.0416666666666667, 0.0416666666666667, 0, 0, 0],
+      "collider_ref_list": ["collider/cube"]
+    }
+  ],
+  "collider_list": [
+    {
+      "collider_id": "collider/cube",
+      "shape_type": "box",
+      "shape_parameters": {"size": [0.5, 0.5, 0.5]}
+    }
+  ],
+  "physics_material_list": []
+}
+```
+
+上記は説明用の拡張断片であり、実際の SansaXR デモの物理値ではない。
+
+- Body の anchor、所属 Module、Collider 参照は ID。Collider の局所 `transform` は translation / rotation のみで、省略は恒等 pose。
+- Collider の `shape_parameters` は shape_type に応じた寸法または mesh_id とする。任意の `material_ref` は Physics Material ID を参照し、描画材質を参照しない。
+- Physics Material のフィールドは `physics_material_id`、`friction`、`restitution`。省略時は Physics Extension の規定値を解決する。
+- dynamic の mass は有限正値。center_of_mass は 3 要素の数値配列または文字列 `"auto"`、inertia は 6 要素の数値配列または `"auto"`。dynamic はいずれも必須で、null や欠落を自動指定とみなさない。static / kinematic は不要な量を省略できる。
+- 自動算出処理の実装前に利用するサンプルでは明示値を指定する。Joint / Constraint 等の既存定義は本節によって廃止しない。
+- 上記の拡張名は SansaVRM 独自のものであり、Khronos に登録済みの標準拡張を意味しない。
 
 ---
 
