@@ -9,7 +9,7 @@
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細案の確認待ち。正式仕様・スキーマ・プログラム・テストの変更は未実施。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案の確認待ち。正式仕様・スキーマ・プログラム・テストの変更は未実施。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -177,9 +177,9 @@ glTF 座標系・Node 変換の参照: [Khronos glTF 2.0 Specification](https://
 - B: Node と Module を分けるが、Module ごとに独自の Node ツリーを持つ。共通ルートや複数 Module にまたがる階層の表現に追加の仕組みを要する。
 - C（採用）: Model の共通 Node 階層と Module の論理構造を独立させ、ID 参照で関連付ける。Physics は Rigid Body の anchor と Collider で定義し、Module の分割に依存しない。既存 Geometry / Physics Container と Slot / Connection を再利用する。
 
-### 4.7 Phase 1A 座標・基本形状・物理値の詳細案（2026-12-22、未承認）
+### 4.7 Phase 1A 座標・基本形状・物理値の詳細（2026-12-22、C 案採用）
 
-設計基準: [SansaVRM develop 9b693e7c8597a1b84c42f31f192ff8ceaadcbfef](https://github.com/mayusaki3/SansaVRM/tree/9b693e7c8597a1b84c42f31f192ff8ceaadcbfef)。§4.6 の方針を具体化する設計候補。対象は OBJ-02〜05。フィールド名は論理上の説明用。既存の Physics Extension §5〜8 を活用する。以下の数値・方式はユーザー承認前の提案であり、正式仕様やコードは変更していない。
+設計基準: [SansaVRM develop 9b693e7c8597a1b84c42f31f192ff8ceaadcbfef](https://github.com/mayusaki3/SansaVRM/tree/9b693e7c8597a1b84c42f31f192ff8ceaadcbfef)。§4.6 の方針を具体化する設計候補。対象は OBJ-02〜05。フィールド名は論理上の説明用。既存の Physics Extension §5〜8 を活用する。ユーザーは自動算出の C 案を選択した。前回提示した座標・形状・物理値の詳細と合わせ、先行設計の基準とする。正式仕様やコードは変更していない。具体的な算出式・数値許容差・格納形式は後続工程。
 
 #### 4.7.1 座標・変換
 
@@ -225,13 +225,13 @@ glTF 座標系・Node 変換の参照: [Khronos glTF 2.0 Specification](https://
 - Body のローカル座標軸と center_of_mass を基準にした 3×3 対称慣性テンソル。独立な 6 成分 (Ixx, Iyy, Izz, Ixy, Ixz, Iyz) を保持する。非対角成分は行列要素（例: Ixy = -∫xy dm、重心基準）とする。主軸形式を必要とする Adapter は変換する。
 - dynamic では有限、正の主慣性モーメントおよび物理的に妥当な三角不等式を検証する方向とする。数値許容誤差や丸めはテスト仕様とともに定義する。
 
-#### 4.7.4 自動算出（重要な設計判断、未承認）
+#### 4.7.4 自動算出（C 案確定）
 
-C 案を推奨する。算出は SansaVRM 共通処理（Phase 1B）で行うため、Phase 1A は入力と計算結果の意味を規定する。単純形状を含め、適用対象の Collider 寸法・局所 pose が解決済みであることが前提。
+C 案をユーザーが採用した。算出は SansaVRM 共通処理（Phase 1B）で行うため、Phase 1A は入力と計算結果の意味を規定する。単純形状を含め、適用対象の Collider 寸法・局所 pose が解決済みであることが前提。
 
 - A: すべての衝突形状の実体積の和集合（Mesh も含む）を求めて正確な重心・慣性算出を試みる。複雑なメッシュの閉曲面判定・交差形状処理等が必要。
 - B: 単一の基本 primitive のみ自動算出し、複数 Collider や Mesh の剛体は明示値とする。
-- C（推奨）: 単一・複数の基本 primitive を、均質な独立した体積要素として自動算出できるようにする。複雑な Mesh を含む形状等は明示値を使用する。重複体積の厳密除去や Mesh の質量性質積分を先行範囲に含めない。
+- C（採用）: 単一・複数の基本 primitive を、均質な独立した体積要素として自動算出できるようにする。複雑な Mesh を含む形状等は明示値を使用する。重複体積の厳密除去や Mesh の質量性質積分を先行範囲に含めない。
 
 C 案の計算定義:
 
@@ -241,7 +241,7 @@ C 案の計算定義:
 - 重複する Collider は独立要素として加算する（重複部分が二重に寄与する）。これは実体積の和集合や物体の材質分布を厳密に表現する方式ではなく、決定的な近似として明記する。本案は overlap の判定処理を要件としない。正確な値が必要なら明示値を指定できる。
 - Mesh / Convex Mesh を含む場合、または算出可能な Collider がない場合は、自動算出を不適用とする。dynamic では必要な値の明示を要求する。元フォーマットに明示値があれば尊重する。メッシュの有無自体を禁止しない。
 - 自動慣性は上記の均質分布が示す重心と一致した重心を前提とする。任意に明示した重心と自動重心が異なるときは、妥当な慣性を制作者が明示する。明示慣性と自動重心の組合せは妥当な値として検証する。許容誤差は後続テスト設計で定義する。
-- 自動算出に用いる primitive の閉形式、演算順序、許容誤差、数値範囲、エラーケースはこの案の承認後に設計・テスト仕様化する。
+- 自動算出に用いる primitive の閉形式、演算順序、許容誤差、数値範囲、エラーケースは後続工程で設計・テスト仕様化する。
 - 説明例（実デモ値ではない）: 一辺 0.5m、全質量 1kg、原点中心の単一 Box は自動重心 (0,0,0)、対角慣性 1/24 kg·m²、非対角 0。物理なしの登録済み Godot キューブにこの値を設定済みとは扱わない。
 
 関連情報源:
@@ -249,6 +249,151 @@ C 案の計算定義:
 - [Khronos glTF 2.0 Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) §3.4、§3.5（座標・単位・Node）。
 - [MuJoCo XML Reference](https://mujoco.readthedocs.io/en/3.6.0/XMLreference.html) body/inertial、geom/mass・density（明示された慣性と形状からの推定の参考。MuJoCo の規則を SansaVRM の正本として採用するわけではない）。
 - 旧 [MuJoCo連携仕様](../../docs/ja-JP/02_仕様/01_共通/09_MuJoCo連携仕様.md) に Property ベースの mass/inertia 記述があるため、ISSUE-01 の承認済み方針と整合を取る後続対象に含める。
+
+### 4.8 Phase 1A glTF 格納構造案（未承認）
+
+基準: [SansaVRM develop ebb02ba560f7be7ae049ac501cc9671e22fce1f8](https://github.com/mayusaki3/SansaVRM/tree/ebb02ba560f7be7ae049ac501cc9671e22fce1f8)。OBJ-01〜07 および確定済み §4.6〜4.7 を glTF 2.0 にシリアライズする具体案。既存の glTF 拡張仕様 §2、4〜8、17 を優先して活用する。新しい暫定的なコンテンツ形式を設けない。以下の未承認のフィールド名・名前空間・ファイル拡張子・バージョン・解釈規則は詳細案であり、正式仕様・スキーマの変更はまだ行わない。
+
+#### 4.8.1 ファイル構成
+
+- 共通データは glTF 2.0 + SansaVRM 拡張として表現する。
+- Phase 1A の配布・リポジトリ間受け渡し用には、GLB（JSON とバイナリを格納）を第一候補とする。形状バッファと必要な画像を内包し、外部の相対パスや URL がなくてもオブジェクト単体で利用できるようにする。
+- ファイル名は既存 Adapter Input JSON 仕様に使用例のある .sansavrm を SansaVRM コンテンツの識別用拡張子とする案。.glb でも同一の内容を保持できる。拡張子を変更するだけで別形式になったり SansaVRM 拡張の処理が不要になったりするわけではない。読み込み時には内容・バージョン・必須拡張を確認する。
+- 編集・デバッグ用途として標準の .gltf + buffer / image の構成を利用できる方向とするが、先行配布標準は自己完結 GLB。これは既存要求の複数ファイル構成を廃止するものではない。
+- 1 ファイルに 1 Model を格納する Phase 1A の先行配布例とし、複数の Module を許容する。標準 glTF の default scene は当該オブジェクト自身の描画構成とする。ワールド内の Floor や Cube の複数配置のルートシーンは格納しない。既存の複合モデル・将来の形式構成に関する要件を削除しない。
+
+#### 4.8.2 glTF 標準領域を正本とするデータ
+
+- asset.version: glTF のバージョン 2.0（SansaVRM 独自仕様バージョンと区別）。
+- scene / scenes / nodes: Model 内の描画対象と root Node 群、Node の親子関係（children）、local TRS または matrix、Mesh の配列参照。Phase 1A 配布例は default scene を明示し、全ての対象 Node がその階層に含まれる（空 Node や物理 anchor Node を含む）。論理 Model の原点はこのシーンの座標原点とする。
+- meshes / primitives / accessors / bufferViews / buffers: Mesh の頂点、インデックス、属性等。描画用 Mesh の Primitive から標準 material を参照する。
+- materials / textures / images / samplers: 外観用の材質・テクスチャ（glTF で表現可能な範囲）。
+- 標準の Node 階層、変換、Mesh 結合、頂点実体、材質値等は SansaVRM 固有領域に複製しない。論理データモデルへの解釈時に標準領域から構築する。
+- 衝突用の Mesh も標準 meshes に格納し、SansaVRM Physics が対応する論理 Mesh ID を参照する。専用衝突 Mesh は描画対象 Node に結び付けない。共用 Mesh は通常どおり描画できる。Phase 1A では Collider は参照 Mesh 全体を衝突形状と解釈し、一部 Primitive のみ必要なら別 Mesh として定義する（基礎データの accessors 等は共用可能）。用途フラグだけで glTF 描画を停止させることを前提にしない。
+
+#### 4.8.3 ルート拡張の構成
+
+既存構造を以下のように活用する:
+
+- SansaVRM_model: Model の ID、Module ID 一覧、Slot ID 一覧、Property、Connection 等を保持する。SansaVRM 独自 format_version を追加する案（初版候補 "1.0"。既存 schema URI の v1 と整合を確認した上で正式値を確定）。Node の論理 ID と glTF index の対応、および任意の owner_module_id を nodes 一覧として追加する案。
+- SansaVRM_modules: 既存 Module 一覧、module_id、type、slots、properties 等。Node や Mesh と一対一対応を強制しない。
+- SansaVRM_slots: 既存仕様を保持し、今回 Slot のないコンテンツは slots: [] として表現する。
+- SansaVRM_geometry（追加候補）: Geometry Container と、Mesh / Primitive / Material Slot 等の論理 ID と標準 glTF 要素の対応を保持する。実際の頂点・材質データ、Node の TRS 等は標準領域に置く。既存 Geometry Extension の意味情報（usage、必要なら source_raw / preservation_ref 等）は保持できる。
+- SansaVRM_physics（追加候補）: Physics Container の実体を保持する。rigid_body_list、collider_list、physics_material_list。物理なしのコンテンツには不要。既存の後続 Physics 要素は維持するが今回の詳細対象外。
+- SansaVRM_rights、SansaVRM_states、SansaVRM_revenue、SansaVRM_compatibility、SansaVRM_diagnostics、SansaVRM_extension_layer: 既存仕様に従い、必要な場合に利用する。未使用要素は今回新規設計しない。技術検証用の権利情報は既存仕様・スキーマの差異を確認してテストデータとして扱い、実際の権利許諾とみなさない。
+
+ID とインデックス:
+
+- 既存 Model / Module / Slot の ID 規則を維持。Node / Mesh / Primitive / Material / Texture / Material Slot / Physics Container / Rigid Body / Collider / Physics Material は Model 内で型ごとに ID により識別する案。Primitive の glTF index は所属 Mesh 内の index。
+- SansaVRM 内部の参照は論理 ID。標準 glTF 要素へのマッピングにのみ 0 始まりの index を使用する。
+- Node の対応: node_id、node_index、任意の owner_module_id。glTF nodes 配列の対象要素と一対一の対応とし、同じ glTF node_index を複数の論理 Node の正本に割り当てない。所有 Module を他方に別一覧として正本保持しない。
+- Mesh の対応: mesh_id、mesh_index、必要な Primitive 対応（primitive_id、primitive_index、usage、任意の material_slot_id）。マテリアル／テクスチャの論理 ID が必要な場合は、それぞれの glTF index との対応を同じ Geometry 拡張に保持する。Material Slot の関連付けと標準 Primitive の材質参照を整合させる。材質値・標準参照そのものは複製しない。
+- import / export 時に論理 ID を維持し、glTF 配列が再順序化される場合は対応表を更新する。ID と index の解決不能、範囲外、重複・欠落は検証エラーとする。
+- 既存 Module.glTF_binding.node_index / mesh_index の単一参照は Phase 1A の複数 Node 構造の正本にはしない。既存の明示的な対応の意味・移行を確認し、必要なら派生情報として扱う。Node の所有や Mesh 対応を二重管理しない。
+- 既存の普通の glTF の import 時の自動 Module 生成は、SansaVRM 構造が明示されていない場合の変換方針として整理する。完全な SansaVRM からの読み込みは明示された論理構造を優先する。Node と Connection の両方を一律に複製しない。
+
+#### 4.8.4 Physics 拡張の具体表現候補
+
+- Rigid Body: rigid_body_id、module_id、anchor_node_id、body_type、mass、center_of_mass、inertia、collider_ref_list 等。
+- Collider: collider_id、shape_type、transform（translation / rotation）、shape_parameters（種類別）、任意の material_ref。transform の省略値は恒等 pose。shape_parameters には box の size=[x,y,z]、sphere の radius、capsule の radius / cylinder_length、cylinder の radius / height、mesh / convex_mesh の mesh_id を格納する案。
+- Physics Material: physics_material_id、friction、restitution。参照または個別値が省略されたときの解釈は §4.7 の共通既定値。material_ref の参照先は描画用 glTF materials ではない。
+- dynamic の mass は有限正値の数値で指定する。center_of_mass は 3 要素のベクトルまたは文字列 "auto"。inertia は 6 独立成分の配列 [Ixx,Iyy,Izz,Ixy,Ixz,Iyz] または文字列 "auto"。制作者の指定と自動算出を曖昧にしないため、dynamic では明示値または "auto" を必須にし、null や省略を自動扱いしない案。static / kinematic は不要物理量を省略可能。
+- "auto" の適用・失敗条件は §4.7.4。既定値と算出規則は format_version に対応する仕様で解決する。共通処理は Phase 1B で実装されるため、それ以前に利用する物理付きサンプルは初期状態から明示値を指定し、未実装の自動算出に依存しない。明示値と自動算出値を別正本として二重格納しない。
+
+説明用の JSON 断片（完全な glTF / GLB ではない。Mesh / buffer 等はここでは省略。物理付き Cube は既存デモの実データではなく、構造を示す検証候補）:
+
+```json
+{
+  "asset": {"version": "2.0"},
+  "scene": 0,
+  "scenes": [{"nodes": [0]}],
+  "nodes": [{"mesh": 0}],
+  "extensionsUsed": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots",
+    "SansaVRM_geometry",
+    "SansaVRM_physics"
+  ],
+  "extensionsRequired": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots",
+    "SansaVRM_geometry",
+    "SansaVRM_physics"
+  ],
+  "extensions": {
+    "SansaVRM_model": {
+      "format_version": "1.0",
+      "model_id": "model/cube",
+      "modules": ["module/cube"],
+      "nodes": [
+        {
+          "node_id": "node/root",
+          "node_index": 0,
+          "owner_module_id": "module/cube"
+        }
+      ]
+    },
+    "SansaVRM_modules": {
+      "modules": [{"module_id": "module/cube", "type": "Prop"}]
+    },
+    "SansaVRM_slots": {"slots": []},
+    "SansaVRM_geometry": {
+      "geometry_id": "geometry/cube",
+      "mesh_list": [
+        {
+          "mesh_id": "mesh/cube",
+          "mesh_index": 0,
+          "primitive_list": [
+            {"primitive_id": "primitive/cube", "primitive_index": 0, "usage": "visual"}
+          ]
+        }
+      ]
+    },
+    "SansaVRM_physics": {
+      "physics_container_id": "physics/cube",
+      "rigid_body_list": [
+        {
+          "rigid_body_id": "body/cube",
+          "module_id": "module/cube",
+          "anchor_node_id": "node/root",
+          "body_type": "dynamic",
+          "mass": 1,
+          "center_of_mass": [0, 0, 0],
+          "inertia": [0.0416666666666667, 0.0416666666666667, 0.0416666666666667, 0, 0, 0],
+          "collider_ref_list": ["collider/cube"]
+        }
+      ],
+      "collider_list": [
+        {
+          "collider_id": "collider/cube",
+          "shape_type": "box",
+          "shape_parameters": {"size": [0.5, 0.5, 0.5]}
+        }
+      ]
+    }
+  }
+}
+```
+
+#### 4.8.5 拡張の必須性と他リポジトリ利用
+
+- glTF の extensionsUsed には使用したすべての拡張を列挙し、extensionsRequired はその部分集合とする。
+- 完全な SansaVRM モデルとして扱う Phase 1A コンテンツでは既存の model / modules / slots を extensionsRequired に列挙する。Geometry 対応・Physics 等、該当コンテンツの正しい解釈に必要な拡張も列挙する。描画のみのオブジェクトに Physics 拡張は要求しない。
+- 必須拡張が理解できないローダーは完全な SansaVRM コンテンツとしての読み込みを成功扱いしない。一般 glTF ローダーが未知の必須拡張を無視して表示できるとは前提にしない。
+- SansaXR が SansaVRM の論理・物理拡張を読み取った後、エンジンの通常 glTF ローダーへ標準描画データを渡すことを可能にする。必要なら SansaVRM 拡張を除去した描画専用の派生 glTF / GLB を一時生成する。ただし SansaVRM 原本ではなく物理・権利・論理構造を欠く描画用派生物であることを明確にし、必要な非 SansaVRM 拡張は維持する。原本を書き換えない。エンジン用の派生ファイルを制作者が個別管理することを要求しない。
+- Godot / O3DE の実際の読み込み方法・対応 API・未知拡張の挙動は SansaXR 側の技術検証対象であり、本記録では動作保証しない。
+
+#### 4.8.6 既存標準拡張・仕様不整合の扱い
+
+- Khronos の [KHR_physics_rigid_bodies 提案 PR #2424](https://github.com/KhronosGroup/glTF/pull/2424) および [KHR_implicit_shapes 提案 PR #2370](https://github.com/KhronosGroup/glTF/pull/2370) は確認時点で Open な Draft Proposal。先行コンテンツはこれらの正式仕様化を待たず、既存 Physics Extension の論理意味を SansaVRM 拡張で保持する。将来の標準との相互変換を排除しない。正式な採用状態・マッピングは後続で再確認する。同じ物理値を二つの拡張に正本として持たせない。
+- [glTF 2.0 仕様 §3.12、GLB](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) を格納仕様の根拠とする。SansaVRM_geometry / SansaVRM_physics はプロジェクト固有の名前候補であり、Khronos が承認済みの拡張を意味しない。
+- 現行 root.schema.json には Geometry / Physics の専用参照がない。追加候補のスキーマおよび Model の Node 対応を正式化する必要がある。
+- 旧 JSONスキーマ仕様、実際の model / modules / slots / rights / extension-layer 等のスキーマに差異がある。Phase 1A で使用する要素を先行して照合し、整合性を解消した後にテスト仕様・コンテンツを作成する。無関係な領域の変更をこの工程に混入させない。
+- 現行変換仕様の glTF Node と Module / Connection の一対一変換は §4.6 の確定方針に合わせて見直す。旧共通仕様と Layer 側の対応、既存関連テストへの影響を確認する。
+
+確認事項: この単一の格納案（標準 glTF の描画データ + ルート拡張の論理・物理データ、GLB 自己完結型、完全な SansaVRM と描画用派生の明確な区別）の採否。承認後にフィールド型、必須／任意、参照・意味検証、JSON Schema、番号付きテスト仕様の作成へ進む。
 
 ## 5. 保持する追加タスク
 
@@ -262,7 +407,7 @@ C 案の計算定義:
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
-3. 論理データ構造（§4.6、C 案確定済み）。座標・基本形状・物理値の詳細案（§4.7）を確認・確定し、glTF 格納、JSON Schema、番号付き検証ケースを順に整理する。
+3. 論理データ構造（§4.6）と座標・基本形状・物理値（§4.7）は C 案確定済み。glTF 格納案（§4.8）の確認・確定後、正式仕様の整理、JSON Schema、番号付き検証ケースを順に進める。
 4. 最新の既存テストルーム実データを照合し、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
