@@ -9,7 +9,7 @@
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。JSON Schema、番号付きテスト仕様、実コンテンツ、プログラムの変更は未実施。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。実スキーマファイル、番号付きテスト仕様、実コンテンツ、プログラムの変更は未実施。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -417,6 +417,41 @@ Geometry / Physics の旧共通文書と Layer 文書は両方に同じ Phase 1A
 
 既存 schema URI は実ファイル schemas/root.schema.json、model.schema.json、modules.schema.json で確認した。HLDocS は main の安定版 v0.6.1 の関連共通規定のみ参照した（develop v0.7.0 は評価版）。包括的な規約確認・適合性評価は引き続き保留する。新規 sec_id は testspec 工程で確定する。新規プログラム・テスト・データは作成していない。
 
+### 4.10 Phase 1A JSON Schema 設計（2026-12-23）
+
+根拠: develop [20dd30d](https://github.com/mayusaki3/SansaVRM/commit/20dd30d2745db359d1530e770ebd85a8f91d0aa8) の正式仕様・実スキーマ 11 ファイル・関連 Core / glTF Adapter ソース・既存テスト仕様を取得し照合した。OBJ-01〜07 と §4.6〜4.9 の決定を基準とし、先行利用範囲を超えた新規機能は追加しない。
+
+WORK — 設計反映:
+
+- 既存 JSON Schema Draft 2020-12 と v1 URI を維持する。root.schema.json を完成配布モデルの JSON の構造検証に用いる。部分・編集データは個別スキーマを検証し、完成モデルとしない。新たなファイル形式・別名スキーマプロファイルを設けない。
+- root / model / slots / rights を既存正式仕様と整合させる設計。model の format_version / modules / nodes は完成配布で必須。Module は 1 個以上、Slot のない場合は空配列を許容。Model 直下 Property を維持。
+- geometry.schema.json、physics.schema.json を追加する設計。Node / Mesh / Primitive / Material / Texture の論理 ID と標準 index 対応、Material Slot、Body / Collider / Physics Material の型・必須項目・基本形状別制約を定義。Geometry / Physics は利用時必須、物理なしを static と混同しない。
+- 設計上の具体化: Material / Texture の任意対応一覧を material_list / texture_list、Material Slot 一覧を material_slot_list とする。static / kinematic は不要な物理量省略可・保持する質量は非負・重心と慣性は明示値。auto は dynamic で使用する。先行サンプルは明示値。
+- Slot の型名は仕様書・Core の slot_type / connection_rules とし、実スキーマの type / connection_rule を別名対応として残さない。Rights は既存 glTF 仕様の rights_id / owner_id / normalized / source_raw / diagnostics を正本とする。既存権利要件の copyright / license_url は任意の文字列で保持可。テスト用 Rights は追加注記で識別し、実許諾の推定・規約変更をしない。
+- Schema 構造検証、GLB/glTF 標準検証、参照・意味 Validator の検証を分離する。数値許容差、自動算出の閉形式、追加診断コード、実行系は Phase 1B の詳細設計・検証に残す。先行コンテンツの独立検証を妨げない。
+- 旧共通 JSONスキーマ仕様を実設計の反映先とし、Validation Layer の 5001 は dry-run placeholder として保持し正本への案内を追加。Geometry / Physics / Validator の旧・Layer 両方に必要な整合を反映する。移行・統合自体は未実施。
+
+反映先:
+
+- [04_JSONスキーマ仕様.md](../../docs/ja-JP/02_仕様/01_共通/04_JSONスキーマ仕様.md)
+- [03_glTF拡張仕様.md](../../docs/ja-JP/02_仕様/01_共通/03_glTF拡張仕様.md)
+- [3004_Physics Extension Specification.md](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md)
+- [18_Physics Extension Specification.md](../../docs/ja-JP/02_仕様/01_共通/18_Physics%20Extension%20Specification.md)
+- [3001_Geometry Rig Skinning Extension Specification.md](../../docs/ja-JP/02_仕様/30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md)
+- [15_Geometry Rig Skinning Extension Specification.md](../../docs/ja-JP/02_仕様/01_共通/15_Geometry%20Rig%20Skinning%20Extension%20Specification.md)
+- [5002_Validator実装仕様.md](../../docs/ja-JP/02_仕様/50_Validation%20Layer/5002_Validator実装仕様.md)
+- [05_Validator実装仕様.md](../../docs/ja-JP/02_仕様/01_共通/05_Validator実装仕様.md)
+- [5001_JSONスキーマ仕様.md](../../docs/ja-JP/02_仕様/50_Validation%20Layer/5001_JSONスキーマ仕様.md)
+
+DISCOVERY / 残件 — 現時点で未修正の実装差異:
+
+- 現行 root に Geometry / Physics がなく、Model には format_version / nodes の定義なし、modules 等の要素型制約不足。Slot / Rights は上記の差異。現行 rules 型 rights は先行正式仕様の正規化型と異なる。
+- States / Revenue / Compatibility / Diagnostics / Extension Layer の文書と実スキーマにも差異がある（例: diagnostics の items グループ、extension_layers と layers）。これらは Phase 1A の使用範囲外であり、今回の対象に追加しない。完全な全領域の整合を宣言しない。
+- Core Model / glTF Adapter に Node / Geometry / Physics の専用データ構造・読込は未実装。glTF Adapter の現行 import は Node ごとに Module を生成する。MuJoCo schema-driven validation の別入力は .svrm と区別する。
+- 既存 crates/sansavrm-core/tests/schema_validation.rs は 11 ファイルの JSON 構文・構造の静的な検査等であり、有効/無効インスタンスに対する全制約テストを行うものではない。既存 testspec の番号・sec_id を保持し、Phase 1A の構造テストを追加する。参照先・物理の意味検証は別の検証単位として扱う。
+
+今回は仕様書内の設計を確定候補として記述し、既存 JSON Schema 実ファイルやプログラム、コンテンツを変更していない。次工程で設計を根拠に番号付きテスト仕様・テストデータを確定し、その後実スキーマおよび必要な検証コードを整合させる。実スキーマが変更済み・検証済みとは扱わない。HLDocS 規約の包括的確認・レイヤー統合は延期を維持する。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
@@ -429,7 +464,7 @@ Geometry / Physics の旧共通文書と Layer 文書は両方に同じ Phase 1A
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
-3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。次は Phase 1A の JSONスキーマ仕様と実スキーマの整合設計（型、必須／任意、参照・意味検証と既存 rights テストデータの扱い）、残る仕様上の関連不整合を確認し、番号付き検証ケースを作成する。
+3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。次は同設計を基に番号付きテスト仕様・テストデータを整備し、テスト確定後に実スキーマを整合させる。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
 4. 最新の既存テストルーム実データを照合し、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元

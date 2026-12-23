@@ -56,6 +56,8 @@ Validator は、JSONスキーマ仕様による構造検証を補完し、JSON S
 - `SansaVRM_compatibility`
 - `SansaVRM_diagnostics`
 - `SansaVRM_extension_layer`
+- `SansaVRM_geometry`（Phase 1A）
+- `SansaVRM_physics`（Phase 1A）
 
 以下は本仕様の対象外とする。
 
@@ -110,6 +112,7 @@ Validator の入力は以下とする。
 
 - JSON Schema 検証済みの SansaVRM Format JSON
 - 必要に応じて glTF 標準部の配列長情報
+- Phase 1A の完成配布モデルについては、default scene の階層、標準配列・参照・変換・拡張一覧、GLB / glTF 標準検証結果等、意味・参照検証に必要な情報
 - 必要に応じて外部変換コンテキスト情報
 
 ### 5.2 出力
@@ -501,6 +504,14 @@ glTF 標準部が入力に含まれる場合、各 index は対応する配列�
 - `GLTF_MESH_INDEX_OUT_OF_RANGE`
 - `GLTF_MATERIAL_INDEX_OUT_OF_RANGE`
 - `GLTF_ANIMATION_INDEX_OUT_OF_RANGE`
+
+---
+
+### 8.10 Phase 1A の追加検証
+
+[JSONスキーマ仕様](../01_共通/04_JSONスキーマ仕様.md) の Phase 1A 検証分担に従い、Node / Mesh / Primitive / Material / Texture / Material Slot / Rigid Body / Collider / Physics Material 等の論理 ID と標準 glTF 対応の一意性・実在性・完全性を検証する。Body の所属と anchor、Collider の所属、物理材質、shape の Mesh 参照、物理値と自動算出条件を含む。標準物理値の実体は専用 Physics Extension とし、Property に重複した正本を持たせない。
+
+GLB / glTF 標準検証と SansaVRM 固有構造検証は区別し、完全モデルと個別の部分データは同一の合格扱いにしない。互いの配列比較や物理意味検証の実装、追加診断コードおよび数値許容差は Phase 1B の詳細設計・テストで確定する。Phase 1A の先行コンテンツにおいては明示値の独立検証を行う。
 
 ---
 

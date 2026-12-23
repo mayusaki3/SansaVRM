@@ -50,6 +50,8 @@ canonical_document: true
 - `SansaVRM_compatibility`
 - `SansaVRM_diagnostics`
 - `SansaVRM_extension_layer`
+- `SansaVRM_geometry`
+- `SansaVRM_physics`
 - Property 共通表現
 - conditions / actions / connection_rules / constraints の共通表現
 
@@ -105,6 +107,8 @@ SansaVRM 拡張群の妥当性を検証する。
 - compatibility
 - diagnostics
 - extension layer
+- geometry
+- physics
 
 ---
 
@@ -124,9 +128,11 @@ https://sansavrm.local/schema/sansavrm/v1/revenue.schema.json
 https://sansavrm.local/schema/sansavrm/v1/compatibility.schema.json
 https://sansavrm.local/schema/sansavrm/v1/diagnostics.schema.json
 https://sansavrm.local/schema/sansavrm/v1/extension-layer.schema.json
+https://sansavrm.local/schema/sansavrm/v1/geometry.schema.json
+https://sansavrm.local/schema/sansavrm/v1/physics.schema.json
 ```
 
-実運用では、上記は配布 URL またはローカル参照 URI に置き換えてよい。
+実運用では、上記は配布 URL またはローカル参照 URI に置き換えてよい。Phase 1A の検証環境は上記識別子をローカルに登録し、相対 $ref を解決する。
 
 ---
 
@@ -650,8 +656,9 @@ Property の context は必須項目であり、Property.properties.context.enum
 
 ## 8. ルートスキーマ
 
-ルートスキーマは glTF ルート `extensions` に存在する
-SansaVRM 拡張群を検証する。
+ルートスキーマは、完成配布モデルの GLB JSON chunk（または同じ完成モデルを表現した編集用 glTF JSON）を対象とする。拡張の断片検査は個別スキーマを使用し、部分データや編集途中の空 Model の検証を完成モデルの合格とみなさない。別形式や別の配布用プロファイルは作らない。
+
+以下は Phase 1A の設計上の root.schema.json である。標準 glTF の完全検証や GLB バイナリの検証を代替しない。extensionsUsed / extensionsRequired の集合関係、全拡張の使用実態、各参照は §18.2 および §18.3 で検証する。
 
 ```json
 {
@@ -662,15 +669,66 @@ SansaVRM 拡張群を検証する。
     "extensions": {
       "type": "object",
       "properties": {
-        "SansaVRM_model": { "$ref": "model.schema.json" },
-        "SansaVRM_modules": { "$ref": "modules.schema.json" },
-        "SansaVRM_slots": { "$ref": "slots.schema.json" },
-        "SansaVRM_states": { "$ref": "states.schema.json" },
-        "SansaVRM_rights": { "$ref": "rights.schema.json" },
-        "SansaVRM_revenue": { "$ref": "revenue.schema.json" },
-        "SansaVRM_compatibility": { "$ref": "compatibility.schema.json" },
-        "SansaVRM_diagnostics": { "$ref": "diagnostics.schema.json" },
-        "SansaVRM_extension_layer": { "$ref": "extension-layer.schema.json" }
+        "SansaVRM_model": {
+          "allOf": [
+            {
+              "$ref": "model.schema.json"
+            },
+            {
+              "required": [
+                "format_version",
+                "modules",
+                "nodes"
+              ],
+              "properties": {
+                "modules": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "SansaVRM_modules": {
+          "allOf": [
+            {
+              "$ref": "modules.schema.json"
+            },
+            {
+              "properties": {
+                "modules": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "SansaVRM_slots": {
+          "$ref": "slots.schema.json"
+        },
+        "SansaVRM_states": {
+          "$ref": "states.schema.json"
+        },
+        "SansaVRM_rights": {
+          "$ref": "rights.schema.json"
+        },
+        "SansaVRM_revenue": {
+          "$ref": "revenue.schema.json"
+        },
+        "SansaVRM_compatibility": {
+          "$ref": "compatibility.schema.json"
+        },
+        "SansaVRM_diagnostics": {
+          "$ref": "diagnostics.schema.json"
+        },
+        "SansaVRM_extension_layer": {
+          "$ref": "extension-layer.schema.json"
+        },
+        "SansaVRM_geometry": {
+          "$ref": "geometry.schema.json"
+        },
+        "SansaVRM_physics": {
+          "$ref": "physics.schema.json"
+        }
       },
       "required": [
         "SansaVRM_model",
@@ -681,15 +739,160 @@ SansaVRM 拡張群を検証する。
     },
     "extensionsUsed": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "SansaVRM_model"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_modules"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_slots"
+          }
+        }
+      ]
     },
     "extensionsRequired": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "SansaVRM_model"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_modules"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_slots"
+          }
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "2.0"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "scene": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1
+    },
+    "meshes": {
+      "type": "array"
     }
   },
-  "required": ["extensions"],
-  "additionalProperties": true
+  "required": [
+    "asset",
+    "scene",
+    "scenes",
+    "extensions",
+    "extensionsUsed",
+    "extensionsRequired"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "meshes"
+        ],
+        "properties": {
+          "meshes": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_geometry"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_geometry"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensionsUsed": {
+            "contains": {
+              "const": "SansaVRM_geometry"
+            }
+          },
+          "extensionsRequired": {
+            "contains": {
+              "const": "SansaVRM_geometry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_physics"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensionsUsed": {
+            "contains": {
+              "const": "SansaVRM_physics"
+            }
+          },
+          "extensionsRequired": {
+            "contains": {
+              "const": "SansaVRM_physics"
+            }
+          }
+        }
+      }
+    }
+  ]
 }
 ```
 
@@ -697,45 +900,80 @@ SansaVRM 拡張群を検証する。
 
 ## 9. model.schema.json
 
+個別の Model 拡張スキーマは model_id を必須とする。完成配布モデルは §8 の追加条件により format_version / modules / nodes が必須となり、modules は 1 個以上を指定する。空の Node 対応一覧は、実際に対象 Node が存在しない場合のみ許容する。Node の親子関係・TRS・mesh 等は glTF 標準領域から取得する。
+
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://sansavrm.local/schema/sansavrm/v1/model.schema.json",
   "type": "object",
   "properties": {
-    "model_id": { "$ref": "defs.schema.json#/$defs/Id" },
+    "model_id": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
     "modules": {
       "type": "array",
-      "items": { "$ref": "defs.schema.json#/$defs/Id" }
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
     },
     "slots": {
       "type": "array",
-      "items": { "$ref": "defs.schema.json#/$defs/Id" }
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
     },
     "states": {
       "type": "array",
-      "items": { "$ref": "defs.schema.json#/$defs/Id" }
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
     },
-    "rights_ref": { "$ref": "defs.schema.json#/$defs/Id" },
-    "revenue_ref": { "$ref": "defs.schema.json#/$defs/Id" },
-    "diagnostics_ref": { "$ref": "defs.schema.json#/$defs/Id" },
+    "rights_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "revenue_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "diagnostics_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
     "connections": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "connection_id": { "$ref": "defs.schema.json#/$defs/Id" },
-          "from_id": { "$ref": "defs.schema.json#/$defs/Id" },
-          "to_id": { "$ref": "defs.schema.json#/$defs/Id" },
+          "connection_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "from_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "to_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
           "connection_type": {
             "type": "string",
-            "enum": ["attach", "joint", "logical"]
+            "enum": [
+              "attach",
+              "joint",
+              "logical"
+            ]
           },
-          "enabled": { "type": "boolean" },
+          "enabled": {
+            "type": "boolean"
+          },
           "conditions": {
             "anyOf": [
-              { "$ref": "defs.schema.json#/$defs/Conditions" },
-              { "type": "null" }
+              {
+                "$ref": "defs.schema.json#/$defs/Conditions"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         },
@@ -748,9 +986,44 @@ SansaVRM 拡張群を検証する。
         ],
         "additionalProperties": false
       }
+    },
+    "format_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Property"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "node_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "owner_module_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          }
+        },
+        "required": [
+          "node_id",
+          "node_index"
+        ],
+        "additionalProperties": false
+      }
     }
   },
-  "required": ["model_id"],
+  "required": [
+    "model_id"
+  ],
   "additionalProperties": false
 }
 ```
@@ -812,6 +1085,8 @@ SansaVRM 拡張群を検証する。
 ---
 
 ## 11. slots.schema.json
+
+正本は既存 glTF 拡張仕様に従う slot_type / connection_rules とする。現行実ファイルの type / connection_rule は整合対象であり、別名を増設しない。Slot がない完成モデルは slots: [] とする。
 
 ```json
 {
@@ -923,6 +1198,10 @@ SansaVRM 拡張群を検証する。
 
 ## 13. rights.schema.json
 
+既存の glTF 拡張仕様と権利・許諾制御要件に従う。現行実ファイルの rule_id / rule_type / effect 形式は本節の正規表現と不整合であり、初版実スキーマの整合対象とする。copyright / license_url は既存要件の項目を保持可能にするため任意の文字列とする（他の必須項目は維持）。
+
+先行技術検証では必要に応じて既存の additional_notes 等でテストデータであることを明示し、実際の許諾、法的判断、Runtime の利用許可を推定しない。Rights 拡張がないことも許諾を意味しない。VN3 等の追加対応は別タスクとする。
+
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -934,28 +1213,60 @@ SansaVRM 拡張群を検証する。
       "items": {
         "type": "object",
         "properties": {
-          "rights_id": { "$ref": "defs.schema.json#/$defs/Id" },
-          "owner_id": { "$ref": "defs.schema.json#/$defs/Id" },
+          "rights_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "owner_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
           "normalized": {
             "type": "object",
             "properties": {
               "authors": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
               },
-              "license_name": { "type": "string" },
-              "commercial_use_allowed": { "type": "boolean" },
-              "redistribution_allowed": { "type": "boolean" },
-              "modification_allowed": { "type": "boolean" },
-              "attribution_required": { "type": "boolean" },
-              "violent_expression_allowed": { "type": "boolean" },
-              "sexual_expression_allowed": { "type": "boolean" },
-              "political_or_religious_use_allowed": { "type": "boolean" },
+              "license_name": {
+                "type": "string"
+              },
+              "commercial_use_allowed": {
+                "type": "boolean"
+              },
+              "redistribution_allowed": {
+                "type": "boolean"
+              },
+              "modification_allowed": {
+                "type": "boolean"
+              },
+              "attribution_required": {
+                "type": "boolean"
+              },
+              "violent_expression_allowed": {
+                "type": "boolean"
+              },
+              "sexual_expression_allowed": {
+                "type": "boolean"
+              },
+              "political_or_religious_use_allowed": {
+                "type": "boolean"
+              },
               "prohibited_uses": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
               },
-              "additional_notes": { "type": "string" }
+              "additional_notes": {
+                "type": "string"
+              },
+              "copyright": {
+                "type": "string"
+              },
+              "license_url": {
+                "type": "string"
+              }
             },
             "required": [
               "authors",
@@ -972,18 +1283,30 @@ SansaVRM 拡張群を検証する。
             ],
             "additionalProperties": false
           },
-          "source_raw": { "$ref": "defs.schema.json#/$defs/SourceRaw" },
+          "source_raw": {
+            "$ref": "defs.schema.json#/$defs/SourceRaw"
+          },
           "diagnostics": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         },
-        "required": ["rights_id", "owner_id", "normalized", "source_raw", "diagnostics"],
+        "required": [
+          "rights_id",
+          "owner_id",
+          "normalized",
+          "source_raw",
+          "diagnostics"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["rights"],
+  "required": [
+    "rights"
+  ],
   "additionalProperties": false
 }
 ```
@@ -1210,7 +1533,7 @@ SansaVRM 拡張群を検証する。
 - 列挙値
 - オブジェクト構造
 - 配列構造
-- action ごとの必要引数
+- action ごとの必要引数（既存の後続整合対象）
 - diagnostics item の構造
 - connection_rules の構造
 - source_raw の基本構造
@@ -1232,6 +1555,26 @@ SansaVRM 拡張群を検証する。
 
 ---
 
+### 18.3 Phase 1A の検証分担
+
+- 構造検証: GLB の JSON を Draft 2020-12 の root.schema.json で検証する。各個別スキーマは同じ URI のローカル登録により参照解決する。外部ネットワーク取得を前提としない。JSON の number は有限な JSON 数値を前提とし、安全に数値表現へ変換できない値は読込・意味検証でエラーとする。default はスキーマに付与される注釈であり、検証器による値の自動挿入を要求しない。
+- GLB / glTF 標準検証: GLB ヘッダ・chunk、バッファ長、外部 URI 依存の有無、glTF 標準構造・変換・参照を確認する。自前の JSON Schema は標準全体の再定義を行わない。
+- 共通 Validator: extensionsUsed / extensionsRequired の集合関係、使用される拡張の列挙、完全モデルの必須拡張の存在、未知必須拡張の対応可否、以下の意味・参照条件を検証する。未対応機能を成功扱いしない。
+
+| 検証対象 | 意味・参照条件 |
+|---|---|
+| Model / Module / Slot | Model.modules と Module 実体の ID 集合が一致すること。既存 ID スコープと Slot・Connection の参照規則を維持する。Model / Module の Property は一意の所有関係を満たすこと。 |
+| Node | Node ID と index が重複せず、範囲内で、default scene の対象 Node と対応すること。所有 Module が指定される場合は実在すること。Node 階層の循環・複数親を許容しない。 |
+| Geometry | Mesh index と Mesh ID が一対一で、参照対象の Mesh に欠落がないこと。Primitive index は所属 Mesh 内範囲、Primitive ID は Model 内一意。任意の Material / Texture 対応は各標準配列と整合し、Material Slot 参照は実在すること。 |
+| Physics | Body / Collider / Physics Material ID の一意性、Body の所属 Module と anchor Node の実在・anchor の非共有、Collider の一意の所属 Body、Mesh / Physics Material 参照を検証する。未使用 Physics Material は可。 |
+| 物理値 | quaternion の単位性、anchor 変換の剛体としての解決、有限性と慣性の物理妥当性、auto 適用条件、既定値を共通規則で解決する。 |
+| 非凸 Mesh | dynamic / kinematic の非凸衝突形状のエンジン対応は保証せず、Runtime / Adapter 側で診断する。convex_mesh の形状実体の凸性は意味検証。 |
+| 権利 | rights_ref / owner_id の実在を確認する。構造妥当性と利用許諾・Runtime 制御は別とする。 |
+
+JSON Schema は ID 付きオブジェクト配列の ID の一意性、配列間参照、行列・固有値判定を単独で保証しない。数値許容差、auto の閉形式、診断コードの詳細は後続の Validator・テスト設計で確定し、Phase 1A では明示値を指定したデータを使用する。先行コンテンツは独立した検証で確認し、全 Core の完成を待つことを要求しない。
+
+---
+
 ## 19. 運用方針
 
 - ルートスキーマをエントリポイントとする
@@ -1239,6 +1582,7 @@ SansaVRM 拡張群を検証する。
 - 個別スキーマは単独テスト可能とする
 - バージョン更新時は `$id` のパスにバージョンを反映する
 - 下位互換を破る変更はメジャーバージョンアップとする
+- Phase 1A は初版 1.0 の仕様・実スキーマの整合工程であり、未完成の実スキーマを別の正式形式として維持しない。既存データ・テストへの影響は調査して整合対象とし、無通知で上書き・削除しない
 
 ---
 
@@ -1270,6 +1614,565 @@ SansaVRM 拡張群を検証する。
 - 外部ライセンスサービス連携
 - マーケットプレイス固有拡張
 - Schema 自動生成とコード生成の連携
+
+---
+
+## 23. geometry.schema.json
+
+[SansaVRM_geometry の格納規則](./03_glTF拡張仕様.md) と [Geometry Rig Skinning Extension Specification](../30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md) の Phase 1A 対応表を定義する。material_list と texture_list は論理 ID が必要な場合だけ指定する。material_slot_list は論理 Slot を定義し、Primitive の material_slot_id から参照する。描画材質への関連は標準 Primitive.material から復元し、同じ実体の材質値・参照を再格納しない。
+
+ID は defs の Id とする。標準配列の index は非負整数。実体データの存在・対応の完全性は Validator により確認する。source_raw 等のフォーマット固有情報および Rig / Skinning の詳細は既存仕様として保持し、次工程の対象とする。Phase 1A の対応表に未定義の値を無条件に追加して合格としない。
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sansavrm.local/schema/sansavrm/v1/geometry.schema.json",
+  "type": "object",
+  "properties": {
+    "geometry_id": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "mesh_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mesh_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "mesh_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "primitive_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "primitive_id": {
+                  "$ref": "defs.schema.json#/$defs/Id"
+                },
+                "primitive_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "usage": {
+                  "enum": [
+                    "visual",
+                    "collision",
+                    "physics",
+                    "proxy",
+                    "preserve_only"
+                  ]
+                },
+                "material_slot_id": {
+                  "$ref": "defs.schema.json#/$defs/Id"
+                }
+              },
+              "required": [
+                "primitive_id",
+                "primitive_index",
+                "usage"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "mesh_id",
+          "mesh_index",
+          "primitive_list"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "material_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "material_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "material_id",
+          "material_index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "texture_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texture_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "texture_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "texture_id",
+          "texture_index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "material_slot_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_slot_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "material_slot_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "geometry_id",
+    "mesh_list"
+  ],
+  "additionalProperties": false
+}
+```
+
+---
+
+## 24. physics.schema.json
+
+[Physics Extension Specification](../30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md) の Phase 1A の専用共通構造を定義する。static / kinematic の mass を保持する場合は非負の数値とし、center_of_mass / inertia は明示値を保持可能とする。auto は先行範囲の動的剛体について解決する指定であり、static / kinematic は不要な値を省略する。dynamic の mass は正。Collider の translation / rotation はそれぞれ省略可能、恒等 pose を既定値として解決する。Collider の scale は持たない。
+
+shape_type ごとに shape_parameters を個別制約し、異なる形状のパラメータ混在や余分な項目を許容しない。Physics Material の値が欠落する場合は共通規定値を解決する。値の自動挿入や算出演算は JSON Schema の責務ではない。
+
+Joint / Constraint / Spring / Runtime 固有項目、heightfield / custom 等は既存の一般 Physics 仕様から削除しないが、初回の Schema は対応確定済みの Phase 1A 基本形状と Body に限定する。既存形式を取り込む際の保存と変換は後続工程とする。
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sansavrm.local/schema/sansavrm/v1/physics.schema.json",
+  "type": "object",
+  "properties": {
+    "physics_container_id": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "rigid_body_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rigid_body_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "module_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "anchor_node_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "body_type": {
+            "enum": [
+              "static",
+              "dynamic",
+              "kinematic"
+            ]
+          },
+          "mass": {
+            "type": "number",
+            "minimum": 0
+          },
+          "center_of_mass": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "const": "auto"
+              }
+            ]
+          },
+          "inertia": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              },
+              {
+                "const": "auto"
+              }
+            ]
+          },
+          "collider_ref_list": {
+            "type": "array",
+            "items": {
+              "$ref": "defs.schema.json#/$defs/Id"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "rigid_body_id",
+          "module_id",
+          "anchor_node_id",
+          "body_type",
+          "collider_ref_list"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "body_type": {
+              "const": "dynamic"
+            }
+          },
+          "required": [
+            "body_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "mass",
+            "center_of_mass",
+            "inertia"
+          ],
+          "properties": {
+            "mass": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "center_of_mass": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "inertia": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+            }
+          }
+        }
+      }
+    },
+    "collider_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "collider_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "shape_type": {
+            "enum": [
+              "box",
+              "sphere",
+              "capsule",
+              "cylinder",
+              "mesh",
+              "convex_mesh"
+            ]
+          },
+          "transform": {
+            "type": "object",
+            "properties": {
+              "translation": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotation": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            },
+            "additionalProperties": false
+          },
+          "shape_parameters": {
+            "type": "object"
+          },
+          "material_ref": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          }
+        },
+        "required": [
+          "collider_id",
+          "shape_type",
+          "shape_parameters"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "box"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "size": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "size"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "sphere"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "radius"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "capsule"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "cylinder_length": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "radius",
+                    "cylinder_length"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "cylinder"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "radius",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "mesh"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "mesh_id": {
+                      "$ref": "defs.schema.json#/$defs/Id"
+                    }
+                  },
+                  "required": [
+                    "mesh_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "shape_type": {
+                  "const": "convex_mesh"
+                }
+              },
+              "required": [
+                "shape_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "shape_parameters": {
+                  "type": "object",
+                  "properties": {
+                    "mesh_id": {
+                      "$ref": "defs.schema.json#/$defs/Id"
+                    }
+                  },
+                  "required": [
+                    "mesh_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "physics_material_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "physics_material_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "friction": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0.5
+          },
+          "restitution": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0
+          }
+        },
+        "required": [
+          "physics_material_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "physics_container_id",
+    "rigid_body_list",
+    "collider_list"
+  ],
+  "additionalProperties": false
+}
+```
 
 ---
 

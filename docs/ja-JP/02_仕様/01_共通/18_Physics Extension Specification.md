@@ -200,7 +200,7 @@ Format 固有 shape は `custom` または `preserve_only` とし、元情報を
 
 ### 8.3 Phase 1A の Body と Physics Material
 
-- static: 物理挙動で pose が変化しない。kinematic: 外部指示で pose が変わる。いずれも実行に不要な質量・重心・慣性を省略できる。
+- static: 物理挙動で pose が変化しない。kinematic: 外部指示で pose が変わる。いずれも実行に不要な質量・重心・慣性を省略できる。Phase 1A で保持する場合は非負の質量と明示の重心・慣性を指定し、auto は dynamic の値を解決するための指定とする。
 - dynamic: finite な正の mass（kg）、finite な center_of_mass（m）、物理的に妥当な inertia（kg·m²）を解決すること。質量は明示し、密度を暗黙推定しない。center_of_mass は Body 座標の 3 成分または明示的な `"auto"`。inertia は Body 軸・重心基準の対称テンソル 6 成分 [Ixx,Iyy,Izz,Ixy,Ixz,Iyz] または `"auto"`。非対角成分は行列要素（例 Ixy = -∫xy dm）。dynamic では省略・null を auto と扱わない。主慣性モーメントの正値性と三角不等式を検証する。
 - Physics Material は physics_material_list に格納し、physics_material_id で識別する。friction は有限で 0 以上（既定値 0.5）、restitution は有限で 0〜1（既定値 0.0）。Collider.material_ref はこの ID を参照する。参照または個別値省略の場合は共通既定値を使用する。描画 Material の値を物理値に流用しない。
 - 物理エンジンの既定値への無通知置換をしない。摩擦・反発の組合せ則や物理挙動のエンジン間完全一致は本範囲の保証対象外。

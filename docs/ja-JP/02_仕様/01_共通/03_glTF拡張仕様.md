@@ -258,7 +258,7 @@ Phase 1A の完成配布モデルでは `format_version`（文字列 `"1.0"`）�
 
 ### 7.3 任意項目
 
-- `modules`
+- `modules`（部分表現のみ。完成配布モデルでは §7.2 のとおり必須）
 - `slots`
 - `states`
 - `rights_ref`
@@ -587,7 +587,7 @@ action は以下を基本とする。
 
 ### 11.2 normalized
 
-要件定義の Rights Slot に対応する正規化情報を保持する。
+要件定義の Rights Slot に対応する正規化情報を保持する。copyright / license_url は既存要件の項目であり、任意の文字列として保持できる。技術検証用データは実際の許諾を意味しない。
 
 ### 11.3 source_raw
 
@@ -914,8 +914,9 @@ Geometry Container の共通構造は [Geometry Rig Skinning Extension Specifica
 }
 ```
 
-- Mesh ID と標準 `meshes` の index、Primitive ID と所属 Mesh の primitive index を対応付ける。
-- `usage` は Geometry Extension の規定値とする。必要に応じ `material_slot_id` を指定できる。論理的な Material / Texture ID が必要な場合は対応する標準 index との関係を Geometry 拡張に保持する。材質値や標準 Primitive の材質参照は複製しない。
+- Mesh ID と標準 `meshes` の index、Primitive ID と所属 Mesh の primitive index を対応付ける。`geometry_id` と `mesh_list`、各 Mesh の `mesh_id` / `mesh_index` / `primitive_list`、各 Primitive の `primitive_id` / `primitive_index` / `usage` は必須とする。
+- `usage` は Geometry Extension の規定値とする。必要に応じ `material_slot_id` を指定できる。`material_list` は任意の Material ID / index 対応（material_id / material_index）、`texture_list` は任意の Texture ID / index 対応（texture_id / texture_index）とする。
+- `material_slot_list` は任意の論理 Material Slot 一覧（material_slot_id、任意の name）とし、Primitive の material_slot_id が指定される場合はこの一覧を参照する。描画材質への関連は標準 Primitive.material から復元し、材質値や標準参照を複製しない。
 - 衝突用 Mesh も標準 `meshes` に格納する。専用衝突 Mesh は描画 Node に関連付けない。Collider は Mesh 全体を参照する。一部 Primitive のみを使う場合は別 Mesh として定義する（accessor 等は共有可）。
 - 本節は Rig / Skinning や既存 Preservation 要件を廃止しない。
 
@@ -956,9 +957,10 @@ Physics の論理構造・単位・値の解釈は [Physics Extension Specificat
 - Body の anchor、所属 Module、Collider 参照は ID。Collider の局所 `transform` は translation / rotation のみで、省略は恒等 pose。
 - Collider の `shape_parameters` は shape_type に応じた寸法または mesh_id とする。任意の `material_ref` は Physics Material ID を参照し、描画材質を参照しない。
 - Physics Material のフィールドは `physics_material_id`、`friction`、`restitution`。省略時は Physics Extension の規定値を解決する。
-- dynamic の mass は有限正値。center_of_mass は 3 要素の数値配列または文字列 `"auto"`、inertia は 6 要素の数値配列または `"auto"`。dynamic はいずれも必須で、null や欠落を自動指定とみなさない。static / kinematic は不要な量を省略できる。
+- dynamic の mass は有限正値。center_of_mass は 3 要素の数値配列または文字列 `"auto"`、inertia は 6 要素の数値配列または `"auto"`。dynamic はいずれも必須で、null や欠落を自動指定とみなさない。static / kinematic は不要な量を省略でき、保持する場合は非負の mass と明示の重心・慣性を指定する。
 - 自動算出処理の実装前に利用するサンプルでは明示値を指定する。Joint / Constraint 等の既存定義は本節によって廃止しない。
 - 上記の拡張名は SansaVRM 独自のものであり、Khronos に登録済みの標準拡張を意味しない。
+- Phase 1A の Geometry / Physics の型・必須項目・検証規則は [JSONスキーマ仕様](./04_JSONスキーマ仕様.md) に従う。
 
 ---
 

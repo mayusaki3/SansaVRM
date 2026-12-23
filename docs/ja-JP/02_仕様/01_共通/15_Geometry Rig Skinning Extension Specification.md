@@ -183,6 +183,8 @@ binding_target
 
 Material の shader / rendering 詳細は別仕様または Compatibility Extension 側で扱う。
 
+Phase 1A の GLB 対応表では material_slot_id と任意の name を保持し、Primitive から Material Slot を参照する。標準の材質結合・binding_target に相当する関係は Primitive の標準参照から復元し、元形式固有の source_material_ref 等を必須にはしない。
+
 ### 5.6 Phase 1A の共通形状
 
 Node から同一 Mesh を複数参照できる。Geometry は Model に属し、Module 分割と独立する。描画材質と Physics Material は区別する。描画用・衝突用 Mesh は実体を共有できるが、専用衝突 Mesh を描画 Node に結び付けない。Collider は参照 Mesh 全体を使用する。
