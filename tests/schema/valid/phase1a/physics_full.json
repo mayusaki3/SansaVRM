@@ -1,0 +1,125 @@
+{
+  "physics_container_id": "physics/test",
+  "name": "Synthetic test physics",
+  "rigid_body_list": [
+    {
+      "rigid_body_id": "body/dynamic",
+      "module_id": "module/base",
+      "anchor_node_id": "node/a",
+      "name": "Dynamic",
+      "body_type": "dynamic",
+      "mass": 1,
+      "center_of_mass": [
+        0,
+        0,
+        0
+      ],
+      "inertia": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0,
+        0,
+        0
+      ],
+      "collider_ref_list": [
+        "collider/box"
+      ]
+    },
+    {
+      "rigid_body_id": "body/static",
+      "module_id": "module/base",
+      "anchor_node_id": "node/b",
+      "body_type": "static",
+      "collider_ref_list": [
+        "collider/sphere",
+        "collider/capsule",
+        "collider/cylinder",
+        "collider/mesh"
+      ]
+    },
+    {
+      "rigid_body_id": "body/kinematic",
+      "module_id": "module/part",
+      "anchor_node_id": "node/c",
+      "body_type": "kinematic",
+      "collider_ref_list": [
+        "collider/convex"
+      ]
+    }
+  ],
+  "collider_list": [
+    {
+      "collider_id": "collider/box",
+      "shape_type": "box",
+      "shape_parameters": {
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "material_ref": "physics-material/test"
+    },
+    {
+      "collider_id": "collider/sphere",
+      "shape_type": "sphere",
+      "shape_parameters": {
+        "radius": 0.5
+      }
+    },
+    {
+      "collider_id": "collider/capsule",
+      "shape_type": "capsule",
+      "shape_parameters": {
+        "radius": 0.5,
+        "cylinder_length": 1
+      }
+    },
+    {
+      "collider_id": "collider/cylinder",
+      "shape_type": "cylinder",
+      "shape_parameters": {
+        "radius": 0.5,
+        "height": 1
+      }
+    },
+    {
+      "collider_id": "collider/mesh",
+      "shape_type": "mesh",
+      "shape_parameters": {
+        "mesh_id": "mesh/collision"
+      }
+    },
+    {
+      "collider_id": "collider/convex",
+      "shape_type": "convex_mesh",
+      "shape_parameters": {
+        "mesh_id": "mesh/collision"
+      }
+    }
+  ],
+  "physics_material_list": [
+    {
+      "physics_material_id": "physics-material/test",
+      "friction": 0.5,
+      "restitution": 0
+    },
+    {
+      "physics_material_id": "physics-material/default"
+    }
+  ]
+}

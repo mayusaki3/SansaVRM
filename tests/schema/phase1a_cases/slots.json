@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "SCHEMA-P1A-147",
+    "group": "slots",
+    "title": "Slot全項目",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-148",
+    "group": "slots",
+    "title": "Slot最小",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots",
+        "value": [
+          {
+            "slot_id": "slot/min",
+            "slot_type": "Structure",
+            "owner_module_id": "module/base"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-149",
+    "group": "slots",
+    "title": "Slotゼロ",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-150",
+    "group": "slots",
+    "title": "root: slots 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "slots"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-151",
+    "group": "slots",
+    "title": "/slots: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-152",
+    "group": "slots",
+    "title": "root: 未定義項目",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-153",
+    "group": "slots",
+    "title": "/slots/0: slot_id 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/slot_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "required",
+      "missing": "slot_id"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-154",
+    "group": "slots",
+    "title": "/slots/0: slot_type 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/slot_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "required",
+      "missing": "slot_type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-155",
+    "group": "slots",
+    "title": "/slots/0: owner_module_id 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/owner_module_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "required",
+      "missing": "owner_module_id"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-156",
+    "group": "slots",
+    "title": "/slots/0/slot_id: 空ID",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/slot_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-157",
+    "group": "slots",
+    "title": "/slots/0/slot_id: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/slot_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-158",
+    "group": "slots",
+    "title": "/slots/0/owner_module_id: 空ID",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/owner_module_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/owner_module_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-159",
+    "group": "slots",
+    "title": "/slots/0/owner_module_id: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/owner_module_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/owner_module_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-160",
+    "group": "slots",
+    "title": "Slot type Structure",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Structure"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-161",
+    "group": "slots",
+    "title": "Slot type Equipment",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Equipment"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-162",
+    "group": "slots",
+    "title": "Slot type State",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "State"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-163",
+    "group": "slots",
+    "title": "Slot type Rights",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Rights"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-164",
+    "group": "slots",
+    "title": "Slot type Revenue",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Revenue"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-165",
+    "group": "slots",
+    "title": "Slot type Physics",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Physics"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-166",
+    "group": "slots",
+    "title": "Slot type Control",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Control"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-167",
+    "group": "slots",
+    "title": "Slot type Sensor",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Sensor"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-168",
+    "group": "slots",
+    "title": "Slot type Actuator",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Actuator"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-169",
+    "group": "slots",
+    "title": "Slot type Compatibility",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Compatibility"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-170",
+    "group": "slots",
+    "title": "Slot type SemanticTag",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "SemanticTag"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-171",
+    "group": "slots",
+    "title": "Slot type Morph",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Morph"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-172",
+    "group": "slots",
+    "title": "Slot type Animation",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Animation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-173",
+    "group": "slots",
+    "title": "Slot type Custom",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "Custom"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-174",
+    "group": "slots",
+    "title": "未定義 Slot type",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/slot_type",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/slot_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-175",
+    "group": "slots",
+    "title": "旧名 type を追加",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/slots/0/type",
+        "value": "Equipment"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-176",
+    "group": "slots",
+    "title": "旧名 connection_rule を追加",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/slots/0/connection_rule",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-177",
+    "group": "slots",
+    "title": "/slots/0/target_slot_types: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/target_slot_types",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/target_slot_types",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-178",
+    "group": "slots",
+    "title": "/slots/0/current_connections: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/current_connections",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/current_connections",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-179",
+    "group": "slots",
+    "title": "/slots/0/constraints: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/constraints",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/constraints",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-180",
+    "group": "slots",
+    "title": "/slots/0/properties: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/properties",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/properties",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-181",
+    "group": "slots",
+    "title": "/slots/0/target_slot_types/0: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/target_slot_types/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/target_slot_types/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-182",
+    "group": "slots",
+    "title": "/slots/0/current_connections/0: 空ID",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/current_connections/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/current_connections/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-183",
+    "group": "slots",
+    "title": "/slots/0/current_connections/0: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/current_connections/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/current_connections/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-184",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-185",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: min_connections 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/connection_rules/min_connections"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "required",
+      "missing": "min_connections"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-186",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: max_connections 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/connection_rules/max_connections"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "required",
+      "missing": "max_connections"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-187",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: exclusive 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/connection_rules/exclusive"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "required",
+      "missing": "exclusive"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-188",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: replace_mode 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/connection_rules/replace_mode"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "required",
+      "missing": "replace_mode"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-189",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: priority 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/connection_rules/priority"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "required",
+      "missing": "priority"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-190",
+    "group": "slots",
+    "title": "負の接続数",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/min_connections",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/min_connections",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-191",
+    "group": "slots",
+    "title": "/slots/0/connection_rules/min_connections: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/min_connections",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/min_connections",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-192",
+    "group": "slots",
+    "title": "負の接続数",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/max_connections",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/max_connections",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-193",
+    "group": "slots",
+    "title": "/slots/0/connection_rules/max_connections: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/max_connections",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/max_connections",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-194",
+    "group": "slots",
+    "title": "/slots/0/connection_rules/exclusive: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/exclusive",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/exclusive",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-195",
+    "group": "slots",
+    "title": "/slots/0/connection_rules/priority: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/priority",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/priority",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-196",
+    "group": "slots",
+    "title": "replace_mode が空",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/replace_mode",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/replace_mode",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-197",
+    "group": "slots",
+    "title": "/slots/0/connection_rules/replace_mode: 不正な型",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0/connection_rules/replace_mode",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules/replace_mode",
+      "keyword": "type"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-198",
+    "group": "slots",
+    "title": "/slots/0/connection_rules: 未定義項目",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/slots/0/connection_rules/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/connection_rules",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-199",
+    "group": "slots",
+    "title": "Slot内Propertyの context 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/constraints/0/context"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/constraints/0",
+      "keyword": "required",
+      "missing": "context"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  },
+  {
+    "id": "SCHEMA-P1A-200",
+    "group": "slots",
+    "title": "Slot内Propertyの context 欠落",
+    "schema": "slots.schema.json",
+    "fixture": "tests/schema/valid/phase1a/slots_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/slots/0/properties/0/context"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0/properties/0",
+      "keyword": "required",
+      "missing": "context"
+    },
+    "sec_id": "sec_0fpvgz6ijt6v"
+  }
+]

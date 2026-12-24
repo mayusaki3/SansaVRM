@@ -1,0 +1,10 @@
+{
+  "property_id": "prop/test",
+  "key": "display_name",
+  "value": {
+    "type": "String",
+    "data": "TEST"
+  },
+  "property_type": "Metadata",
+  "context": "Description"
+}

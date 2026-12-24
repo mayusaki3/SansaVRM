@@ -1,0 +1,3316 @@
+[
+  {
+    "id": "SCHEMA-P1A-318",
+    "group": "physics",
+    "title": "基本6形状・Body3種・物理材質",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-319",
+    "group": "physics",
+    "title": "Physics Container 最小（空一覧）",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list",
+        "value": []
+      },
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": []
+      },
+      {
+        "op": "remove",
+        "path": "/physics_material_list"
+      },
+      {
+        "op": "remove",
+        "path": "/name"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-320",
+    "group": "physics",
+    "title": "root: physics_container_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/physics_container_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "physics_container_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-321",
+    "group": "physics",
+    "title": "root: rigid_body_list 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "rigid_body_list"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-322",
+    "group": "physics",
+    "title": "root: collider_list 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "collider_list"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-323",
+    "group": "physics",
+    "title": "/physics_container_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_container_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_container_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-324",
+    "group": "physics",
+    "title": "/physics_container_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_container_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_container_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-325",
+    "group": "physics",
+    "title": "/name: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/name",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/name",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-326",
+    "group": "physics",
+    "title": "root: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/joint_list",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-327",
+    "group": "physics",
+    "title": "/rigid_body_list: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-328",
+    "group": "physics",
+    "title": "/collider_list: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-329",
+    "group": "physics",
+    "title": "/physics_material_list: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-330",
+    "group": "physics",
+    "title": "/rigid_body_list/0: rigid_body_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/rigid_body_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "rigid_body_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-331",
+    "group": "physics",
+    "title": "/rigid_body_list/0: module_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/module_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "module_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-332",
+    "group": "physics",
+    "title": "/rigid_body_list/0: anchor_node_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/anchor_node_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "anchor_node_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-333",
+    "group": "physics",
+    "title": "/rigid_body_list/0: body_type 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/body_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "body_type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-334",
+    "group": "physics",
+    "title": "/rigid_body_list/0: collider_ref_list 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/collider_ref_list"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "collider_ref_list"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-335",
+    "group": "physics",
+    "title": "/rigid_body_list/0: mass 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/mass"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "mass"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-336",
+    "group": "physics",
+    "title": "/rigid_body_list/0: center_of_mass 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/center_of_mass"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "center_of_mass"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-337",
+    "group": "physics",
+    "title": "/rigid_body_list/0: inertia 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rigid_body_list/0/inertia"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "required",
+      "missing": "inertia"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-338",
+    "group": "physics",
+    "title": "/rigid_body_list/0/rigid_body_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/rigid_body_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/rigid_body_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-339",
+    "group": "physics",
+    "title": "/rigid_body_list/0/rigid_body_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/rigid_body_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/rigid_body_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-340",
+    "group": "physics",
+    "title": "/rigid_body_list/0/module_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/module_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/module_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-341",
+    "group": "physics",
+    "title": "/rigid_body_list/0/module_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/module_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/module_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-342",
+    "group": "physics",
+    "title": "/rigid_body_list/0/anchor_node_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/anchor_node_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/anchor_node_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-343",
+    "group": "physics",
+    "title": "/rigid_body_list/0/anchor_node_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/anchor_node_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/anchor_node_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-344",
+    "group": "physics",
+    "title": "/rigid_body_list/0/name: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/name",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/name",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-345",
+    "group": "physics",
+    "title": "/rigid_body_list/0: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/0/gravity",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-346",
+    "group": "physics",
+    "title": "未対応 Body type",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/body_type",
+        "value": "trigger"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/body_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-347",
+    "group": "physics",
+    "title": "/rigid_body_list/1: 物理量明示",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/mass",
+        "value": 0
+      },
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/center_of_mass",
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/inertia",
+        "value": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-348",
+    "group": "physics",
+    "title": "/rigid_body_list/1: auto 重心不可",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/center_of_mass",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/1/center_of_mass",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-349",
+    "group": "physics",
+    "title": "/rigid_body_list/1: auto 慣性不可",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/1/inertia",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-350",
+    "group": "physics",
+    "title": "/rigid_body_list/1: 負質量",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/1/mass",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/1/mass",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-351",
+    "group": "physics",
+    "title": "/rigid_body_list/2: 物理量明示",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/mass",
+        "value": 0
+      },
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/center_of_mass",
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/inertia",
+        "value": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-352",
+    "group": "physics",
+    "title": "/rigid_body_list/2: auto 重心不可",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/center_of_mass",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/2/center_of_mass",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-353",
+    "group": "physics",
+    "title": "/rigid_body_list/2: auto 慣性不可",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/2/inertia",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-354",
+    "group": "physics",
+    "title": "/rigid_body_list/2: 負質量",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/2/mass",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/2/mass",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-355",
+    "group": "physics",
+    "title": "dynamic: 重心のみ auto",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-356",
+    "group": "physics",
+    "title": "dynamic: 慣性のみ auto",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-357",
+    "group": "physics",
+    "title": "dynamic: 重心・慣性 auto",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": "auto"
+      },
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-358",
+    "group": "physics",
+    "title": "dynamic: 質量ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/mass",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/mass",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-359",
+    "group": "physics",
+    "title": "dynamic: 負質量",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/mass",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/mass",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-360",
+    "group": "physics",
+    "title": "/rigid_body_list/0/mass: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/mass",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/mass",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-361",
+    "group": "physics",
+    "title": "/rigid_body_list/0/mass: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/mass",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/mass",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-362",
+    "group": "physics",
+    "title": "center_of_mass: null",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-363",
+    "group": "physics",
+    "title": "center_of_mass: 未知文字列",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": "AUTO"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-364",
+    "group": "physics",
+    "title": "center_of_mass: 要素不足",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": [
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-365",
+    "group": "physics",
+    "title": "center_of_mass: 要素過多",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-366",
+    "group": "physics",
+    "title": "center_of_mass: 要素型不正",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": [
+          "x",
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-367",
+    "group": "physics",
+    "title": "center_of_mass: object",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/center_of_mass",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/center_of_mass",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-368",
+    "group": "physics",
+    "title": "inertia: null",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-369",
+    "group": "physics",
+    "title": "inertia: 未知文字列",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": "AUTO"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-370",
+    "group": "physics",
+    "title": "inertia: 要素不足",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-371",
+    "group": "physics",
+    "title": "inertia: 要素過多",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-372",
+    "group": "physics",
+    "title": "inertia: 要素型不正",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": [
+          "x",
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-373",
+    "group": "physics",
+    "title": "inertia: object",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/inertia",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/inertia",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-374",
+    "group": "physics",
+    "title": "/rigid_body_list/0/collider_ref_list: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/collider_ref_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/collider_ref_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-375",
+    "group": "physics",
+    "title": "/rigid_body_list/0/collider_ref_list/0: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/collider_ref_list/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/collider_ref_list/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-376",
+    "group": "physics",
+    "title": "/rigid_body_list/0/collider_ref_list/0: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/collider_ref_list/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/collider_ref_list/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-377",
+    "group": "physics",
+    "title": "Collider参照重複",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rigid_body_list/0/collider_ref_list/-",
+        "value": "collider/box"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rigid_body_list/0/collider_ref_list",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-378",
+    "group": "physics",
+    "title": "Collider参照空（構造判定のみ）",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rigid_body_list/0/collider_ref_list",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-379",
+    "group": "physics",
+    "title": "/collider_list/0: collider_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/collider_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0",
+      "keyword": "required",
+      "missing": "collider_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-380",
+    "group": "physics",
+    "title": "/collider_list/0: shape_type 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/shape_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0",
+      "keyword": "required",
+      "missing": "shape_type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-381",
+    "group": "physics",
+    "title": "/collider_list/0: shape_parameters 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/shape_parameters"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0",
+      "keyword": "required",
+      "missing": "shape_parameters"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-382",
+    "group": "physics",
+    "title": "/collider_list/0/collider_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/collider_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/collider_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-383",
+    "group": "physics",
+    "title": "/collider_list/0/collider_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/collider_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/collider_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-384",
+    "group": "physics",
+    "title": "/collider_list/0: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/0/scale",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-385",
+    "group": "physics",
+    "title": "未対応 Collider type",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_type",
+        "value": "heightfield"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-386",
+    "group": "physics",
+    "title": "/collider_list/0/transform: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-387",
+    "group": "physics",
+    "title": "transform全省略",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/transform"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-388",
+    "group": "physics",
+    "title": "translationのみ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/transform/rotation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-389",
+    "group": "physics",
+    "title": "rotationのみ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/transform/translation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-390",
+    "group": "physics",
+    "title": "空 transform（両既定値）",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-391",
+    "group": "physics",
+    "title": "/collider_list/0/transform: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/0/transform/scale",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-392",
+    "group": "physics",
+    "title": "/collider_list/0/transform/translation: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/translation",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/translation",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-393",
+    "group": "physics",
+    "title": "/collider_list/0/transform/translation: 要素不足",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/translation",
+        "value": [
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/translation",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-394",
+    "group": "physics",
+    "title": "/collider_list/0/transform/translation: 要素過多",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/translation",
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/translation",
+      "keyword": "maxItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-395",
+    "group": "physics",
+    "title": "/collider_list/0/transform/translation/0: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/translation/0",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/translation/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-396",
+    "group": "physics",
+    "title": "/collider_list/0/transform/rotation: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/rotation",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/rotation",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-397",
+    "group": "physics",
+    "title": "/collider_list/0/transform/rotation: 要素不足",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/rotation",
+        "value": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/rotation",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-398",
+    "group": "physics",
+    "title": "/collider_list/0/transform/rotation: 要素過多",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/rotation",
+        "value": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/rotation",
+      "keyword": "maxItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-399",
+    "group": "physics",
+    "title": "/collider_list/0/transform/rotation/0: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/transform/rotation/0",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/transform/rotation/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-400",
+    "group": "physics",
+    "title": "/collider_list/0/material_ref: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/material_ref",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/material_ref",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-401",
+    "group": "physics",
+    "title": "/collider_list/0/material_ref: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/material_ref",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/material_ref",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-402",
+    "group": "physics",
+    "title": "material_ref省略",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/material_ref"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-403",
+    "group": "physics",
+    "title": "Physics Material一覧・参照省略",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/material_ref"
+      },
+      {
+        "op": "remove",
+        "path": "/physics_material_list"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-404",
+    "group": "physics",
+    "title": "box: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/box",
+            "shape_type": "box",
+            "shape_parameters": {
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "transform": {
+              "translation": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "material_ref": "physics-material/test"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-405",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-406",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters: size 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/0/shape_parameters/size"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters",
+      "keyword": "required",
+      "missing": "size"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-407",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/0/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-408",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-409",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size: 要素不足",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size",
+        "value": [
+          1,
+          1
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-410",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size: 要素過多",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size",
+        "value": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size",
+      "keyword": "maxItems"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-411",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/0: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/0",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-412",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/0: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/0",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/0",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-413",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/0: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/0",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/0",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-414",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/0: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/0",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-415",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/1: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/1",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/1",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-416",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/1: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/1",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/1",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-417",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/1: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/1",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/1",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-418",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/2: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/2",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/2",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-419",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/2: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/2",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/2",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-420",
+    "group": "physics",
+    "title": "/collider_list/0/shape_parameters/size/2: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_parameters/size/2",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters/size/2",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-421",
+    "group": "physics",
+    "title": "sphere: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/sphere",
+            "shape_type": "sphere",
+            "shape_parameters": {
+              "radius": 0.5
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-422",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/1/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-423",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters: radius 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/1/shape_parameters/radius"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters",
+      "keyword": "required",
+      "missing": "radius"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-424",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/1/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-425",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters/radius: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/1/shape_parameters/radius",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-426",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters/radius: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/1/shape_parameters/radius",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-427",
+    "group": "physics",
+    "title": "/collider_list/1/shape_parameters/radius: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/1/shape_parameters/radius",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/1/shape_parameters/radius",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-428",
+    "group": "physics",
+    "title": "capsule: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/capsule",
+            "shape_type": "capsule",
+            "shape_parameters": {
+              "radius": 0.5,
+              "cylinder_length": 1
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-429",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-430",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters: radius 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/2/shape_parameters/radius"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters",
+      "keyword": "required",
+      "missing": "radius"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-431",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters: cylinder_length 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/2/shape_parameters/cylinder_length"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters",
+      "keyword": "required",
+      "missing": "cylinder_length"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-432",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/2/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-433",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters/radius: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/radius",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-434",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters/radius: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/radius",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-435",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters/radius: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/radius",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters/radius",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-436",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters/cylinder_length: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/cylinder_length",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters/cylinder_length",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-437",
+    "group": "physics",
+    "title": "/collider_list/2/shape_parameters/cylinder_length: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/cylinder_length",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/2/shape_parameters/cylinder_length",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-438",
+    "group": "physics",
+    "title": "Capsule 円筒部長ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/2/shape_parameters/cylinder_length",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-439",
+    "group": "physics",
+    "title": "cylinder: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/cylinder",
+            "shape_type": "cylinder",
+            "shape_parameters": {
+              "radius": 0.5,
+              "height": 1
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-440",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-441",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters: radius 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/3/shape_parameters/radius"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters",
+      "keyword": "required",
+      "missing": "radius"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-442",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters: height 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/3/shape_parameters/height"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters",
+      "keyword": "required",
+      "missing": "height"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-443",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/3/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-444",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/radius: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/radius",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-445",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/radius: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/radius",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/radius",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-446",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/radius: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/radius",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/radius",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-447",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/height: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/height",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/height",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-448",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/height: ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/height",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/height",
+      "keyword": "exclusiveMinimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-449",
+    "group": "physics",
+    "title": "/collider_list/3/shape_parameters/height: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/3/shape_parameters/height",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/3/shape_parameters/height",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-450",
+    "group": "physics",
+    "title": "mesh: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/mesh",
+            "shape_type": "mesh",
+            "shape_parameters": {
+              "mesh_id": "mesh/collision"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-451",
+    "group": "physics",
+    "title": "/collider_list/4/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/4/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/4/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-452",
+    "group": "physics",
+    "title": "/collider_list/4/shape_parameters: mesh_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/4/shape_parameters/mesh_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/4/shape_parameters",
+      "keyword": "required",
+      "missing": "mesh_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-453",
+    "group": "physics",
+    "title": "/collider_list/4/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/4/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/4/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-454",
+    "group": "physics",
+    "title": "/collider_list/4/shape_parameters/mesh_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/4/shape_parameters/mesh_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/4/shape_parameters/mesh_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-455",
+    "group": "physics",
+    "title": "/collider_list/4/shape_parameters/mesh_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/4/shape_parameters/mesh_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/4/shape_parameters/mesh_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-456",
+    "group": "physics",
+    "title": "convex_mesh: 単独形状を受理",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list",
+        "value": [
+          {
+            "collider_id": "collider/convex",
+            "shape_type": "convex_mesh",
+            "shape_parameters": {
+              "mesh_id": "mesh/collision"
+            }
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-457",
+    "group": "physics",
+    "title": "/collider_list/5/shape_parameters: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/5/shape_parameters",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/5/shape_parameters",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-458",
+    "group": "physics",
+    "title": "/collider_list/5/shape_parameters: mesh_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/collider_list/5/shape_parameters/mesh_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/5/shape_parameters",
+      "keyword": "required",
+      "missing": "mesh_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-459",
+    "group": "physics",
+    "title": "/collider_list/5/shape_parameters: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/5/shape_parameters/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/5/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-460",
+    "group": "physics",
+    "title": "/collider_list/5/shape_parameters/mesh_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/5/shape_parameters/mesh_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/5/shape_parameters/mesh_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-461",
+    "group": "physics",
+    "title": "/collider_list/5/shape_parameters/mesh_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/5/shape_parameters/mesh_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/5/shape_parameters/mesh_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-462",
+    "group": "physics",
+    "title": "box に sphere radius 混在",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/collider_list/0/shape_parameters/radius",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-463",
+    "group": "physics",
+    "title": "shape_type変更で旧パラメータ不整合",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/collider_list/0/shape_type",
+        "value": "sphere"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/collider_list/0/shape_parameters",
+      "keyword": "required",
+      "missing": "radius"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-464",
+    "group": "physics",
+    "title": "/physics_material_list/0: physics_material_id 欠落",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/physics_material_list/0/physics_material_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0",
+      "keyword": "required",
+      "missing": "physics_material_id"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-465",
+    "group": "physics",
+    "title": "/physics_material_list/0/physics_material_id: 空ID",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/physics_material_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/physics_material_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-466",
+    "group": "physics",
+    "title": "/physics_material_list/0/physics_material_id: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/physics_material_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/physics_material_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-467",
+    "group": "physics",
+    "title": "/physics_material_list/0: 未定義項目",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/physics_material_list/0/density",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-468",
+    "group": "physics",
+    "title": "/physics_material_list/0/friction: 負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/friction",
+        "value": -0.1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/friction",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-469",
+    "group": "physics",
+    "title": "/physics_material_list/0/friction: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/friction",
+        "value": "1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/friction",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-470",
+    "group": "physics",
+    "title": "摩擦係数ゼロ",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/friction",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-471",
+    "group": "physics",
+    "title": "摩擦係数1超を許容",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/friction",
+        "value": 2
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-472",
+    "group": "physics",
+    "title": "反発係数負値",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/restitution",
+        "value": -0.01
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/restitution",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-473",
+    "group": "physics",
+    "title": "反発係数1超",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/restitution",
+        "value": 1.01
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/restitution",
+      "keyword": "maximum"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-474",
+    "group": "physics",
+    "title": "/physics_material_list/0/restitution: 不正な型",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/restitution",
+        "value": "0"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/physics_material_list/0/restitution",
+      "keyword": "type"
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-475",
+    "group": "physics",
+    "title": "反発係数1",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/physics_material_list/0/restitution",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  },
+  {
+    "id": "SCHEMA-P1A-476",
+    "group": "physics",
+    "title": "材質値省略（値をスキーマで自動挿入しない）",
+    "schema": "physics.schema.json",
+    "fixture": "tests/schema/valid/phase1a/physics_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/physics_material_list/0/friction"
+      },
+      {
+        "op": "remove",
+        "path": "/physics_material_list/0/restitution"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_g92wmch96f7u"
+  }
+]

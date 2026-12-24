@@ -1,0 +1,411 @@
+{
+  "asset": {
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": 0
+    },
+    {
+      "mesh": 0,
+      "translation": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "mesh": 0,
+      "translation": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "extensionsUsed": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots",
+    "SansaVRM_geometry",
+    "SansaVRM_rights",
+    "SansaVRM_physics"
+  ],
+  "extensionsRequired": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots",
+    "SansaVRM_geometry",
+    "SansaVRM_physics"
+  ],
+  "extensions": {
+    "SansaVRM_model": {
+      "model_id": "model/test/object",
+      "format_version": "1.0",
+      "modules": [
+        "module/base",
+        "module/part"
+      ],
+      "nodes": [
+        {
+          "node_id": "node/root",
+          "node_index": 0
+        },
+        {
+          "node_id": "node/a",
+          "node_index": 1,
+          "owner_module_id": "module/base"
+        },
+        {
+          "node_id": "node/b",
+          "node_index": 2,
+          "owner_module_id": "module/base"
+        },
+        {
+          "node_id": "node/c",
+          "node_index": 3,
+          "owner_module_id": "module/part"
+        }
+      ],
+      "rights_ref": "rights/test/object",
+      "properties": [
+        {
+          "property_id": "prop/test",
+          "key": "display_name",
+          "value": {
+            "type": "String",
+            "data": "TEST"
+          },
+          "property_type": "Metadata",
+          "context": "Description"
+        }
+      ]
+    },
+    "SansaVRM_modules": {
+      "modules": [
+        {
+          "module_id": "module/base",
+          "type": "WorldObject"
+        },
+        {
+          "module_id": "module/part",
+          "type": "Prop"
+        }
+      ]
+    },
+    "SansaVRM_slots": {
+      "slots": []
+    },
+    "SansaVRM_rights": {
+      "rights": [
+        {
+          "rights_id": "rights/test/object",
+          "owner_id": "model/test/object",
+          "normalized": {
+            "authors": [
+              "TEST DATA"
+            ],
+            "license_name": "TEST ONLY - NOT A LICENSE",
+            "commercial_use_allowed": false,
+            "redistribution_allowed": false,
+            "modification_allowed": false,
+            "attribution_required": false,
+            "violent_expression_allowed": false,
+            "sexual_expression_allowed": false,
+            "political_or_religious_use_allowed": false,
+            "prohibited_uses": [
+              "test-only data"
+            ],
+            "additional_notes": "SYNTHETIC TEST DATA; NOT ACTUAL RIGHTS OR PERMISSION.",
+            "copyright": "TEST DATA",
+            "license_url": "https://example.invalid/test-only"
+          },
+          "source_raw": {
+            "format_type": "custom",
+            "raw": {
+              "test_only": true
+            }
+          },
+          "diagnostics": []
+        }
+      ]
+    },
+    "SansaVRM_geometry": {
+      "geometry_id": "geometry/test",
+      "mesh_list": [
+        {
+          "mesh_id": "mesh/visual",
+          "mesh_index": 0,
+          "primitive_list": [
+            {
+              "primitive_id": "primitive/visual",
+              "primitive_index": 0,
+              "usage": "visual",
+              "material_slot_id": "material-slot/main"
+            }
+          ]
+        },
+        {
+          "mesh_id": "mesh/collision",
+          "mesh_index": 1,
+          "primitive_list": [
+            {
+              "primitive_id": "primitive/collision",
+              "primitive_index": 0,
+              "usage": "collision"
+            }
+          ]
+        }
+      ],
+      "material_list": [
+        {
+          "material_id": "material/main",
+          "material_index": 0
+        }
+      ],
+      "texture_list": [
+        {
+          "texture_id": "texture/main",
+          "texture_index": 0
+        }
+      ],
+      "material_slot_list": [
+        {
+          "material_slot_id": "material-slot/main",
+          "name": "Test material slot"
+        }
+      ]
+    },
+    "SansaVRM_physics": {
+      "physics_container_id": "physics/test",
+      "name": "Synthetic test physics",
+      "rigid_body_list": [
+        {
+          "rigid_body_id": "body/dynamic",
+          "module_id": "module/base",
+          "anchor_node_id": "node/a",
+          "name": "Dynamic",
+          "body_type": "dynamic",
+          "mass": 1,
+          "center_of_mass": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0,
+            0,
+            0
+          ],
+          "collider_ref_list": [
+            "collider/box"
+          ]
+        },
+        {
+          "rigid_body_id": "body/static",
+          "module_id": "module/base",
+          "anchor_node_id": "node/b",
+          "body_type": "static",
+          "collider_ref_list": [
+            "collider/sphere",
+            "collider/capsule",
+            "collider/cylinder",
+            "collider/mesh"
+          ]
+        },
+        {
+          "rigid_body_id": "body/kinematic",
+          "module_id": "module/part",
+          "anchor_node_id": "node/c",
+          "body_type": "kinematic",
+          "collider_ref_list": [
+            "collider/convex"
+          ]
+        }
+      ],
+      "collider_list": [
+        {
+          "collider_id": "collider/box",
+          "shape_type": "box",
+          "shape_parameters": {
+            "size": [
+              1,
+              1,
+              1
+            ]
+          },
+          "transform": {
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "material_ref": "physics-material/test"
+        },
+        {
+          "collider_id": "collider/sphere",
+          "shape_type": "sphere",
+          "shape_parameters": {
+            "radius": 0.5
+          }
+        },
+        {
+          "collider_id": "collider/capsule",
+          "shape_type": "capsule",
+          "shape_parameters": {
+            "radius": 0.5,
+            "cylinder_length": 1
+          }
+        },
+        {
+          "collider_id": "collider/cylinder",
+          "shape_type": "cylinder",
+          "shape_parameters": {
+            "radius": 0.5,
+            "height": 1
+          }
+        },
+        {
+          "collider_id": "collider/mesh",
+          "shape_type": "mesh",
+          "shape_parameters": {
+            "mesh_id": "mesh/collision"
+          }
+        },
+        {
+          "collider_id": "collider/convex",
+          "shape_type": "convex_mesh",
+          "shape_parameters": {
+            "mesh_id": "mesh/collision"
+          }
+        }
+      ],
+      "physics_material_list": [
+        {
+          "physics_material_id": "physics-material/test",
+          "friction": 0.5,
+          "restitution": 0
+        },
+        {
+          "physics_material_id": "physics-material/default"
+        }
+      ]
+    }
+  },
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "source": 0
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/png",
+      "bufferView": 2
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 144
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 48,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 48,
+      "byteLength": 24,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 72,
+      "byteLength": 68
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC3",
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5123,
+      "count": 12,
+      "type": "SCALAR"
+    }
+  ]
+}

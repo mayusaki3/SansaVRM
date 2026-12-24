@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "VALIDATOR-P1A-001",
+    "title": "最小Modelのメタデータ",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "schema_expected": true,
+    "changes": [],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "metadata_consistent"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-002",
+    "title": "描画Model・Mesh共有・任意Rights",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "metadata_consistent"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-003",
+    "title": "Body・Collider・論理ID対応・物理材質",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "metadata_consistent"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-004",
+    "title": "ModelのModule IDと実体の不一致",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/modules/1",
+        "value": "module/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "module_set_mismatch",
+      "path": "/extensions/SansaVRM_model/modules",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-005",
+    "title": "同一Module ID",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_modules/modules/1/module_id",
+        "value": "module/base"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_modules/modules/1/module_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-006",
+    "title": "Node ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/nodes/2/node_id",
+        "value": "node/a"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_model/nodes/2/node_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-007",
+    "title": "Node index重複",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/nodes/2/node_index",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "node_index_duplicate",
+      "path": "/extensions/SansaVRM_model/nodes/2/node_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-008",
+    "title": "Node index範囲外",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/nodes/2/node_index",
+        "value": 99
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "node_index_out_of_range",
+      "path": "/extensions/SansaVRM_model/nodes/2/node_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-009",
+    "title": "対象Node対応の欠落",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model/nodes/2"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "node_mapping_missing",
+      "path": "/extensions/SansaVRM_model/nodes",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-010",
+    "title": "Node所有Module不明",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/nodes/2/owner_module_id",
+        "value": "module/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_model/nodes/2/owner_module_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-011",
+    "title": "Node所有者を省略",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model/nodes/2/owner_module_id"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "metadata_consistent"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-012",
+    "title": "Node階層循環",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/nodes/1/children",
+        "value": [
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "gltf_standard",
+      "valid": false,
+      "rule": "node_cycle",
+      "path": "/nodes/1/children",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-013",
+    "title": "Node複数親",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/nodes/1/children",
+        "value": [
+          2
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "gltf_standard",
+      "valid": false,
+      "rule": "node_multiple_parents",
+      "path": "/nodes/1/children",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-014",
+    "title": "使用拡張未列挙",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/4"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "extension_not_listed",
+      "path": "/extensionsUsed",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-015",
+    "title": "RequiredがUsedの部分集合でない",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsRequired/-",
+        "value": "TEST_missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "required_not_used",
+      "path": "/extensionsRequired",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-016",
+    "title": "未知必須拡張",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensions/TEST_required",
+        "value": {}
+      },
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": "TEST_required"
+      },
+      {
+        "op": "add",
+        "path": "/extensionsRequired/-",
+        "value": "TEST_required"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "required_extension_unsupported",
+      "path": "/extensionsRequired",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-017",
+    "title": "未知任意拡張",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensions/TEST_optional",
+        "value": {}
+      },
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": "TEST_optional"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "metadata_consistent"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-018",
+    "title": "Mesh ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/1/mesh_id",
+        "value": "mesh/visual"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/1/mesh_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-019",
+    "title": "Mesh index重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/1/mesh_index",
+        "value": 0
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "mesh_index_duplicate",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/1/mesh_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-020",
+    "title": "Mesh index範囲外",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/0/mesh_index",
+        "value": 99
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "mesh_index_out_of_range",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/0/mesh_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-021",
+    "title": "Mesh対応の欠落",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list",
+        "value": []
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "mesh_mapping_missing",
+      "path": "/extensions/SansaVRM_geometry/mesh_list",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-022",
+    "title": "Primitive ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/1/primitive_list/0/primitive_id",
+        "value": "primitive/visual"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/1/primitive_list/0/primitive_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-023",
+    "title": "Primitive index範囲外",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list/0/primitive_index",
+        "value": 99
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "primitive_index_out_of_range",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list/0/primitive_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-024",
+    "title": "Primitive対応の欠落",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list",
+        "value": []
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "primitive_mapping_missing",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-025",
+    "title": "Material index範囲外",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/material_list/0/material_index",
+        "value": 99
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "material_index_out_of_range",
+      "path": "/extensions/SansaVRM_geometry/material_list/0/material_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-026",
+    "title": "Texture index範囲外",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/texture_list/0/texture_index",
+        "value": 99
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "texture_index_out_of_range",
+      "path": "/extensions/SansaVRM_geometry/texture_list/0/texture_index",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-027",
+    "title": "Material Slot不明",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list/0/material_slot_id",
+        "value": "slot/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_geometry/mesh_list/0/primitive_list/0/material_slot_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-028",
+    "title": "衝突専用Meshを描画Nodeに結合",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/mesh",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "collision_only_mesh_rendered",
+      "path": "/nodes/1/mesh",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-029",
+    "title": "Body ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/1/rigid_body_id",
+        "value": "body/dynamic"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/1/rigid_body_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-030",
+    "title": "Body所属Module不明",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/module_id",
+        "value": "module/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/module_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-031",
+    "title": "Anchor Node不明",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/anchor_node_id",
+        "value": "node/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/anchor_node_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-032",
+    "title": "独立BodyのAnchor共有",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/1/anchor_node_id",
+        "value": "node/a"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "body_anchor_shared",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/1/anchor_node_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-033",
+    "title": "Collider ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/1/collider_id",
+        "value": "collider/box"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_physics/collider_list/1/collider_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-034",
+    "title": "Collider参照先不明",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/collider_ref_list/0",
+        "value": "collider/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/collider_ref_list/0",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-035",
+    "title": "ColliderのBody間共有",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/1/collider_ref_list/-",
+        "value": "collider/box"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "collider_owner_multiple",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/1/collider_ref_list",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-036",
+    "title": "Collider未所属",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/1/collider_ref_list/0"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "collider_owner_missing",
+      "path": "/extensions/SansaVRM_physics/collider_list/1/collider_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-037",
+    "title": "Physics Material ID重複",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/physics_material_list/1/physics_material_id",
+        "value": "physics-material/test"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "id_duplicate",
+      "path": "/extensions/SansaVRM_physics/physics_material_list/1/physics_material_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-038",
+    "title": "描画Material IDをPhysics Material参照に使用",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/0/material_ref",
+        "value": "material/main"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_physics/collider_list/0/material_ref",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-039",
+    "title": "衝突Mesh ID不明",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/4/shape_parameters/mesh_id",
+        "value": "mesh/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_physics/collider_list/4/shape_parameters/mesh_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-040",
+    "title": "Collider回転0 quaternion",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/0/transform/rotation",
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "quaternion_not_unit",
+      "path": "/extensions/SansaVRM_physics/collider_list/0/transform/rotation",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-041",
+    "title": "Anchor非単位scale未解決",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/nodes/1/scale",
+        "value": [
+          2,
+          1,
+          1
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "anchor_not_rigid",
+      "path": "/nodes/1/scale",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-042",
+    "title": "Anchor鏡映未解決",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "add",
+        "path": "/nodes/1/scale",
+        "value": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "anchor_not_rigid",
+      "path": "/nodes/1/scale",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-043",
+    "title": "非正定値慣性",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+        "value": [
+          -1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "inertia_invalid",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-044",
+    "title": "主慣性モーメント三角不等式違反",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+        "value": [
+          10,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "inertia_invalid",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-045",
+    "title": "Colliderなしで自動重心",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/collider_ref_list",
+        "value": []
+      },
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_physics/collider_list/0"
+      },
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/center_of_mass",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "auto_not_applicable",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/center_of_mass",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-046",
+    "title": "Mesh参照でauto",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/0/shape_type",
+        "value": "convex_mesh"
+      },
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/collider_list/0/shape_parameters",
+        "value": {
+          "mesh_id": "mesh/collision"
+        }
+      },
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "auto_not_applicable",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-047",
+    "title": "auto慣性に矛盾する明示重心",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/center_of_mass",
+        "value": [
+          100,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_physics/rigid_body_list/0/inertia",
+        "value": "auto"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "auto_center_mismatch",
+      "path": "/extensions/SansaVRM_physics/rigid_body_list/0/center_of_mass",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-048",
+    "title": "Collider材質省略・共通既定値の解決",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_physics/collider_list/0/material_ref"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": true,
+      "rule": "physics_defaults",
+      "resolved": {
+        "friction": 0.5,
+        "restitution": 0
+      }
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-049",
+    "title": "Rights参照先不明",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/rights_ref",
+        "value": "rights/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_model/rights_ref",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  },
+  {
+    "id": "VALIDATOR-P1A-050",
+    "title": "Rights所有者不明",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "schema_expected": true,
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_rights/rights/0/owner_id",
+        "value": "module/missing"
+      }
+    ],
+    "expected": {
+      "stage": "semantic",
+      "valid": false,
+      "rule": "reference_not_found",
+      "path": "/extensions/SansaVRM_rights/rights/0/owner_id",
+      "severity": "error"
+    },
+    "sec_id": "sec_9egkjlepe9i4"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "asset": {
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Empty test anchor"
+    }
+  ],
+  "extensionsUsed": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots"
+  ],
+  "extensionsRequired": [
+    "SansaVRM_model",
+    "SansaVRM_modules",
+    "SansaVRM_slots"
+  ],
+  "extensions": {
+    "SansaVRM_model": {
+      "model_id": "model/test/minimal",
+      "format_version": "1.0",
+      "modules": [
+        "module/base"
+      ],
+      "nodes": [
+        {
+          "node_id": "node/root",
+          "node_index": 0,
+          "owner_module_id": "module/base"
+        }
+      ]
+    },
+    "SansaVRM_modules": {
+      "modules": [
+        {
+          "module_id": "module/base",
+          "type": "WorldObject"
+        }
+      ]
+    },
+    "SansaVRM_slots": {
+      "slots": []
+    }
+  }
+}

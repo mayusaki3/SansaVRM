@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "SCHEMA-P1A-262",
+    "group": "geometry",
+    "title": "Geometry全対応",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-263",
+    "group": "geometry",
+    "title": "任意の材質・Texture対応を省略",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/primitive_list/0/material_slot_id"
+      },
+      {
+        "op": "remove",
+        "path": "/material_list"
+      },
+      {
+        "op": "remove",
+        "path": "/texture_list"
+      },
+      {
+        "op": "remove",
+        "path": "/material_slot_list"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-264",
+    "group": "geometry",
+    "title": "root: geometry_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/geometry_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "geometry_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-265",
+    "group": "geometry",
+    "title": "root: mesh_list 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "mesh_list"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-266",
+    "group": "geometry",
+    "title": "/geometry_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/geometry_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/geometry_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-267",
+    "group": "geometry",
+    "title": "/geometry_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/geometry_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/geometry_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-268",
+    "group": "geometry",
+    "title": "root: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/vertices",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-269",
+    "group": "geometry",
+    "title": "/mesh_list: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-270",
+    "group": "geometry",
+    "title": "/mesh_list/0: mesh_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/mesh_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0",
+      "keyword": "required",
+      "missing": "mesh_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-271",
+    "group": "geometry",
+    "title": "/mesh_list/0: mesh_index 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/mesh_index"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0",
+      "keyword": "required",
+      "missing": "mesh_index"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-272",
+    "group": "geometry",
+    "title": "/mesh_list/0: primitive_list 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/primitive_list"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0",
+      "keyword": "required",
+      "missing": "primitive_list"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-273",
+    "group": "geometry",
+    "title": "/mesh_list/0/mesh_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/mesh_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/mesh_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-274",
+    "group": "geometry",
+    "title": "/mesh_list/0/mesh_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/mesh_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/mesh_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-275",
+    "group": "geometry",
+    "title": "/mesh_list/0: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/mesh_list/0/vertices",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-276",
+    "group": "geometry",
+    "title": "/mesh_list/0/mesh_index 負 index",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/mesh_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/mesh_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-277",
+    "group": "geometry",
+    "title": "/mesh_list/0/mesh_index: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/mesh_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/mesh_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-278",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-279",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0: primitive_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/primitive_list/0/primitive_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0",
+      "keyword": "required",
+      "missing": "primitive_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-280",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0: primitive_index 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/primitive_list/0/primitive_index"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0",
+      "keyword": "required",
+      "missing": "primitive_index"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-281",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0: usage 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/mesh_list/0/primitive_list/0/usage"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0",
+      "keyword": "required",
+      "missing": "usage"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-282",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/primitive_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/primitive_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/primitive_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-283",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/primitive_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/primitive_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/primitive_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-284",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/primitive_index 負 index",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/primitive_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/primitive_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-285",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/primitive_index: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/primitive_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/primitive_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-286",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/material_slot_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/material_slot_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/material_slot_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-287",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0/material_slot_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/material_slot_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/material_slot_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-288",
+    "group": "geometry",
+    "title": "/mesh_list/0/primitive_list/0: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/mesh_list/0/primitive_list/0/material_index",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-289",
+    "group": "geometry",
+    "title": "Primitive usage visual",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "visual"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-290",
+    "group": "geometry",
+    "title": "Primitive usage collision",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "collision"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-291",
+    "group": "geometry",
+    "title": "Primitive usage physics",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "physics"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-292",
+    "group": "geometry",
+    "title": "Primitive usage proxy",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "proxy"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-293",
+    "group": "geometry",
+    "title": "Primitive usage preserve_only",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "preserve_only"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-294",
+    "group": "geometry",
+    "title": "未定義 usage",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/mesh_list/0/primitive_list/0/usage",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/mesh_list/0/primitive_list/0/usage",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-295",
+    "group": "geometry",
+    "title": "/material_list: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-296",
+    "group": "geometry",
+    "title": "/material_list/0: material_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/material_list/0/material_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0",
+      "keyword": "required",
+      "missing": "material_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-297",
+    "group": "geometry",
+    "title": "/material_list/0: material_index 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/material_list/0/material_index"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0",
+      "keyword": "required",
+      "missing": "material_index"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-298",
+    "group": "geometry",
+    "title": "/material_list/0/material_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_list/0/material_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0/material_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-299",
+    "group": "geometry",
+    "title": "/material_list/0/material_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_list/0/material_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0/material_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-300",
+    "group": "geometry",
+    "title": "/material_list/0/material_index 負 index",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_list/0/material_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0/material_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-301",
+    "group": "geometry",
+    "title": "/material_list/0/material_index: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_list/0/material_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0/material_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-302",
+    "group": "geometry",
+    "title": "/material_list/0: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/material_list/0/data",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-303",
+    "group": "geometry",
+    "title": "/texture_list: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/texture_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-304",
+    "group": "geometry",
+    "title": "/texture_list/0: texture_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/texture_list/0/texture_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0",
+      "keyword": "required",
+      "missing": "texture_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-305",
+    "group": "geometry",
+    "title": "/texture_list/0: texture_index 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/texture_list/0/texture_index"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0",
+      "keyword": "required",
+      "missing": "texture_index"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-306",
+    "group": "geometry",
+    "title": "/texture_list/0/texture_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/texture_list/0/texture_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0/texture_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-307",
+    "group": "geometry",
+    "title": "/texture_list/0/texture_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/texture_list/0/texture_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0/texture_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-308",
+    "group": "geometry",
+    "title": "/texture_list/0/texture_index 負 index",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/texture_list/0/texture_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0/texture_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-309",
+    "group": "geometry",
+    "title": "/texture_list/0/texture_index: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/texture_list/0/texture_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0/texture_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-310",
+    "group": "geometry",
+    "title": "/texture_list/0: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/texture_list/0/data",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/texture_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-311",
+    "group": "geometry",
+    "title": "/material_slot_list: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_slot_list",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-312",
+    "group": "geometry",
+    "title": "/material_slot_list/0: material_slot_id 欠落",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/material_slot_list/0/material_slot_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list/0",
+      "keyword": "required",
+      "missing": "material_slot_id"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-313",
+    "group": "geometry",
+    "title": "/material_slot_list/0/material_slot_id: 空ID",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_slot_list/0/material_slot_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list/0/material_slot_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-314",
+    "group": "geometry",
+    "title": "/material_slot_list/0/material_slot_id: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_slot_list/0/material_slot_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list/0/material_slot_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-315",
+    "group": "geometry",
+    "title": "/material_slot_list/0/name: 不正な型",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/material_slot_list/0/name",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list/0/name",
+      "keyword": "type"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-316",
+    "group": "geometry",
+    "title": "Material Slot name省略",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/material_slot_list/0/name"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  },
+  {
+    "id": "SCHEMA-P1A-317",
+    "group": "geometry",
+    "title": "/material_slot_list/0: 未定義項目",
+    "schema": "geometry.schema.json",
+    "fixture": "tests/schema/valid/phase1a/geometry_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/material_slot_list/0/material_index",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/material_slot_list/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_3epahm6f5ekm"
+  }
+]

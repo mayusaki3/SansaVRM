@@ -511,6 +511,7 @@ glTF 標準部が入力に含まれる場合、各 index は対応する配列�
 ---
 
 ### 8.10 Phase 1A の追加検証
+<!-- hldocs:sec_id=sec_9egkjlepe9i4 -->
 
 [JSONスキーマ仕様](./04_JSONスキーマ仕様.md) の Phase 1A 検証分担に従い、Node / Mesh / Primitive / Material / Texture / Material Slot / Rigid Body / Collider / Physics Material 等の論理 ID と標準 glTF 対応の一意性・実在性・完全性を検証する。Body の所属と anchor、Collider の所属、物理材質、shape の Mesh 参照、物理値と自動算出条件を含む。標準物理値の実体は専用 Physics Extension とし、Property に重複した正本を持たせない。
 

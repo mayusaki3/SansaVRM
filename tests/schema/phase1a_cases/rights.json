@@ -1,0 +1,1204 @@
+[
+  {
+    "id": "SCHEMA-P1A-201",
+    "group": "rights",
+    "title": "テスト用正規化Rights全項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-202",
+    "group": "rights",
+    "title": "任意 copyright/license_url 省略",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/copyright"
+      },
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/license_url"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-203",
+    "group": "rights",
+    "title": "Rights空配列（構造判定のみ）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-204",
+    "group": "rights",
+    "title": "root: rights 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "rights"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-205",
+    "group": "rights",
+    "title": "/rights: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-206",
+    "group": "rights",
+    "title": "root: 未定義項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-207",
+    "group": "rights",
+    "title": "/rights/0: rights_id 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/rights_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "rights_id"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-208",
+    "group": "rights",
+    "title": "/rights/0: owner_id 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/owner_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "owner_id"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-209",
+    "group": "rights",
+    "title": "/rights/0: normalized 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "normalized"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-210",
+    "group": "rights",
+    "title": "/rights/0: source_raw 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/source_raw"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "source_raw"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-211",
+    "group": "rights",
+    "title": "/rights/0: diagnostics 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/diagnostics"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "diagnostics"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-212",
+    "group": "rights",
+    "title": "/rights/0/rights_id: 空ID",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/rights_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/rights_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-213",
+    "group": "rights",
+    "title": "/rights/0/rights_id: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/rights_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/rights_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-214",
+    "group": "rights",
+    "title": "/rights/0/owner_id: 空ID",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/owner_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/owner_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-215",
+    "group": "rights",
+    "title": "/rights/0/owner_id: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/owner_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/owner_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-216",
+    "group": "rights",
+    "title": "旧 rule形式",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0",
+        "value": {
+          "rule_id": "r",
+          "rule_type": "custom",
+          "effect": "deny"
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "required",
+      "missing": "rights_id"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-217",
+    "group": "rights",
+    "title": "/rights/0: 未定義項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rights/0/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-218",
+    "group": "rights",
+    "title": "/rights/0/normalized: authors 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/authors"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "authors"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-219",
+    "group": "rights",
+    "title": "/rights/0/normalized: license_name 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/license_name"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "license_name"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-220",
+    "group": "rights",
+    "title": "/rights/0/normalized: commercial_use_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/commercial_use_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "commercial_use_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-221",
+    "group": "rights",
+    "title": "/rights/0/normalized: redistribution_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/redistribution_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "redistribution_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-222",
+    "group": "rights",
+    "title": "/rights/0/normalized: modification_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/modification_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "modification_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-223",
+    "group": "rights",
+    "title": "/rights/0/normalized: attribution_required 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/attribution_required"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "attribution_required"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-224",
+    "group": "rights",
+    "title": "/rights/0/normalized: violent_expression_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/violent_expression_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "violent_expression_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-225",
+    "group": "rights",
+    "title": "/rights/0/normalized: sexual_expression_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/sexual_expression_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "sexual_expression_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-226",
+    "group": "rights",
+    "title": "/rights/0/normalized: political_or_religious_use_allowed 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/political_or_religious_use_allowed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "political_or_religious_use_allowed"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-227",
+    "group": "rights",
+    "title": "/rights/0/normalized: prohibited_uses 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/prohibited_uses"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "prohibited_uses"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-228",
+    "group": "rights",
+    "title": "/rights/0/normalized: additional_notes 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/normalized/additional_notes"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "required",
+      "missing": "additional_notes"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-229",
+    "group": "rights",
+    "title": "/rights/0/normalized: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-230",
+    "group": "rights",
+    "title": "/rights/0/normalized/commercial_use_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/commercial_use_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/commercial_use_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-231",
+    "group": "rights",
+    "title": "テスト用 commercial_use_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/commercial_use_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-232",
+    "group": "rights",
+    "title": "/rights/0/normalized/redistribution_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/redistribution_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/redistribution_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-233",
+    "group": "rights",
+    "title": "テスト用 redistribution_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/redistribution_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-234",
+    "group": "rights",
+    "title": "/rights/0/normalized/modification_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/modification_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/modification_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-235",
+    "group": "rights",
+    "title": "テスト用 modification_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/modification_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-236",
+    "group": "rights",
+    "title": "/rights/0/normalized/attribution_required: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/attribution_required",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/attribution_required",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-237",
+    "group": "rights",
+    "title": "テスト用 attribution_required true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/attribution_required",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-238",
+    "group": "rights",
+    "title": "/rights/0/normalized/violent_expression_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/violent_expression_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/violent_expression_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-239",
+    "group": "rights",
+    "title": "テスト用 violent_expression_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/violent_expression_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-240",
+    "group": "rights",
+    "title": "/rights/0/normalized/sexual_expression_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/sexual_expression_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/sexual_expression_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-241",
+    "group": "rights",
+    "title": "テスト用 sexual_expression_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/sexual_expression_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-242",
+    "group": "rights",
+    "title": "/rights/0/normalized/political_or_religious_use_allowed: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/political_or_religious_use_allowed",
+        "value": "false"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/political_or_religious_use_allowed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-243",
+    "group": "rights",
+    "title": "テスト用 political_or_religious_use_allowed true（許諾判定ではない）",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/political_or_religious_use_allowed",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-244",
+    "group": "rights",
+    "title": "/rights/0/normalized/authors: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/authors",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/authors",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-245",
+    "group": "rights",
+    "title": "/rights/0/normalized/authors/0: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/authors/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/authors/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-246",
+    "group": "rights",
+    "title": "/rights/0/normalized/prohibited_uses: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/prohibited_uses",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/prohibited_uses",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-247",
+    "group": "rights",
+    "title": "/rights/0/normalized/prohibited_uses/0: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/prohibited_uses/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/prohibited_uses/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-248",
+    "group": "rights",
+    "title": "/rights/0/normalized/license_name: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/license_name",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/license_name",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-249",
+    "group": "rights",
+    "title": "/rights/0/normalized/additional_notes: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/additional_notes",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/additional_notes",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-250",
+    "group": "rights",
+    "title": "/rights/0/normalized/copyright: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/copyright",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/copyright",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-251",
+    "group": "rights",
+    "title": "/rights/0/normalized/license_url: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/normalized/license_url",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized/license_url",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-252",
+    "group": "rights",
+    "title": "/rights/0/normalized: 未定義項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rights/0/normalized/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/normalized",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-253",
+    "group": "rights",
+    "title": "/rights/0/source_raw: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-254",
+    "group": "rights",
+    "title": "/rights/0/source_raw: format_type 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/source_raw/format_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw",
+      "keyword": "required",
+      "missing": "format_type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-255",
+    "group": "rights",
+    "title": "/rights/0/source_raw: raw 欠落",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/rights/0/source_raw/raw"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw",
+      "keyword": "required",
+      "missing": "raw"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-256",
+    "group": "rights",
+    "title": "未定義 source_raw format",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/format_type",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw/format_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-257",
+    "group": "rights",
+    "title": "/rights/0/source_raw/raw: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/raw",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw/raw",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-258",
+    "group": "rights",
+    "title": "/rights/0/source_raw: 未定義項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rights/0/source_raw/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/source_raw",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-259",
+    "group": "rights",
+    "title": "元情報内部の任意項目",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rights/0/source_raw/raw/other",
+        "value": {
+          "x": 1
+        }
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-260",
+    "group": "rights",
+    "title": "/rights/0/diagnostics: 不正な型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/diagnostics",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/diagnostics",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-261",
+    "group": "rights",
+    "title": "diagnostics 項目型",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/rights/0/diagnostics/-",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights/0/diagnostics/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_icplvysl7diw"
+  }
+]

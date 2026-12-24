@@ -306,7 +306,54 @@ tests/validator/
 
 ## 13. 結論
 
-本テスト仕様により、Validator の意味整合性検証の正当性を保証する。
+本テスト仕様により、Validator の意味整合性検証の正当性を検証する。
+
+---
+
+## 14. Phase 1A の参照・意味検証
+
+### 14.1 メタデータ検証
+<!-- hldocs:sec_id=sec_9egkjlepe9i4 -->
+
+[JSONスキーマテスト仕様](./02_JSONスキーマテスト仕様.md) §14 の構造検証とは独立して実施する。対象は SansaVRM のメタデータと標準 glTF JSON 部の対応であり、入力の型・必須項目は構造検証で合格していることを前提とする。
+
+番号付きケースの入力・期待結果は [tests/validator/phase1a_cases.json](../../../../tests/validator/phase1a_cases.json) を参照する。
+
+| テストID範囲 | 対象 |
+|---|---|
+| VALIDATOR-P1A-001〜011 | 基準モデル、Module / Node 対応・所属・一意性 |
+| VALIDATOR-P1A-012〜013 | 標準 glTF Node 階層（循環・複数親） |
+| VALIDATOR-P1A-014〜017 | 拡張一覧間の対応、未知拡張の扱い |
+| VALIDATOR-P1A-018〜028 | Geometry 対応、ID / index、参照、衝突専用 Mesh |
+| VALIDATOR-P1A-029〜039 | Body / Collider の所属、anchor、物理材質・Mesh 参照 |
+| VALIDATOR-P1A-040〜048 | 姿勢・scale・慣性の意味、auto の適用条件、既定値解決 |
+| VALIDATOR-P1A-049〜050 | Rights の参照先・所有者 |
+
+50件（正常6・異常44）を個別の ID で管理する。各ケースの基準 JSON、changes の適用手順は JSONスキーマテスト仕様 §14.4 と共通とする。
+
+- schema_expected は先行構造検証の結果。false なら本ケースの前提が成立せずテスト失敗とする。全50件の期待値は true。
+- expected.stage により semantic（SansaVRM 固有）と gltf_standard（標準 glTF）を区別する。
+- expected.valid、異常時の path・severity、該当する場合の resolved（既定値の解決結果）を照合する。rule は既存要件に対応する検証観点の識別で、確定した診断コードではない。追加診断コード・数値許容差・auto 算出の詳細は Phase 1B の設計時に確定する。
+- expected.valid=true は該当するメタデータ検証で問題なしを示す。BIN chunk なしのテスト入力を完成 .svrm の合格と判定しない。権利情報は技術検証専用とする。
+
+2026-12-25: 全50件が仕様書の設計 Schema による構造検証を通過することを確認済み。意味・GLB/glTF標準検証の実行、実診断コードとの照合およびコードカバレッジ測定は未実施。期待結果の定義は製品 Validator の検証完了を意味しない。
+
+### 14.2 後続の .svrm 実ファイル検証
+
+完成配布ファイルは GLB コンテナ、標準 glTF、SansaVRM 構造、参照・意味の各検証を区別して扱う。実コンテンツ作成時の検証項目を以下に記録する。現時点で実ファイルのケース作成・実施は未着手であり、§14.1 の50件には含めない。
+
+| 予定テストID | 確認内容 | 期待結果 |
+|---|---|---|
+| SVRM-FILE-001 | 自己完結した実 .svrm | 合格 |
+| SVRM-FILE-002 | GLB magic 不正 | 不合格 |
+| SVRM-FILE-003 | GLB version 不正 | 不合格 |
+| SVRM-FILE-004 | GLB 全長不一致 | 不合格 |
+| SVRM-FILE-005 | JSON chunk 欠落・不正長 | 不合格 |
+| SVRM-FILE-006 | 外部ファイル参照に依存 | 不合格 |
+| SVRM-FILE-007 | accessor / bufferView の範囲外参照 | 不合格 |
+| SVRM-FILE-008 | 同一オブジェクトデータを Godot / O3DE から利用 | 同一の定義を解釈可能 |
+
+SVRM-FILE-008 のワールド配置やエンジン実行は SansaXR の責任範囲で検証する。必要な実ファイルの詳細テストデータと実行手順は、対象の実コンテンツと照合して確定する。
 
 ---
 

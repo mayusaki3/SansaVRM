@@ -655,6 +655,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ---
 
 ## 8. ルートスキーマ
+<!-- hldocs:sec_id=sec_mkpmwikadu86 -->
 
 ルートスキーマは、完成配布モデルの GLB JSON chunk（または同じ完成モデルを表現した編集用 glTF JSON）を対象とする。拡張の断片検査は個別スキーマを使用し、部分データや編集途中の空 Model の検証を完成モデルの合格とみなさない。別形式や別の配布用プロファイルは作らない。
 
@@ -899,6 +900,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ---
 
 ## 9. model.schema.json
+<!-- hldocs:sec_id=sec_jr8qh37w8bp7 -->
 
 個別の Model 拡張スキーマは model_id を必須とする。完成配布モデルは §8 の追加条件により format_version / modules / nodes が必須となり、modules は 1 個以上を指定する。空の Node 対応一覧は、実際に対象 Node が存在しない場合のみ許容する。Node の親子関係・TRS・mesh 等は glTF 標準領域から取得する。
 
@@ -1031,6 +1033,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ---
 
 ## 10. modules.schema.json
+<!-- hldocs:sec_id=sec_vzlp63cs6ijf -->
 
 ```json
 {
@@ -1085,6 +1088,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ---
 
 ## 11. slots.schema.json
+<!-- hldocs:sec_id=sec_0fpvgz6ijt6v -->
 
 正本は既存 glTF 拡張仕様に従う slot_type / connection_rules とする。現行実ファイルの type / connection_rule は整合対象であり、別名を増設しない。Slot がない完成モデルは slots: [] とする。
 
@@ -1197,6 +1201,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ---
 
 ## 13. rights.schema.json
+<!-- hldocs:sec_id=sec_icplvysl7diw -->
 
 既存の glTF 拡張仕様と権利・許諾制御要件に従う。現行実ファイルの rule_id / rule_type / effect 形式は本節の正規表現と不整合であり、初版実スキーマの整合対象とする。copyright / license_url は既存要件の項目を保持可能にするため任意の文字列とする（他の必須項目は維持）。
 
@@ -1618,6 +1623,7 @@ JSON Schema は ID 付きオブジェクト配列の ID の一意性、配列間
 ---
 
 ## 23. geometry.schema.json
+<!-- hldocs:sec_id=sec_3epahm6f5ekm -->
 
 [SansaVRM_geometry の格納規則](./03_glTF拡張仕様.md) と [Geometry Rig Skinning Extension Specification](../30_Data%20Model%20Layer/3001_Geometry%20Rig%20Skinning%20Extension%20Specification.md) の Phase 1A 対応表を定義する。material_list と texture_list は論理 ID が必要な場合だけ指定する。material_slot_list は論理 Slot を定義し、Primitive の material_slot_id から参照する。描画材質への関連は標準 Primitive.material から復元し、同じ実体の材質値・参照を再格納しない。
 
@@ -1756,6 +1762,7 @@ ID は defs の Id とする。標準配列の index は非負整数。実体デ
 ---
 
 ## 24. physics.schema.json
+<!-- hldocs:sec_id=sec_g92wmch96f7u -->
 
 [Physics Extension Specification](../30_Data%20Model%20Layer/3004_Physics%20Extension%20Specification.md) の Phase 1A の専用共通構造を定義する。static / kinematic の mass を保持する場合は非負の数値とし、center_of_mass / inertia は明示値を保持可能とする。auto は先行範囲の動的剛体について解決する指定であり、static / kinematic は不要な値を省略する。dynamic の mass は正。Collider の translation / rotation はそれぞれ省略可能、恒等 pose を既定値として解決する。Collider の scale は持たない。
 

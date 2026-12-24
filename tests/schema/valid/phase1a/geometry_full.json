@@ -1,0 +1,46 @@
+{
+  "geometry_id": "geometry/test",
+  "mesh_list": [
+    {
+      "mesh_id": "mesh/visual",
+      "mesh_index": 0,
+      "primitive_list": [
+        {
+          "primitive_id": "primitive/visual",
+          "primitive_index": 0,
+          "usage": "visual",
+          "material_slot_id": "material-slot/main"
+        }
+      ]
+    },
+    {
+      "mesh_id": "mesh/collision",
+      "mesh_index": 1,
+      "primitive_list": [
+        {
+          "primitive_id": "primitive/collision",
+          "primitive_index": 0,
+          "usage": "collision"
+        }
+      ]
+    }
+  ],
+  "material_list": [
+    {
+      "material_id": "material/main",
+      "material_index": 0
+    }
+  ],
+  "texture_list": [
+    {
+      "texture_id": "texture/main",
+      "texture_index": 0
+    }
+  ],
+  "material_slot_list": [
+    {
+      "material_slot_id": "material-slot/main",
+      "name": "Test material slot"
+    }
+  ]
+}

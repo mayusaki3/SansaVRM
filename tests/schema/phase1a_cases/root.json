@@ -1,0 +1,919 @@
+[
+  {
+    "id": "SCHEMA-P1A-001",
+    "group": "root",
+    "title": "完成配布・形状なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-002",
+    "group": "root",
+    "title": "完成配布・描画形状（Physicsなし）",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-003",
+    "group": "root",
+    "title": "完成配布・物理あり",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-004",
+    "group": "root",
+    "title": "root: asset 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/asset"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "asset"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-005",
+    "group": "root",
+    "title": "root: scene 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/scene"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "scene"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-006",
+    "group": "root",
+    "title": "root: scenes 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/scenes"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "scenes"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-007",
+    "group": "root",
+    "title": "root: extensions 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "extensions"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-008",
+    "group": "root",
+    "title": "root: extensionsUsed 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "extensionsUsed"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-009",
+    "group": "root",
+    "title": "root: extensionsRequired 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "extensionsRequired"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-010",
+    "group": "root",
+    "title": "/asset: version 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/asset/version"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/asset",
+      "keyword": "required",
+      "missing": "version"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-011",
+    "group": "root",
+    "title": "glTF 2.0以外",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/asset/version",
+        "value": "1.0"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/asset/version",
+      "keyword": "const"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-012",
+    "group": "root",
+    "title": "/asset: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/asset",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/asset",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-013",
+    "group": "root",
+    "title": "/scene: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/scene",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/scene",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-014",
+    "group": "root",
+    "title": "負 scene",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/scene",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/scene",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-015",
+    "group": "root",
+    "title": "/scenes: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/scenes",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/scenes",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-016",
+    "group": "root",
+    "title": "scene一覧が空",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/scenes",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/scenes",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-017",
+    "group": "root",
+    "title": "/extensions: SansaVRM_model 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions",
+      "keyword": "required",
+      "missing": "SansaVRM_model"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-018",
+    "group": "root",
+    "title": "/extensions: SansaVRM_modules 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_modules"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions",
+      "keyword": "required",
+      "missing": "SansaVRM_modules"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-019",
+    "group": "root",
+    "title": "/extensions: SansaVRM_slots 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_slots"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions",
+      "keyword": "required",
+      "missing": "SansaVRM_slots"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-020",
+    "group": "root",
+    "title": "/extensions: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-021",
+    "group": "root",
+    "title": "/extensionsUsed: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensionsUsed",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-022",
+    "group": "root",
+    "title": "extensionsUsed: Core拡張 1 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/0"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-023",
+    "group": "root",
+    "title": "extensionsUsed: Core拡張 2 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-024",
+    "group": "root",
+    "title": "extensionsUsed: Core拡張 3 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/2"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-025",
+    "group": "root",
+    "title": "extensionsUsed: 重複",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": "SansaVRM_model"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-026",
+    "group": "root",
+    "title": "extensionsUsed: 空文字",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed/3",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-027",
+    "group": "root",
+    "title": "extensionsUsed: 数値",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed/3",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-028",
+    "group": "root",
+    "title": "/extensionsRequired: 不正な型",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensionsRequired",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-029",
+    "group": "root",
+    "title": "extensionsRequired: Core拡張 1 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired/0"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-030",
+    "group": "root",
+    "title": "extensionsRequired: Core拡張 2 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired/1"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-031",
+    "group": "root",
+    "title": "extensionsRequired: Core拡張 3 未列挙",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired/2"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-032",
+    "group": "root",
+    "title": "extensionsRequired: 重複",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsRequired/-",
+        "value": "SansaVRM_model"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-033",
+    "group": "root",
+    "title": "extensionsRequired: 空文字",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsRequired/-",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired/3",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-034",
+    "group": "root",
+    "title": "extensionsRequired: 数値",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensionsRequired/-",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired/3",
+      "keyword": "type"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-035",
+    "group": "root",
+    "title": "/extensions/SansaVRM_model: format_version 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model/format_version"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions/SansaVRM_model",
+      "keyword": "required",
+      "missing": "format_version"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-036",
+    "group": "root",
+    "title": "/extensions/SansaVRM_model: modules 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model/modules"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions/SansaVRM_model",
+      "keyword": "required",
+      "missing": "modules"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-037",
+    "group": "root",
+    "title": "/extensions/SansaVRM_model: nodes 欠落",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_model/nodes"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions/SansaVRM_model",
+      "keyword": "required",
+      "missing": "nodes"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-038",
+    "group": "root",
+    "title": "完成ModelのModule ID一覧が空",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/modules",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions/SansaVRM_model/modules",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-039",
+    "group": "root",
+    "title": "完成ModelのModule実体一覧が空",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_modules/modules",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions/SansaVRM_modules/modules",
+      "keyword": "minItems"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-040",
+    "group": "root",
+    "title": "Meshあり・Geometry拡張なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensions/SansaVRM_geometry"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensions",
+      "keyword": "required",
+      "missing": "SansaVRM_geometry"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-041",
+    "group": "root",
+    "title": "geometry: extensionsUsed に必須拡張なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/3"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-042",
+    "group": "root",
+    "title": "geometry: extensionsRequired に必須拡張なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_visual.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired/3"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-043",
+    "group": "root",
+    "title": "physics: extensionsUsed に必須拡張なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsUsed/5"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsUsed",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-044",
+    "group": "root",
+    "title": "physics: extensionsRequired に必須拡張なし",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_physics.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/extensionsRequired/4"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/extensionsRequired",
+      "keyword": "contains"
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-045",
+    "group": "root",
+    "title": "外部任意拡張と標準フィールドを構造検証で拒絶しない",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/extensions/TEST_optional",
+        "value": {}
+      },
+      {
+        "op": "add",
+        "path": "/extensionsUsed/-",
+        "value": "TEST_optional"
+      },
+      {
+        "op": "add",
+        "path": "/extras",
+        "value": {
+          "test": true
+        }
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-046",
+    "group": "root",
+    "title": "Nodeなしの一覧は構造上許容",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/scenes",
+        "value": [
+          {}
+        ]
+      },
+      {
+        "op": "remove",
+        "path": "/nodes"
+      },
+      {
+        "op": "replace",
+        "path": "/extensions/SansaVRM_model/nodes",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  },
+  {
+    "id": "SCHEMA-P1A-047",
+    "group": "root",
+    "title": "空の Slot 一覧を許容",
+    "schema": "root.schema.json",
+    "fixture": "tests/schema/valid/phase1a/root_minimal.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_mkpmwikadu86"
+  }
+]

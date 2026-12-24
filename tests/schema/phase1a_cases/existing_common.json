@@ -1,0 +1,472 @@
+[
+  {
+    "id": "SCHEMA-P1A-526",
+    "group": "existing_common",
+    "title": "/connections/0/conditions: operator 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions/operator"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions",
+      "keyword": "required",
+      "missing": "operator"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-527",
+    "group": "existing_common",
+    "title": "/connections/0/conditions: expressions 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions/expressions"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions",
+      "keyword": "required",
+      "missing": "expressions"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-528",
+    "group": "existing_common",
+    "title": "Conditions operator AND",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/operator",
+        "value": "AND"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-529",
+    "group": "existing_common",
+    "title": "Conditions operator OR",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/operator",
+        "value": "OR"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-530",
+    "group": "existing_common",
+    "title": "Conditions operator NOT",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/operator",
+        "value": "NOT"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-531",
+    "group": "existing_common",
+    "title": "未定義 operator",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/operator",
+        "value": "XOR"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/operator",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-532",
+    "group": "existing_common",
+    "title": "/connections/0/conditions/expressions: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-533",
+    "group": "existing_common",
+    "title": "/connections/0/conditions/expressions/0: left 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions/expressions/0/left"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions/0",
+      "keyword": "required",
+      "missing": "left"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-534",
+    "group": "existing_common",
+    "title": "/connections/0/conditions/expressions/0: comparator 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions/expressions/0/comparator"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions/0",
+      "keyword": "required",
+      "missing": "comparator"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-535",
+    "group": "existing_common",
+    "title": "/connections/0/conditions/expressions/0: right 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions/expressions/0/right"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions/0",
+      "keyword": "required",
+      "missing": "right"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-536",
+    "group": "existing_common",
+    "title": "Comparator eq",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "eq"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-537",
+    "group": "existing_common",
+    "title": "Comparator neq",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "neq"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-538",
+    "group": "existing_common",
+    "title": "Comparator gt",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "gt"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-539",
+    "group": "existing_common",
+    "title": "Comparator gte",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "gte"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-540",
+    "group": "existing_common",
+    "title": "Comparator lt",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "lt"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-541",
+    "group": "existing_common",
+    "title": "Comparator lte",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "lte"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-542",
+    "group": "existing_common",
+    "title": "Comparator in",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "in"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-543",
+    "group": "existing_common",
+    "title": "Comparator not_in",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "not_in"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-544",
+    "group": "existing_common",
+    "title": "未定義 comparator",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions/expressions/0/comparator",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions/0/comparator",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-545",
+    "group": "existing_common",
+    "title": "/connections/0/conditions/expressions/0: 未定義項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/connections/0/conditions/expressions/0/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions/expressions/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-546",
+    "group": "existing_common",
+    "title": "/connections/0/conditions: 未定義項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/connections/0/conditions/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-547",
+    "group": "existing_common",
+    "title": "SourceRaw format glTF",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/format_type",
+        "value": "glTF"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-548",
+    "group": "existing_common",
+    "title": "SourceRaw format VRM",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/format_type",
+        "value": "VRM"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-549",
+    "group": "existing_common",
+    "title": "SourceRaw format URDF",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/format_type",
+        "value": "URDF"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  },
+  {
+    "id": "SCHEMA-P1A-550",
+    "group": "existing_common",
+    "title": "SourceRaw format custom",
+    "schema": "rights.schema.json",
+    "fixture": "tests/schema/valid/phase1a/rights_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights/0/source_raw/format_type",
+        "value": "custom"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_icplvysl7diw"
+  }
+]

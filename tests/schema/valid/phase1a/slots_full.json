@@ -1,0 +1,46 @@
+{
+  "slots": [
+    {
+      "slot_id": "module/base.slot/test",
+      "slot_type": "Equipment",
+      "owner_module_id": "module/base",
+      "target_slot_types": [
+        "Equipment"
+      ],
+      "current_connections": [
+        "connection/test"
+      ],
+      "connection_rules": {
+        "min_connections": 0,
+        "max_connections": 1,
+        "exclusive": true,
+        "replace_mode": "replace",
+        "priority": 0
+      },
+      "constraints": [
+        {
+          "property_id": "prop/constraint",
+          "key": "test",
+          "value": {
+            "type": "Bool",
+            "data": true
+          },
+          "property_type": "Constraint",
+          "context": "Validation"
+        }
+      ],
+      "properties": [
+        {
+          "property_id": "prop/slot",
+          "key": "display_name",
+          "value": {
+            "type": "String",
+            "data": "TEST"
+          },
+          "property_type": "Metadata",
+          "context": "Description"
+        }
+      ]
+    }
+  ]
+}

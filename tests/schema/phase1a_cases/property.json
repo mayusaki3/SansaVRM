@@ -1,0 +1,944 @@
+[
+  {
+    "id": "SCHEMA-P1A-477",
+    "group": "property",
+    "title": "String 型 Property",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-478",
+    "group": "property",
+    "title": "Number 型 Property",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "Number",
+          "data": 1.5
+        }
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-479",
+    "group": "property",
+    "title": "Bool 型 Property",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "Bool",
+          "data": false
+        }
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-480",
+    "group": "property",
+    "title": "root: property_id 欠落",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/property_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "property_id"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-481",
+    "group": "property",
+    "title": "root: key 欠落",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/key"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "key"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-482",
+    "group": "property",
+    "title": "root: value 欠落",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/value"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "value"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-483",
+    "group": "property",
+    "title": "root: property_type 欠落",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/property_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "property_type"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-484",
+    "group": "property",
+    "title": "root: context 欠落",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/context"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "context"
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-485",
+    "group": "property",
+    "title": "/property_id: 空ID",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/property_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-486",
+    "group": "property",
+    "title": "/property_id: 不正な型",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/property_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-487",
+    "group": "property",
+    "title": "空 key",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/key",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/key",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-488",
+    "group": "property",
+    "title": "/key: 不正な型",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/key",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/key",
+      "keyword": "type"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-489",
+    "group": "property",
+    "title": "root: 未定義項目",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-490",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "String",
+          "data": 1
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-491",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "Number",
+          "data": "1"
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-492",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "Bool",
+          "data": 0
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-493",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "Other",
+          "data": 1
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-494",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "String"
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-495",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "data": "x"
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-496",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": {
+          "type": "String",
+          "data": "x",
+          "extra": 1
+        }
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-497",
+    "group": "property",
+    "title": "Valueタグまたはデータ不一致",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/value",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/value",
+      "keyword": "oneOf"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-498",
+    "group": "property",
+    "title": "Property分類 Metadata（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Metadata"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-499",
+    "group": "property",
+    "title": "Property分類 Physics（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Physics"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-500",
+    "group": "property",
+    "title": "Property分類 Geometry（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Geometry"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-501",
+    "group": "property",
+    "title": "Property分類 Material（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Material"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-502",
+    "group": "property",
+    "title": "Property分類 Texture（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Texture"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-503",
+    "group": "property",
+    "title": "Property分類 Rig（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Rig"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-504",
+    "group": "property",
+    "title": "Property分類 Animation（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Animation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-505",
+    "group": "property",
+    "title": "Property分類 Expression（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Expression"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-506",
+    "group": "property",
+    "title": "Property分類 Control（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Control"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-507",
+    "group": "property",
+    "title": "Property分類 Sensor（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Sensor"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-508",
+    "group": "property",
+    "title": "Property分類 Actuator（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Actuator"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-509",
+    "group": "property",
+    "title": "Property分類 Constraint（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Constraint"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-510",
+    "group": "property",
+    "title": "Property分類 Compatibility（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Compatibility"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-511",
+    "group": "property",
+    "title": "Property分類 Rights（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Rights"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-512",
+    "group": "property",
+    "title": "Property分類 Revenue（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Revenue"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-513",
+    "group": "property",
+    "title": "Property分類 Custom（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "Custom"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-514",
+    "group": "property",
+    "title": "未定義 property_type",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/property_type",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/property_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_e4y7z6v5"
+  },
+  {
+    "id": "SCHEMA-P1A-515",
+    "group": "property",
+    "title": "Property context Description（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Description"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-516",
+    "group": "property",
+    "title": "Property context Simulation（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Simulation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-517",
+    "group": "property",
+    "title": "Property context Rendering（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Rendering"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-518",
+    "group": "property",
+    "title": "Property context IO（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "IO"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-519",
+    "group": "property",
+    "title": "Property context Validation（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Validation"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-520",
+    "group": "property",
+    "title": "Property context Conversion（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Conversion"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-521",
+    "group": "property",
+    "title": "Property context Execution（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Execution"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-522",
+    "group": "property",
+    "title": "Property context Binding（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Binding"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-523",
+    "group": "property",
+    "title": "Property context Authoring（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Authoring"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-524",
+    "group": "property",
+    "title": "Property context Custom（構造のみ）",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "Custom"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_f3a8b5w6"
+  },
+  {
+    "id": "SCHEMA-P1A-525",
+    "group": "property",
+    "title": "未定義 context",
+    "schema": "defs.schema.json#/$defs/Property",
+    "fixture": "tests/schema/valid/phase1a/property.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/context",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/context",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_f3a8b5w6"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "modules": [
+    {
+      "module_id": "module/base",
+      "type": "WorldObject",
+      "slots": [
+        "module/base.slot/test"
+      ],
+      "properties": [
+        {
+          "property_id": "prop/module",
+          "key": "display_name",
+          "value": {
+            "type": "String",
+            "data": "TEST"
+          },
+          "property_type": "Metadata",
+          "context": "Description"
+        }
+      ],
+      "state_refs": [
+        "state/test"
+      ],
+      "glTF_binding": {
+        "node_index": 1,
+        "mesh_index": 0,
+        "material_indices": [
+          0
+        ],
+        "animation_indices": [
+          0
+        ]
+      }
+    },
+    {
+      "module_id": "module/part",
+      "type": "Prop"
+    }
+  ]
+}

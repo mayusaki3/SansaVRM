@@ -1,0 +1,1926 @@
+[
+  {
+    "id": "SCHEMA-P1A-048",
+    "group": "model_modules",
+    "title": "部分Model（個別スキーマ）",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_partial.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-049",
+    "group": "model_modules",
+    "title": "Model拡張：全項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-050",
+    "group": "model_modules",
+    "title": "Module拡張：全項目と最小項目",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-051",
+    "group": "model_modules",
+    "title": "root: model_id 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/model_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "model_id"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-052",
+    "group": "model_modules",
+    "title": "/model_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/model_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/model_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-053",
+    "group": "model_modules",
+    "title": "/model_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/model_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/model_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-054",
+    "group": "model_modules",
+    "title": "未対応形式バージョン",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/format_version",
+        "value": "2.0"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/format_version",
+      "keyword": "const"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-055",
+    "group": "model_modules",
+    "title": "数値バージョン",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/format_version",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/format_version",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-056",
+    "group": "model_modules",
+    "title": "root: 未定義項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/diagnostics",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-057",
+    "group": "model_modules",
+    "title": "/modules: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-058",
+    "group": "model_modules",
+    "title": "modules: ID 重複",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/modules/-",
+        "value": "module/base"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-059",
+    "group": "model_modules",
+    "title": "/modules/0: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-060",
+    "group": "model_modules",
+    "title": "/modules/0: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-061",
+    "group": "model_modules",
+    "title": "/slots: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-062",
+    "group": "model_modules",
+    "title": "slots: ID 重複",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/slots/-",
+        "value": "module/base.slot/test"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-063",
+    "group": "model_modules",
+    "title": "/slots/0: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-064",
+    "group": "model_modules",
+    "title": "/slots/0: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/slots/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/slots/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-065",
+    "group": "model_modules",
+    "title": "/states: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/states",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/states",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-066",
+    "group": "model_modules",
+    "title": "states: ID 重複",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/states/-",
+        "value": "state/test"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/states",
+      "keyword": "uniqueItems"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-067",
+    "group": "model_modules",
+    "title": "/states/0: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/states/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/states/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-068",
+    "group": "model_modules",
+    "title": "/states/0: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/states/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/states/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-069",
+    "group": "model_modules",
+    "title": "/rights_ref: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights_ref",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights_ref",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-070",
+    "group": "model_modules",
+    "title": "/rights_ref: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/rights_ref",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/rights_ref",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-071",
+    "group": "model_modules",
+    "title": "/revenue_ref: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/revenue_ref",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/revenue_ref",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-072",
+    "group": "model_modules",
+    "title": "/revenue_ref: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/revenue_ref",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/revenue_ref",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-073",
+    "group": "model_modules",
+    "title": "/diagnostics_ref: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/diagnostics_ref",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/diagnostics_ref",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-074",
+    "group": "model_modules",
+    "title": "/diagnostics_ref: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/diagnostics_ref",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/diagnostics_ref",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-075",
+    "group": "model_modules",
+    "title": "/nodes: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-076",
+    "group": "model_modules",
+    "title": "/nodes/1: node_id 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/nodes/1/node_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1",
+      "keyword": "required",
+      "missing": "node_id"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-077",
+    "group": "model_modules",
+    "title": "/nodes/1: node_index 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/nodes/1/node_index"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1",
+      "keyword": "required",
+      "missing": "node_index"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-078",
+    "group": "model_modules",
+    "title": "/nodes/1/node_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/node_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/node_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-079",
+    "group": "model_modules",
+    "title": "/nodes/1/node_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/node_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/node_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-080",
+    "group": "model_modules",
+    "title": "/nodes/1/owner_module_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/owner_module_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/owner_module_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-081",
+    "group": "model_modules",
+    "title": "/nodes/1/owner_module_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/owner_module_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/owner_module_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-082",
+    "group": "model_modules",
+    "title": "負 Node index",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/node_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/node_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-083",
+    "group": "model_modules",
+    "title": "/nodes/1/node_index: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/nodes/1/node_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1/node_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-084",
+    "group": "model_modules",
+    "title": "/nodes/1: 未定義項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/nodes/1/translation",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/nodes/1",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-085",
+    "group": "model_modules",
+    "title": "Node owner省略可",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/nodes/1/owner_module_id"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-086",
+    "group": "model_modules",
+    "title": "/connections: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-087",
+    "group": "model_modules",
+    "title": "/connections/0: connection_id 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/connection_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "required",
+      "missing": "connection_id"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-088",
+    "group": "model_modules",
+    "title": "/connections/0: from_id 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/from_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "required",
+      "missing": "from_id"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-089",
+    "group": "model_modules",
+    "title": "/connections/0: to_id 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/to_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "required",
+      "missing": "to_id"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-090",
+    "group": "model_modules",
+    "title": "/connections/0: connection_type 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/connection_type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "required",
+      "missing": "connection_type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-091",
+    "group": "model_modules",
+    "title": "/connections/0: enabled 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/enabled"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "required",
+      "missing": "enabled"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-092",
+    "group": "model_modules",
+    "title": "/connections/0/connection_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/connection_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/connection_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-093",
+    "group": "model_modules",
+    "title": "/connections/0/connection_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/connection_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/connection_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-094",
+    "group": "model_modules",
+    "title": "/connections/0/from_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/from_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/from_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-095",
+    "group": "model_modules",
+    "title": "/connections/0/from_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/from_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/from_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-096",
+    "group": "model_modules",
+    "title": "/connections/0/to_id: 空ID",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/to_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/to_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-097",
+    "group": "model_modules",
+    "title": "/connections/0/to_id: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/to_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/to_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-098",
+    "group": "model_modules",
+    "title": "Connection type joint",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/connection_type",
+        "value": "joint"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-099",
+    "group": "model_modules",
+    "title": "Connection type logical",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/connection_type",
+        "value": "logical"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-100",
+    "group": "model_modules",
+    "title": "未定義 Connection type",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/connection_type",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/connection_type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-101",
+    "group": "model_modules",
+    "title": "/connections/0/enabled: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/enabled",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/enabled",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-102",
+    "group": "model_modules",
+    "title": "/connections/0: 未定義項目",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/connections/0/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-103",
+    "group": "model_modules",
+    "title": "Connection conditions null",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions",
+        "value": null
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-104",
+    "group": "model_modules",
+    "title": "Connection conditionsなし",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/connections/0/conditions"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-105",
+    "group": "model_modules",
+    "title": "Connection conditions 不正型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/connections/0/conditions",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/connections/0/conditions",
+      "keyword": "anyOf"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-106",
+    "group": "model_modules",
+    "title": "/properties: 不正な型",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/properties",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/properties",
+      "keyword": "type"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-107",
+    "group": "model_modules",
+    "title": "Model Propertyの context 欠落",
+    "schema": "model.schema.json",
+    "fixture": "tests/schema/valid/phase1a/model_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/properties/0/context"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/properties/0",
+      "keyword": "required",
+      "missing": "context"
+    },
+    "sec_id": "sec_jr8qh37w8bp7"
+  },
+  {
+    "id": "SCHEMA-P1A-108",
+    "group": "model_modules",
+    "title": "root: modules 欠落",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/modules"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "required",
+      "missing": "modules"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-109",
+    "group": "model_modules",
+    "title": "/modules: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-110",
+    "group": "model_modules",
+    "title": "root: 未定義項目",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-111",
+    "group": "model_modules",
+    "title": "/modules/0: module_id 欠落",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/modules/0/module_id"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0",
+      "keyword": "required",
+      "missing": "module_id"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-112",
+    "group": "model_modules",
+    "title": "/modules/0: type 欠落",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/modules/0/type"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0",
+      "keyword": "required",
+      "missing": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-113",
+    "group": "model_modules",
+    "title": "/modules/0/module_id: 空ID",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/module_id",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/module_id",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-114",
+    "group": "model_modules",
+    "title": "/modules/0/module_id: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/module_id",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/module_id",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-115",
+    "group": "model_modules",
+    "title": "/modules/0: 未定義項目",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/modules/0/node_ids",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-116",
+    "group": "model_modules",
+    "title": "Module type Body",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Body"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-117",
+    "group": "model_modules",
+    "title": "Module type Clothing",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Clothing"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-118",
+    "group": "model_modules",
+    "title": "Module type Accessory",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Accessory"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-119",
+    "group": "model_modules",
+    "title": "Module type Equipment",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Equipment"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-120",
+    "group": "model_modules",
+    "title": "Module type Prop",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Prop"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-121",
+    "group": "model_modules",
+    "title": "Module type Module",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Module"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-122",
+    "group": "model_modules",
+    "title": "Module type WorldObject",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "WorldObject"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-123",
+    "group": "model_modules",
+    "title": "Module type CompositeRoot",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "CompositeRoot"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-124",
+    "group": "model_modules",
+    "title": "Module type Custom",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "Custom"
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-125",
+    "group": "model_modules",
+    "title": "未定義 Module type",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/type",
+        "value": "unknown"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/type",
+      "keyword": "enum"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-126",
+    "group": "model_modules",
+    "title": "/modules/0/slots: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/slots",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/slots",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-127",
+    "group": "model_modules",
+    "title": "/modules/0/slots/0: 空ID",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/slots/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/slots/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-128",
+    "group": "model_modules",
+    "title": "/modules/0/slots/0: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/slots/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/slots/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-129",
+    "group": "model_modules",
+    "title": "/modules/0/state_refs: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/state_refs",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/state_refs",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-130",
+    "group": "model_modules",
+    "title": "/modules/0/state_refs/0: 空ID",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/state_refs/0",
+        "value": ""
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/state_refs/0",
+      "keyword": "minLength"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-131",
+    "group": "model_modules",
+    "title": "/modules/0/state_refs/0: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/state_refs/0",
+        "value": 1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/state_refs/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-132",
+    "group": "model_modules",
+    "title": "/modules/0/properties: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/properties",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/properties",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-133",
+    "group": "model_modules",
+    "title": "Module Propertyの context 欠落",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "remove",
+        "path": "/modules/0/properties/0/context"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/properties/0",
+      "keyword": "required",
+      "missing": "context"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-134",
+    "group": "model_modules",
+    "title": "補助 binding: 負 index",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/node_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/node_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-135",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/node_index: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/node_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/node_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-136",
+    "group": "model_modules",
+    "title": "補助 binding: 負 index",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/mesh_index",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/mesh_index",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-137",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/mesh_index: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/mesh_index",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/mesh_index",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-138",
+    "group": "model_modules",
+    "title": "補助 binding: 負 index",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/material_indices/0",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/material_indices/0",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-139",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/material_indices/0: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/material_indices/0",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/material_indices/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-140",
+    "group": "model_modules",
+    "title": "補助 binding: 負 index",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/animation_indices/0",
+        "value": -1
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/animation_indices/0",
+      "keyword": "minimum"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-141",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/animation_indices/0: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/animation_indices/0",
+        "value": 0.5
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/animation_indices/0",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-142",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/material_indices: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/material_indices",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/material_indices",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-143",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding/animation_indices: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding/animation_indices",
+        "value": {}
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding/animation_indices",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-144",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding: 不正な型",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules/0/glTF_binding",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding",
+      "keyword": "type"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-145",
+    "group": "model_modules",
+    "title": "/modules/0/glTF_binding: 未定義項目",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/modules/0/glTF_binding/unexpected",
+        "value": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "path": "/modules/0/glTF_binding",
+      "keyword": "additionalProperties"
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  },
+  {
+    "id": "SCHEMA-P1A-146",
+    "group": "model_modules",
+    "title": "個別Module拡張の空一覧（完成rootでは不可）",
+    "schema": "modules.schema.json",
+    "fixture": "tests/schema/valid/phase1a/modules_full.json",
+    "changes": [
+      {
+        "op": "replace",
+        "path": "/modules",
+        "value": []
+      }
+    ],
+    "expected": {
+      "valid": true
+    },
+    "sec_id": "sec_vzlp63cs6ijf"
+  }
+]

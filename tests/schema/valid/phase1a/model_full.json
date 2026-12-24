@@ -1,0 +1,59 @@
+{
+  "model_id": "model/test/object",
+  "format_version": "1.0",
+  "modules": [
+    "module/base",
+    "module/part"
+  ],
+  "slots": [
+    "module/base.slot/test"
+  ],
+  "states": [
+    "state/test"
+  ],
+  "nodes": [
+    {
+      "node_id": "node/root",
+      "node_index": 0
+    },
+    {
+      "node_id": "node/a",
+      "node_index": 1,
+      "owner_module_id": "module/base"
+    }
+  ],
+  "rights_ref": "rights/test/object",
+  "revenue_ref": "revenue/test",
+  "diagnostics_ref": "diagnostics/test",
+  "connections": [
+    {
+      "connection_id": "connection/test",
+      "from_id": "module/base",
+      "to_id": "module/part",
+      "connection_type": "attach",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "expressions": [
+          {
+            "left": "a",
+            "comparator": "eq",
+            "right": "b"
+          }
+        ]
+      }
+    }
+  ],
+  "properties": [
+    {
+      "property_id": "prop/test",
+      "key": "display_name",
+      "value": {
+        "type": "String",
+        "data": "TEST"
+      },
+      "property_type": "Metadata",
+      "context": "Description"
+    }
+  ]
+}
