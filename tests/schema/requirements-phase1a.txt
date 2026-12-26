@@ -1,0 +1,4 @@
+# Phase 1A 開発用ランナーの直接依存（製品とは独立）。
+jsonschema==4.26.0
+referencing==0.37.0
+coverage==7.18.0

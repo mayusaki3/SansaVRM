@@ -337,13 +337,51 @@ Property の既存検証観点・追跡 ID は §6 の既存ケースを維持�
 - 各ケースは基準を深く複製し、changes に列挙された JSON Pointer の add / remove / replace 操作を順に適用する。空配列なら無変更。配列の add は指定位置へ挿入し、末尾は "-" を使用する。オブジェクトの add は未存在キー、remove / replace は存在するキー・要素のみを対象とする。変更手順自体が失敗した場合はテストエラーとし、検証失敗（正常な異常系判定）と混同しない。これはテストデータの差分管理方法であり、配布形式や Core API の追加ではない。
 - Draft 2020-12 対応 Validator に実スキーマの $id をローカル登録する。ネットワーク取得、設計文書から抽出した Schema の自動代用、独自の値補正を行わない。JSON Schema 自体のメタスキーマ検証と参照解決も実施し、既存の静的テストを新規ファイルまで拡張する。
 - expected.valid=true なら検証エラーなし、false なら少なくとも1つの検証エラーが必要。異常系は expected.path（JSON Pointer、ルートは空文字列）と expected.keyword を満たすエラーを検出する。oneOf / anyOf 等の複合エラーは子エラーも確認する。expected.missing がある required エラーは当該キーが実際に欠落していることを機械的に照合し、メッセージの言語・完全一致へ依存しない。全ケースで検証前後の入力値が変化しないことを確認する。
-- 期待との不一致、対象スキーマ欠落、参照解決失敗、変更操作失敗はテスト失敗として個別 ID と原因を報告する。実スキーマとのテストを実装して CI に組み込む工程は後続。
+- 期待との不一致、対象スキーマ欠落、参照解決失敗、変更操作失敗はテスト失敗として個別 ID と原因を報告する。実スキーマとの自動テストの実行方法と判定は §14.6 に定める。
 
 ### 14.5 設計段階の確認結果・完了条件
 
 2026-12-25: 仕様書の設計 Schema（root / model / modules / slots / rights / geometry / physics）と既存の残る実スキーマを一時的に組み合わせ、独立した Python jsonschema Draft 2020-12 検証器でメタスキーマ検証13件、SCHEMA-P1A-001〜550 の全てが期待結果（異常時 path / keyword / missing を含む）と一致することを確認した。これは設計を根拠とする検証データの確認であり、現行 schemas の合格、製品検証コードの完了、コードカバレッジ100%を示さない。
 
 実スキーマの整合後、実ファイルに対し全ケースの期待一致・既存テストの回帰を確認する。単体テストのコードカバレッジ100%は実装工程で測定し、未達分は確認して補完する。既存の未整合領域の網羅性を本 Phase 1A の結果から推定しない。
+
+
+### 14.6 自動テストランナーの設計・単体テスト仕様
+
+構造検証専用の開発用テストとして、Python 3.12 と Draft 2020-12 対応の jsonschema / referencing を使用する。MuJoCo PoC の subset Validator と製品 Validator は変更しない。直接依存バージョンを固定し、参照先を実スキーマだけで登録する。
+
+- 実ファイル13種（Geometry / Physics を含む）を SCHEMA-META-001〜013 として検査する。既存13種の固定順序はランナーの SCHEMA_FILES に定め、実在する追加の共通スキーマは後続番号で検査する。メタスキーマと $id・$schema の整合および非アクティブな分岐を含む $ref 解決を検査する。
+- SCHEMA-P1A-001〜550 を各1回、番号順に実行する。ID 欠落・重複・宣言された件数の不一致があれば実行前エラーとする。
+- 正常・異常の期待と一致した場合は PASS、期待と不一致なら FAIL、入力・Schema・参照解決・変更操作などの問題で判定できない場合は ERROR。FAIL と ERROR はどちらもコマンドの失敗を意味し、異常系の成功には含めない。
+- 変更操作は既存の §14.4 に従う。空パスは結果のルート位置としてのみ使用し、基準 JSON のルート全体を置換する差分は使用しない。対象の fixture は基準データのディレクトリ内に限定する。
+- 各テストを ID と結果で出力し、結果件数を集計する。製品の診断コードとは別とする。実行時に入力やスキーマを補正しない。
+- 実行・設定エラーも検出するため、ランナー自身の単体テストを別に実施し、行・分岐カバレッジ100%を確認する。構造ケース550件とは別の件数として扱う。
+
+| テスト番号 | 検証内容 |
+|---|---|
+| RUNNER-001 | JSON Pointer のエスケープ、ルート位置、無効な構文 |
+| RUNNER-002 | オブジェクトの add/remove/replace、既存・欠落キー、非破壊性 |
+| RUNNER-003 | 配列の挿入・末尾追加・置換・削除、境界外・不正 index |
+| RUNNER-004 | 不正な操作、存在しない親、JSON 入力の読み込み不備、非標準の NaN / Infinity |
+| RUNNER-005 | ケース ID の全件一致・欠落・重複、不正なケース一覧 |
+| RUNNER-006 | Schema 読込、欠落、$id/$schema、メタスキーマ、非活性分岐の参照解決、追加ファイル |
+| RUNNER-007 | 正常／異常一致・不一致、複合子エラー、required 欠落キー照合 |
+| RUNNER-008 | 実行エラーと期待不一致の区別、Fixture パス、入力非破壊性 |
+| RUNNER-009 | 結果表示と終了コード（全合格／不一致／実行エラー）、複数ケースの継続 |
+| RUNNER-010 | CLI の実行と実行起点に依存しない既定のリポジトリパス |
+
+CI は既存の Rust テストおよび HLDocS 検査を維持し、独立したジョブでランナー自身の単体テストおよび構造検証を実行する。実スキーマ未整合の段階では、構造検証が失敗することを想定するが、エラーを隠して成功扱いにしない。
+
+実装: [phase1a_runner.py](../../../../tests/schema/phase1a_runner.py)、[test_phase1a_runner.py](../../../../tests/schema/test_phase1a_runner.py)、[requirements-phase1a.txt](../../../../tests/schema/requirements-phase1a.txt)。リポジトリルートから以下を実行する。
+
+```text
+python -m pip install -r tests/schema/requirements-phase1a.txt
+python -m coverage run --branch --include="*/tests/schema/phase1a_runner.py" -m unittest discover -s tests/schema -p test_phase1a_runner.py
+python -m coverage report --fail-under=100 -m
+python tests/schema/phase1a_runner.py
+```
+
+`--root` により検証対象のリポジトリルートを明示できる。引数省略時はランナーファイルの位置を基準とする。戻り値は全合格 0、FAIL/ERROR を含む場合 1、実行前の設定・ケース一覧エラー 2。CI の通常実行では `--root` を指定せず、現行 schemas/ のみを検証する。
 
 ---
 

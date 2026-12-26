@@ -34,3 +34,30 @@ jobs:
       - name: Run HLDocS strict trace check
         shell: pwsh
         run: python tools/trace_check/trace_check.py --mode strict
+
+  phase1a-schema:
+    name: Phase 1A schema tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 開発用ランナーの依存関係のみ。製品の Rust 依存は変更しない。
+      - name: Install Phase 1A test dependencies
+        run: python -m pip install -r tests/schema/requirements-phase1a.txt
+
+      # ランナー自身の単体テストは行・分岐カバレッジ100%を必須とする。
+      - name: Test Phase 1A runner
+        run: |
+          python -m coverage run --branch --include="*/tests/schema/phase1a_runner.py" -m unittest discover -s tests/schema -p test_phase1a_runner.py
+          python -m coverage report --fail-under=100 -m
+
+      # 現行実スキーマの期待不一致・欠落を成功扱いにしない。
+      - name: Run Phase 1A schema cases
+        run: python tests/schema/phase1a_runner.py
