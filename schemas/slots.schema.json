@@ -9,11 +9,45 @@
         "type": "object",
         "properties": {
           "slot_id": { "$ref": "defs.schema.json#/$defs/Id" },
+          "slot_type": {
+            "type": "string",
+            "enum": [
+              "Structure",
+              "Equipment",
+              "State",
+              "Rights",
+              "Revenue",
+              "Physics",
+              "Control",
+              "Sensor",
+              "Actuator",
+              "Compatibility",
+              "SemanticTag",
+              "Morph",
+              "Animation",
+              "Custom"
+            ]
+          },
           "owner_module_id": { "$ref": "defs.schema.json#/$defs/Id" },
-          "type": { "type": "string", "minLength": 1 },
-          "connection_rule": { "$ref": "defs.schema.json#/$defs/ConnectionRule" }
+          "target_slot_types": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "current_connections": {
+            "type": "array",
+            "items": { "$ref": "defs.schema.json#/$defs/Id" }
+          },
+          "connection_rules": { "$ref": "defs.schema.json#/$defs/ConnectionRule" },
+          "constraints": {
+            "type": "array",
+            "items": { "$ref": "defs.schema.json#/$defs/Property" }
+          },
+          "properties": {
+            "type": "array",
+            "items": { "$ref": "defs.schema.json#/$defs/Property" }
+          }
         },
-        "required": ["slot_id", "owner_module_id", "type"],
+        "required": ["slot_id", "slot_type", "owner_module_id"],
         "additionalProperties": false
       }
     }

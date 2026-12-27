@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sansavrm.local/schema/sansavrm/v1/geometry.schema.json",
+  "type": "object",
+  "properties": {
+    "geometry_id": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "mesh_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mesh_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "mesh_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "primitive_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "primitive_id": {
+                  "$ref": "defs.schema.json#/$defs/Id"
+                },
+                "primitive_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "usage": {
+                  "enum": [
+                    "visual",
+                    "collision",
+                    "physics",
+                    "proxy",
+                    "preserve_only"
+                  ]
+                },
+                "material_slot_id": {
+                  "$ref": "defs.schema.json#/$defs/Id"
+                }
+              },
+              "required": [
+                "primitive_id",
+                "primitive_index",
+                "usage"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "mesh_id",
+          "mesh_index",
+          "primitive_list"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "material_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "material_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "material_id",
+          "material_index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "texture_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texture_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "texture_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "texture_id",
+          "texture_index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "material_slot_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_slot_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "material_slot_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "geometry_id",
+    "mesh_list"
+  ],
+  "additionalProperties": false
+}

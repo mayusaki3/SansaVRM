@@ -6,28 +6,228 @@
     "extensions": {
       "type": "object",
       "properties": {
-        "SansaVRM_model": { "$ref": "model.schema.json" },
-        "SansaVRM_modules": { "$ref": "modules.schema.json" },
-        "SansaVRM_slots": { "$ref": "slots.schema.json" },
-        "SansaVRM_states": { "$ref": "states.schema.json" },
-        "SansaVRM_rights": { "$ref": "rights.schema.json" },
-        "SansaVRM_revenue": { "$ref": "revenue.schema.json" },
-        "SansaVRM_compatibility": { "$ref": "compatibility.schema.json" },
-        "SansaVRM_diagnostics": { "$ref": "diagnostics.schema.json" },
-        "SansaVRM_extension_layer": { "$ref": "extension-layer.schema.json" }
+        "SansaVRM_model": {
+          "allOf": [
+            {
+              "$ref": "model.schema.json"
+            },
+            {
+              "required": [
+                "format_version",
+                "modules",
+                "nodes"
+              ],
+              "properties": {
+                "modules": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "SansaVRM_modules": {
+          "allOf": [
+            {
+              "$ref": "modules.schema.json"
+            },
+            {
+              "properties": {
+                "modules": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        },
+        "SansaVRM_slots": {
+          "$ref": "slots.schema.json"
+        },
+        "SansaVRM_states": {
+          "$ref": "states.schema.json"
+        },
+        "SansaVRM_rights": {
+          "$ref": "rights.schema.json"
+        },
+        "SansaVRM_revenue": {
+          "$ref": "revenue.schema.json"
+        },
+        "SansaVRM_compatibility": {
+          "$ref": "compatibility.schema.json"
+        },
+        "SansaVRM_diagnostics": {
+          "$ref": "diagnostics.schema.json"
+        },
+        "SansaVRM_extension_layer": {
+          "$ref": "extension-layer.schema.json"
+        },
+        "SansaVRM_geometry": {
+          "$ref": "geometry.schema.json"
+        },
+        "SansaVRM_physics": {
+          "$ref": "physics.schema.json"
+        }
       },
-      "required": ["SansaVRM_model", "SansaVRM_modules", "SansaVRM_slots"],
+      "required": [
+        "SansaVRM_model",
+        "SansaVRM_modules",
+        "SansaVRM_slots"
+      ],
       "additionalProperties": true
     },
     "extensionsUsed": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "SansaVRM_model"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_modules"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_slots"
+          }
+        }
+      ]
     },
     "extensionsRequired": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "SansaVRM_model"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_modules"
+          }
+        },
+        {
+          "contains": {
+            "const": "SansaVRM_slots"
+          }
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "2.0"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "scene": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1
+    },
+    "meshes": {
+      "type": "array"
     }
   },
-  "required": ["extensions"],
-  "additionalProperties": true
+  "required": [
+    "asset",
+    "scene",
+    "scenes",
+    "extensions",
+    "extensionsUsed",
+    "extensionsRequired"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "meshes"
+        ],
+        "properties": {
+          "meshes": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_geometry"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_geometry"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensionsUsed": {
+            "contains": {
+              "const": "SansaVRM_geometry"
+            }
+          },
+          "extensionsRequired": {
+            "contains": {
+              "const": "SansaVRM_geometry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "extensions": {
+            "required": [
+              "SansaVRM_physics"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "extensionsUsed": {
+            "contains": {
+              "const": "SansaVRM_physics"
+            }
+          },
+          "extensionsRequired": {
+            "contains": {
+              "const": "SansaVRM_physics"
+            }
+          }
+        }
+      }
+    }
+  ]
 }

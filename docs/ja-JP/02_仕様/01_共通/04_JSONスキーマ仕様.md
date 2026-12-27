@@ -659,7 +659,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 
 ルートスキーマは、完成配布モデルの GLB JSON chunk（または同じ完成モデルを表現した編集用 glTF JSON）を対象とする。拡張の断片検査は個別スキーマを使用し、部分データや編集途中の空 Model の検証を完成モデルの合格とみなさない。別形式や別の配布用プロファイルは作らない。
 
-以下は Phase 1A の設計上の root.schema.json である。標準 glTF の完全検証や GLB バイナリの検証を代替しない。extensionsUsed / extensionsRequired の集合関係、全拡張の使用実態、各参照は §18.2 および §18.3 で検証する。
+以下は Phase 1A の root.schema.json の定義である。標準 glTF の完全検証や GLB バイナリの検証を代替しない。extensionsUsed / extensionsRequired の集合関係、全拡張の使用実態、各参照は §18.2 および §18.3 で検証する。
 
 ```json
 {
@@ -1090,7 +1090,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ## 11. slots.schema.json
 <!-- hldocs:sec_id=sec_0fpvgz6ijt6v -->
 
-正本は既存 glTF 拡張仕様に従う slot_type / connection_rules とする。現行実ファイルの type / connection_rule は整合対象であり、別名を増設しない。Slot がない完成モデルは slots: [] とする。
+正本は既存 glTF 拡張仕様に従う slot_type / connection_rules とする。旧実ファイルの type / connection_rule は Phase 1A の初版実スキーマ整合時に置き換え、別名を増設しない。Slot がない完成モデルは slots: [] とする。
 
 ```json
 {
@@ -1203,7 +1203,7 @@ Property の context は必須項目であり、Property.properties.context.enum
 ## 13. rights.schema.json
 <!-- hldocs:sec_id=sec_icplvysl7diw -->
 
-既存の glTF 拡張仕様と権利・許諾制御要件に従う。現行実ファイルの rule_id / rule_type / effect 形式は本節の正規表現と不整合であり、初版実スキーマの整合対象とする。copyright / license_url は既存要件の項目を保持可能にするため任意の文字列とする（他の必須項目は維持）。
+既存の glTF 拡張仕様と権利・許諾制御要件に従う。旧実ファイルの rule_id / rule_type / effect 形式は本節の正規化形式に整合させ、Phase 1A の初版実スキーマでは置き換える。copyright / license_url は既存要件の項目を保持可能にするため任意の文字列とする（他の必須項目は維持）。
 
 先行技術検証では必要に応じて既存の additional_notes 等でテストデータであることを明示し、実際の許諾、法的判断、Runtime の利用許可を推定しない。Rights 拡張がないことも許諾を意味しない。VN3 等の追加対応は別タスクとする。
 
@@ -1581,6 +1581,9 @@ JSON Schema は ID 付きオブジェクト配列の ID の一意性、配列間
 ---
 
 ## 19. 運用方針
+
+Phase 1A の §8〜§11、§13、§23〜§24 の定義は、リポジトリ直下の [schemas/](../../../../schemas/) に同一の JSON 構造として反映する。他の共通拡張の既存文書・実ファイル間の差異はこの工程の対象外とする。構造検証の対象と結果の詳細は [JSONスキーマテスト仕様](../../03_テスト仕様/01_共通/02_JSONスキーマテスト仕様.md) §14 を参照する。
+
 
 - ルートスキーマをエントリポイントとする
 - 共通定義は `defs.schema.json` に集約する

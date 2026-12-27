@@ -5,11 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
-- 更新日: 2026-12-26
+- 更新日: 2026-12-27
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。実スキーマファイル、実コンテンツおよび製品プログラムは未変更。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。実コンテンツおよび製品プログラムは未変更。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -503,6 +503,45 @@ DISCOVERY / 次工程:
 - FAIL 189件の root・model/modules・slots・rights・既存共通定義の差異と、未作成の Geometry / Physics を本測定の基準として扱う。
 - 次工程で、確定済みの7設計 Schema と現行実ファイルの差分を反映する。既存 Rust の静的スキーマ一覧も13種へ整合させ、実スキーマに対してメタ13件・構造550件を再実行する。Phase 1A の未使用領域の仕様変更、製品の意味検証・コンテンツ作成を混入させない。
 
+
+### 4.13 Phase 1A 実スキーマ整合・回帰確認（2026-12-27）
+
+基準: [46b6941](https://github.com/mayusaki3/SansaVRM/commit/46b6941050db1ae010c44ec7bef50a56c2a6e50f)。正式 JSONスキーマ仕様・現行 schemas/・ランナー・番号付きケース・Rust テストを再取得し、Phase 1A に限って整合させた。
+
+WORK:
+
+- [root.schema.json](../../schemas/root.schema.json): 完成配布 Model の必須構造、版、Geometry / Physics の対応条件、拡張配列。
+- [model.schema.json](../../schemas/model.schema.json): format_version、Node 対応、参照 ID、Connection、Property、閉じた構造の設計と一致。
+- [slots.schema.json](../../schemas/slots.schema.json): slot_type / connection_rules を正本とし、既存設計との整合。旧別名は許容しない。
+- [rights.schema.json](../../schemas/rights.schema.json): rights_id / owner_id / normalized / source_raw / diagnostics の承認済み構造と一致。実権利の確定・許諾判定は含まない。
+- [geometry.schema.json](../../schemas/geometry.schema.json)、[physics.schema.json](../../schemas/physics.schema.json): 設計済みの専用スキーマを追加。
+- modules.schema.json は既存ファイルが仕様書 §10 と JSON 構造上等価であったため変更しない。整合対象7種のうち実際の変更は既存4種・追加2種。defs / States / Revenue / Compatibility / Diagnostics / Extension Layer、MuJoCo、移行スキーマは変更しない。正式仕様書の各 JSON 定義そのものも変更しない。
+- [既存 Rust テスト](../../crates/sansavrm-core/tests/schema_validation.rs) の SCHEMA_FILES に Geometry と Physics の2種を追加し、既存テスト番号と追跡 ID を維持する。取得した Rust ソースで対象スキーマファイル名や schemas/ の直接参照を持つテスト・製品コードは当該静的検査以外に見つからなかった。製品コードは変更しない。
+
+実スキーマを対象とした検証（候補ファイルをローカルに配置して実行）:
+
+| 検証項目 | 結果 |
+|---|---|
+| SCHEMA-META-001〜013 | 13/13 PASS |
+| SCHEMA-P1A-001〜550 | 550/550 PASS、FAIL 0、ERROR 0、終了コード 0 |
+| VALIDATOR-P1A-001〜050 の構造前提 | 50/50 PASS（意味検証ではない） |
+| RUNNER-001〜010 | 10/10 PASS |
+| ランナー単体テストの行・分岐カバレッジ | 双方100%、183 statements、80 branches |
+| 既存 Rust 静的検査の同一アサーションを Python で照合 | 一致（Rust の実行ではない） |
+| 既存 MuJoCo PoC 回帰 | 5 PASS / 2 FAIL / 1 ERROR、変更前と同一 |
+| 既存 migration manifest 検証 | PASS |
+
+比較には変更前の実スキーマを保持する別作業コピーを用いた。MuJoCo 回帰の失敗箇所・理由・結果は変更前後で一致し、時間・作業パスを除いたログ全体も一致した。ランナーの検証に設計 Schema の自動抽出による代用は行っていない。テスト仕様 §14.7 および Validator テスト仕様 §14.1 に結果を記録する。
+
+基準コミットの [GitHub Actions 実行](https://github.com/mayusaki3/SansaVRM/actions/runs/51935366972) の Rust テストステップは成功、ランナー単体テストとカバレッジ検査も成功。Phase 1A の実スキーマジョブは基準測定と同じ結果で失敗。strict trace check は CHECK-004（9件）・CHECK-005（1件）で失敗していた。本更新の Rust テスト・CI 結果は push 後の GitHub Actions で確認する（ローカル環境には Rust toolchain がない）。検査の無効化は行わない。
+
+DISCOVERY / 残件:
+
+- MuJoCo PoC の既存不具合: test_runtime_mismatch_fixture_matches_golden_data（期待終了コード5、実際1）、test_capability_fixture_schema_validation（diagnostics_policy が Schema の additionalProperties で拒否）、test_detect_breaking_changes（Python の真偽値を true と記述しているため NameError）。変更前から再現するため、SansaXR コンテンツ先行作業と区別し、修正は MuJoCo 対応の後続工程で検討する。
+- HLDocS の CHECK-004 は製品実装の追跡不足と sec_mappings の検出を含む。CHECK-005 は意味検証 sec_id のテスト参照不足。Schema / Python の実装を Rust の製品実装済みと偽って解消せず、規約と検査器の包括的確認は後続へ残す。
+- 参照・意味検証の50件、GLB バイナリ・標準 glTF 全体、実際の Godot / O3DE のデモオブジェクト、およびエンジン間の同一コンテンツ利用は未検証。製品のコードカバレッジも未測定。
+- 次工程: 既存 Godot / O3DE テストルームから床・テーブル・キューブ等の実オブジェクト定義を照合し、対象コンテンツの値・形状・物理データを確定。実ファイルテスト SVRM-FILE-001〜008 のデータ・手順を具体化した後、実 .svrm を作成して独立検証する。ワールド配置は SansaXR の責任とし、Phase 1B 全体の完成を待たず進める。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
@@ -515,8 +554,8 @@ DISCOVERY / 次工程:
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
-3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。次は実スキーマを確定済みの設計と整合させ、全ケースと既存回帰テストを実行する。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
-4. 最新の既存テストルーム実データを照合し、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
+3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。実スキーマ整合・構造検証550件の完了および回帰確認の範囲は §4.13 に記録済み。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
+4. 最新の既存テストルーム実データを照合し、既存の対象オブジェクト定義・実ファイル検証用データと手順を確定してから、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
 
@@ -528,7 +567,7 @@ DISCOVERY / 次工程:
 - [JSONスキーマ仕様（移行先）](../../docs/ja-JP/02_仕様/50_Validation%20Layer/5001_JSONスキーマ仕様.md)、[正式仕様セット](../../docs/ja-JP/05_トレーサビリティ/01_共通/01_正式仕様セット.md)、[移行マニフェスト](../../traces/spec_migration/migration_manifest.dry-run.json)
 - [schemas](../../schemas/)、[Core](../../crates/sansavrm-core/src/)、[glTF adapter](../../crates/sansavrm-gltf/src/lib.rs)
 
-照合は上記基準コミットの文書・当該スキーマ・ソースの静的確認に基づく。§4.11〜4.12 の設計・実 Schema 構造検証とランナー単体テストを除き、製品の動作テスト、全リポジトリの要件・仕様の完全性評価、HLDocS 規約適合性判定は実施していない。
+照合は上記基準コミットの文書・当該スキーマ・ソースの静的確認に基づく。§4.11〜4.13 の設計・実 Schema 構造検証、ランナー単体テストおよび既存 Python 回帰確認を除き、製品の動作テスト、全リポジトリの要件・仕様の完全性評価、HLDocS 規約適合性判定は実施していない。
 
 ---
 

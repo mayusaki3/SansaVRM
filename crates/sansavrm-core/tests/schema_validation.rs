@@ -22,6 +22,8 @@ const SCHEMA_FILES: &[&str] = &[
     "compatibility.schema.json",
     "diagnostics.schema.json",
     "extension-layer.schema.json",
+    "geometry.schema.json",
+    "physics.schema.json",
 ];
 
 /// ワークスペースルート配下のスキーマファイルパスを生成する。

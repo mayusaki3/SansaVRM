@@ -8,16 +8,99 @@
       "items": {
         "type": "object",
         "properties": {
-          "rule_id": { "$ref": "defs.schema.json#/$defs/Id" },
-          "rule_type": { "type": "string", "minLength": 1 },
-          "condition": { "type": "string" },
-          "effect": { "type": "string", "minLength": 1 }
+          "rights_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "owner_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "normalized": {
+            "type": "object",
+            "properties": {
+              "authors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "license_name": {
+                "type": "string"
+              },
+              "commercial_use_allowed": {
+                "type": "boolean"
+              },
+              "redistribution_allowed": {
+                "type": "boolean"
+              },
+              "modification_allowed": {
+                "type": "boolean"
+              },
+              "attribution_required": {
+                "type": "boolean"
+              },
+              "violent_expression_allowed": {
+                "type": "boolean"
+              },
+              "sexual_expression_allowed": {
+                "type": "boolean"
+              },
+              "political_or_religious_use_allowed": {
+                "type": "boolean"
+              },
+              "prohibited_uses": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "additional_notes": {
+                "type": "string"
+              },
+              "copyright": {
+                "type": "string"
+              },
+              "license_url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "authors",
+              "license_name",
+              "commercial_use_allowed",
+              "redistribution_allowed",
+              "modification_allowed",
+              "attribution_required",
+              "violent_expression_allowed",
+              "sexual_expression_allowed",
+              "political_or_religious_use_allowed",
+              "prohibited_uses",
+              "additional_notes"
+            ],
+            "additionalProperties": false
+          },
+          "source_raw": {
+            "$ref": "defs.schema.json#/$defs/SourceRaw"
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         },
-        "required": ["rule_id", "rule_type", "effect"],
+        "required": [
+          "rights_id",
+          "owner_id",
+          "normalized",
+          "source_raw",
+          "diagnostics"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["rights"],
+  "required": [
+    "rights"
+  ],
   "additionalProperties": false
 }

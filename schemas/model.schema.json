@@ -3,17 +3,121 @@
   "$id": "https://sansavrm.local/schema/sansavrm/v1/model.schema.json",
   "type": "object",
   "properties": {
-    "model_id": { "$ref": "defs.schema.json#/$defs/Id" },
-    "modules": { "type": "array" },
-    "slots": { "type": "array" },
-    "states": { "type": "array" },
-    "connections": { "type": "array" },
-    "diagnostics": { "type": "array" },
+    "model_id": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Id"
+      },
+      "uniqueItems": true
+    },
+    "rights_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "revenue_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "diagnostics_ref": {
+      "$ref": "defs.schema.json#/$defs/Id"
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "from_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "to_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "connection_type": {
+            "type": "string",
+            "enum": [
+              "attach",
+              "joint",
+              "logical"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "conditions": {
+            "anyOf": [
+              {
+                "$ref": "defs.schema.json#/$defs/Conditions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "connection_id",
+          "from_id",
+          "to_id",
+          "connection_type",
+          "enabled"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "format_version": {
+      "type": "string",
+      "const": "1.0"
+    },
     "properties": {
       "type": "array",
-      "items": { "$ref": "defs.schema.json#/$defs/Property" }
+      "items": {
+        "$ref": "defs.schema.json#/$defs/Property"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          },
+          "node_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "owner_module_id": {
+            "$ref": "defs.schema.json#/$defs/Id"
+          }
+        },
+        "required": [
+          "node_id",
+          "node_index"
+        ],
+        "additionalProperties": false
+      }
     }
   },
-  "required": ["model_id"],
-  "additionalProperties": true
+  "required": [
+    "model_id"
+  ],
+  "additionalProperties": false
 }
