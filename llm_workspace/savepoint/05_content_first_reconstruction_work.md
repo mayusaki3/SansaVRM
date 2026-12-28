@@ -619,6 +619,13 @@ WORK — ユーザー提供の現行実ファイルを直接解析した。過�
 - SVRM-FILE-008 は NOT RUN、O3DE 実寸・SansaXR 実デモでの両エンジン共通利用、標準 glTF 全体の検証器と製品意味 Validator / Core は未検証。CI 結果は push 後に確認する。現時点で実際の SansaXR リポジトリ、製品ソース、正式 Format / Schema は変更していない。
 - 次工程: SansaXR へコンテンツと SHA-256、利用時の原本・派生物の区別を申し送る。既存テーブルの FBX/材質・必要な権利情報の確認は独立の残件。
 
+### 4.18 SansaXR への先行コンテンツ申し送り・CI結果確認（2026-12-29）
+
+- [SansaXR develop 6c83799](https://github.com/mayusaki3/SansaXR/commit/6c837991f99c2ac26df2483af799ff92f33cb94a) に [先行コンテンツ申し送り](https://github.com/mayusaki3/SansaXR/blob/6c837991f99c2ac26df2483af799ff92f33cb94a/LLM_Workspace/Worklog/2026-12-29_SansaVRM先行コンテンツ申し送り.md) を登録し、既存 [SansaXR Worklog](https://github.com/mayusaki3/SansaXR/blob/6c837991f99c2ac26df2483af799ff92f33cb94a/LLM_Workspace/Worklog/2026-09-14_SansaXR再構成.md) から参照できるようにした。SansaVRM の原本は [122c93a](https://github.com/mayusaki3/SansaVRM/commit/122c93a04b8f77a6268297781a48af24bc9aecec) に固定し、ファイルサイズ・SHA-256、Model ID、Windows での取得例、責任境界、描画派生物の区別、SVRM-FILE-008 の照合観点を記録した。
+- SansaXR 既存要求 SXR-D1-REQ-002/006/014〜016、基本設計 SXR-D1-DES-010〜012 を照合。各 Engine native 経路を優先し、既存移動制御の DY-48 工程を変更しない。新規 Runtime Adapter の先行実装を要求しない。受領側の設計・テスト仕様・実装・実施順は SansaXR の作業として整理する。
+- [CI run 52328306745](https://github.com/mayusaki3/SansaVRM/actions/runs/52328306745) の完了結果を再確認した。Phase 1A Schema ジョブ（ランナー単体テスト・カバレッジ、Schema ケース、Demo1 実ファイルケース）成功、既存 Rust テストステップ成功。strict trace check は CHECK-004 9件、CHECK-005 1件のため失敗。[基準 run 52058925546](https://github.com/mayusaki3/SansaVRM/actions/runs/52058925546) とログ中の指摘一覧が完全一致することを確認した。CI 全体は失敗であり、新規指摘なしと失敗なしを混同しない。
+- 申し送り完了。SVRM-FILE-008 は引き続き未実施（SansaXR 実デモの Godot / O3DE 利用結果待ち）。Table 元資産取得は保留。今回、両リポジトリとも仕様書・テスト仕様・製品コード・コンテンツ・ワールド配置および CI 設定は変更していない。HLDocS 全規約の確認は引き続き延期。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
@@ -632,7 +639,7 @@ WORK — ユーザー提供の現行実ファイルを直接解析した。過�
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
 3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。実スキーマ整合・構造検証550件の完了および回帰確認の範囲は §4.13 に記録済み。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
-4. §4.17 により床・キューブのコンテンツ作成・独立検証が完了。テーブルの元メッシュ等は別途確認する。SansaXR 側で同一データを利用する技術検証（SVRM-FILE-008）へつなげる。ワールド配置作業は対象外。
+4. §4.17 により床・キューブのコンテンツ作成・独立検証が完了。テーブルの元メッシュ等は別途確認する。§4.18 により SansaXR への申し送り完了。同一データを利用する技術検証（SVRM-FILE-008）は SansaXR 側の実施・結果待ち。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
 
