@@ -342,20 +342,46 @@ tests/validator/
 
 ### 14.2 後続の .svrm 実ファイル検証
 
-完成配布ファイルは GLB コンテナ、標準 glTF、SansaVRM 構造、参照・意味の各検証を区別して扱う。実コンテンツ作成時の検証項目を以下に記録する。現時点で実ファイルのケース作成・実施は未着手であり、§14.1 の50件には含めない。
+完成配布ファイルは GLB コンテナ、標準 glTF、SansaVRM 構造、参照・意味の各検証を区別して扱う。先行床・キューブの [コンテンツ設計](../../../../examples/sansaxr/demo1/README.md) に対して既存 ID SVRM-FILE-001〜008 の入力と期待結果を具体化する。§14.1 の50件に加算しない。
 
-| 予定テストID | 確認内容 | 期待結果 |
+#### 14.2.1 基準ファイル・判定方法
+
+- 基準入力は `examples/sansaxr/demo1/floor.svrm`、`cube.svrm`。どちらも GLB 2.0 の完成配布モデル。基準ファイルは設計確定後に作成する。
+- 異常系は基準ファイルのメモリコピーに指定の変更を単独適用する。JSON を変更した場合は、意図的な長さ不正のケース以外、JSON chunk padding・chunk 長・GLB 全長を再計算する。元ファイルを書き換えない。
+- 001〜007 はそれぞれ Floor / Cube で実行し、ケース識別に -F / -C を付ける。複数変更パターンのあるケースはさらに -01 等を付けて個別判定する。異常系は意図した検査段階が拒否することを要求し、単なる例外終了を合格と扱わない。
+- Draft 2020-12 実 Schema は `schemas/root.schema.json` および同ディレクトリのローカル $ref を解決して検証する。
+- 下表は先行データへの検証条件であり、製品 Validator の全機能・標準 glTF 全体に対する適合性を主張しない。エラー識別子はテスト内の検査段階であり、製品診断コードではない。
+
+| テストID | 入力・変更 | 期待 |
 |---|---|---|
-| SVRM-FILE-001 | 自己完結した実 .svrm | 合格 |
-| SVRM-FILE-002 | GLB magic 不正 | 不合格 |
-| SVRM-FILE-003 | GLB version 不正 | 不合格 |
-| SVRM-FILE-004 | GLB 全長不一致 | 不合格 |
-| SVRM-FILE-005 | JSON chunk 欠落・不正長 | 不合格 |
-| SVRM-FILE-006 | 外部ファイル参照に依存 | 不合格 |
-| SVRM-FILE-007 | accessor / bufferView の範囲外参照 | 不合格 |
-| SVRM-FILE-008 | 同一オブジェクトデータを Godot / O3DE から利用 | 同一の定義を解釈可能 |
+| SVRM-FILE-001 | 正常の各 .svrm | GLB 構造、自己完結、実 Schema、配列参照、ID 対応、Geometry と実寸、Rights テスト値がすべて一致 |
+| SVRM-FILE-002 | header magic を `FAIL` に置換 | magic で拒否 |
+| SVRM-FILE-003 | header version を3に変更 | version で拒否 |
+| SVRM-FILE-004 | header length に4を加算（実バイト列は不変） | 全長で拒否 |
+| SVRM-FILE-005-01 | JSON chunk type を未知値へ変更 | JSON chunk 欠落として拒否 |
+| SVRM-FILE-005-02 | JSON chunk length から1を減算 | chunk 長・境界で拒否 |
+| SVRM-FILE-005-03 | JSON chunk に不正な文字を1 byte 置換 | JSON decode で拒否 |
+| SVRM-FILE-006-01 | buffers[0].uri に external.bin を設定 | 外部依存として拒否 |
+| SVRM-FILE-006-02 | images[0].uri を external.png とする画像を追加 | 外部依存として拒否 |
+| SVRM-FILE-007-01 | meshes[0].primitives[0].attributes.POSITION を accessors 数に変更 | accessor 参照範囲で拒否 |
+| SVRM-FILE-007-02 | accessors[0].bufferView を bufferViews 数に変更 | bufferView 参照範囲で拒否 |
+| SVRM-FILE-007-03 | bufferViews[0].byteLength を BIN 長+4 に変更 | bufferView の実体範囲で拒否 |
+| SVRM-FILE-007-04 | accessors[0].count を25に変更 | accessor の範囲で拒否 |
+| SVRM-FILE-008 | 同一原本の SHA-256 を固定し、SansaXR の Godot / O3DE 実デモでそれぞれ使用 | 同一 Model ID・メッシュ実寸・原点・物理なしの定義を解釈でき、Cube の3配置が同一原本を参照する |
 
-SVRM-FILE-008 のワールド配置やエンジン実行は SansaXR の責任範囲で検証する。必要な実ファイルの詳細テストデータと実行手順は、対象の実コンテンツと照合して確定する。
+ケース番号表記は実行時に -F / -C を末尾に付加する（例: SVRM-FILE-005-02-F）。
+
+#### 14.2.2 SVRM-FILE-001 の具体的な判定
+
+1. GLB magic `glTF`、version 2、実全長、4 byte 整列、JSON / BIN の順序・個数と長さ、UTF-8 JSON object、BIN 実体・buffer.byteLength を照合する。
+2. 外部 buffer / image 参照なし。標準 glTF の当該ファイルで使用する index を追跡し、bufferView の buffer 範囲、accessor の componentType / type / count / 範囲・alignment、index 値の範囲を確認する。
+3. 実 Schema の構造判定とは独立して、default scene、1 Node の恒等変換、1 Module、Node / Mesh / Primitive 対応、型ごとの ID/参照、拡張 Used / Required の整合性、テスト用 Rights 所有者と注記、Physics 不在、Slot 空を確認する。
+4. 実 BIN から24点の POSITION と NORMAL、36 index を復元し、12三角形、全ての面の外向き法線・巻き順、各面4頂点・面を覆う2三角形、頂点 bounds と accessor min/max を照合する。Floor は (10, 0.1, 10)、Cube は (0.5, 0.5, 0.5) m で中心原点（絶対許容差 1e-6 m、本サンプル限定）。材質・生成された物理属性・ワールド配置が混入していないことを確認する。
+5. 標準 glTF 全体を網羅する検証器と製品意味 Validator は独立した検証とする。必要な場合、SansaVRM 拡張を解釈してから描画専用の派生 GLB の読込スモークテストを行うことができるが、その成功を原本の完全検証または SVRM-FILE-008 の合格に置き換えない。
+
+#### 14.2.3 実行と完了条件
+
+001〜007 の実行は独立した先行ファイル検証で行い、テストIDごとの実績を記録する。008 は実環境の SansaXR の責任範囲として別途実施し、未実施なら未実施と記録する。現時点ではケース設計完了、実ファイルと実行結果は未取得。
 
 ---
 
