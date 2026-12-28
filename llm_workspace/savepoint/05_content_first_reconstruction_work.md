@@ -5,11 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
-- 更新日: 2026-12-27
+- 更新日: 2026-12-29
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14、Godot 登録済み・O3DE 過去ログ確認、現行ローカルの実ファイルとメッシュ実体の取得待ち）。実コンテンツおよび製品プログラムは未変更。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14〜4.15、添付の現行 Godot / O3DE 実シーンを確認、共通寸法・参照メッシュの確認は残件）。実コンテンツおよび製品プログラムは未変更。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -574,20 +574,44 @@ DISCOVERY / 次の確認:
 - O3DE レベルが参照する Cube の元メッシュの実寸（または元メッシュ）、テーブルの元 FBX/メッシュと必要な材質・テクスチャ・衝突用メッシュを確認する。外部由来資産は実際の利用・再配布条件を別途扱い、テスト用 Rights を実許諾とみなさない。元資産を提供できない場合は、寸法・構造をユーザーが確定した独自テスト用形状で代替する案を別途確認する。
 - 最新の両ソースと不明値の確定前に、既存ルームの共通コンテンツが完成したことにはしない。Phase 1A 実スキーマの整合は完了しているが、実コンテンツ、変換ツール、正式仕様および SansaXR のレベルは今回変更しない。次の実ファイルテスト設計はデータの確認後とする。
 
+### 4.15 添付された現行シーンによる実データ確認（2026-12-29）
+
+WORK — ユーザー提供の現行実ファイルを直接解析した。過去ログによる推定事項を、実ファイルで確認できた事項と区別する。
+
+| 入力 | SHA-256 | 照合結果 |
+|---|---|---|
+| main.tscn | `d4a2ca9488c324c676ae8523a8c4fc405c896efd814958c1fb8bb2bea56aeba0` | §4.14 の 12-01 検査ログ記録値と一致（52行） |
+| Demo1XR.prefab | `f76993efc77a9c5b32bb7377e72fe48333c4e9ba949bd34aaa8c14b34c4be769` | §4.14 の 11-30 検査ログ記録値と一致（13 Entity） |
+
+- Floor: Godot の明示 BoxMesh は (10, 0.1, 10)。O3DE は `materialeditor/viewportmodels/cube.fbx.azmodel` を使用し、NonUniformScale は (10, 10, 0.10000000149011612)。これを実寸と断定しない。
+- Cube: Godot は (0.5, 0.5, 0.5) の単一 BoxMesh を FrontCube / LeftCube / RightCube が共有。O3DE の3 Entity も Floor と同じ assetId / assetHint の Cube メッシュを共有する。3 Entity とも UniformScale 値の明示なし、LeftCube の NonUniformScale Component にも値の明示なし。
+- O3DE の Cube 元メッシュの bounds は Prefab に含まれない。通常の単位スケールを仮定すると、Floor の水平寸法と FrontCube の辺の比は O3DE の設定で10倍となるのに対し、Godot は20倍である。元メッシュ寸法を取得する前から、両者が同じ寸法であるとは扱わない。O3DE の実寸確定には元メッシュまたは bounds の取得を要する。
+- Table: Godot に存在しない。O3DE の Office_Table_fbx の子 Office_Table と Office_Table_phys はともに EditorMeshComponent を持つ。同一 asset GUID に対し subId がそれぞれ 275675716 / 274368780 であり、Product Hint は `assets/xrcontrol/default_office_table_1f4cddbb_8067_5d9f_b68a_2010069f3b29_.fbx.azmodel` / `assets/xrcontrol/default_office_table_e7043283_3cf6_56e2_97f7_30bcbe7becf2_.fbx.azmodel`。各子の局所 X 回転は 90.00000762939453 度。メッシュ実体、寸法、材質・テクスチャは未取得。
+- 両ファイルとも、対象の床・キューブ・テーブルに明示的な Collider / Rigid Body や材質上書きの設定は確認できない。Office_Table_phys は現ファイルでは EditorMeshComponent を持ち、名称だけでは衝突データと確定できない。元資産内部の材質やその他データの有無は別途確認が必要。
+- XR デバイスの表示物・照明・カメラとワールド配置は従来どおり対象外。添付ファイルそのものは GitHub に転載しない。
+
+次工程の提案（未承認）:
+
+- 早期コンテンツ利用のため、§4.5 の Godot 寸法を照合基準とする方針に沿い、Floor を (10, 0.1, 10) m、Cube を (0.5, 0.5, 0.5) m として各1つの独立した `.svrm` を先行させる。BoxMesh 相当の原点中心の直方体を用い、ワールド配置・新しい物理属性・実権利の推定を混入させない。O3DE 既存 Cube と Floor の実寸がこれに一致すると主張せず、SansaXR 側の共通コンテンツ使用時に確認・調整する。
+- テーブルは元 FBX/メッシュ（必要な外部材質・テクスチャを含む）と利用可能範囲を確認した後に追加する。テーブルの確認によって床・キューブの先行作成を阻害しない。
+- この方針を確定した後、既存実 Schema と正式設計、SVRM-FILE-001〜008 のテスト仕様に基づいて床・キューブのコンテンツ設計および具体的な実ファイル検証条件を整備し、その後に実ファイル作成に進む。
+
+今回は現行ファイルの確認と WORK 更新のみ。仕様・テスト仕様・製品プログラム・コンテンツの追加変更は未実施。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
 - ISO/IEC 24216-1: [検討記録](03_ISO_IEC_24216-1_review.md) の ISO-001〜003 の確定方針を維持。規格本文入手まで詳細設計保留。
 - MuJoCo Adapter: [申し送り](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_handoff.md)、[回答](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_response.md) を保持。後者では draft schema 作成可・正本ではないと整理されている。Adapter 入力 JSON、schema、Extension Property、更新候補、diagnostics / conversion_report、CLI / export API の正本整理は後続対象。Adapter 入力 JSON はコンテンツの交換 Format とは区別する。
 - Studio AI: [回答](../../traces/cross_project_handoffs/sansavrm_studio_ai_response.md)、[分析](../../traces/cross_project_handoffs/sansavrm_studio_ai_feedback_analysis.md)、[追加フィードバック](../../traces/cross_project_handoffs/sansavrm_studio_ai_governance_feedback.md) を保持。layered asset structure、authoring / distribution / export state separation、reversible / irreversible export、preservation / validation / export への責務分離等の後続検討を消失させない。正式仕様化・採否の状態を別途確認する。
-- SansaXR: §2〜§3 の先行利用対象。§4.14 のとおり登録済み Godot シーンと過去の O3DE Prefab 記録を照合済み。最新のローカル O3DE Prefab・参照メッシュと Godot の現行差分の確認を待つ。既存ルームを参照し、新しいルームを先に設計しない。
+- SansaXR: §2〜§3 の先行利用対象。§4.14〜4.15 のとおり登録済み Godot シーン、過去の O3DE Prefab 記録およびユーザー提供の現行両実シーンを照合済み。共通寸法の選定と未取得の参照メッシュを確認する。既存ルームを参照し、新しいルームを先に設計しない。
 
 ## 6. 次工程
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
 3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。実スキーマ整合・構造検証550件の完了および回帰確認の範囲は §4.13 に記録済み。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
-4. §4.14 の照合結果を基に、最新の既存テストルーム実データを取得し、既存の対象オブジェクト定義・実ファイル検証用データと手順を確定してから、仕様に沿った床・テーブル・キューブ等のコンテンツを作成する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
+4. §4.14〜4.15 の現行実データ照合を基に、先行コンテンツの寸法選定と既存の対象オブジェクト定義・実ファイル検証用データと手順を確定してから、仕様に沿った床・キューブ等のコンテンツを作成する。テーブルの元メッシュ等は別途確認する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
 
