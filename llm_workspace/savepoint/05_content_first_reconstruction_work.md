@@ -9,7 +9,7 @@
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14〜4.16、添付の現行 Godot / O3DE 実シーンを確認、Floor / Cube の先行設計とテスト仕様を確定。Table の元メッシュは残件）。実コンテンツおよび製品プログラムは未変更。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14〜4.17、添付の現行 Godot / O3DE 実シーンを確認し、Floor / Cube の先行 .svrm 作成・実ファイル26ケースの合格を確認。Table の元メッシュ、実デモ統合・製品検証は残件）。製品プログラムは未変更。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -606,20 +606,33 @@ WORK — ユーザー提供の現行実ファイルを直接解析した。過�
 - [Validatorテスト仕様 §14.2](../../docs/ja-JP/03_テスト仕様/01_共通/03_Validatorテスト仕様.md): SVRM-FILE-001〜008 の入力、異常系の変異内容、判定段階と基準 bounds、検証範囲を具体化。008 の実デモ利用は SansaXR 側の検証である。
 - この更新はコンテンツ設計および番号付きテストケース仕様の確定。実ファイル、実行テスト、製品実装はまだ作成していない。Phase 1A の正式形式や既存 Schema は変更しない。
 
+### 4.17 Floor / Cube 実ファイル作成・独立検証（2026-12-29）
+
+基準: [adca402](https://github.com/mayusaki3/SansaVRM/commit/adca402b275fabcaac05a12b45fae44e7e8d4853) の先行設計、番号付きテスト仕様、現行実 Schema 13種の Git blob SHA を照合して使用した。
+
+- [floor.svrm](../../examples/sansaxr/demo1/floor.svrm): 2920 byte、SHA-256 `1e1fb9a74a6f74d453800b8e145c3ec7d4a50120c2cda11044a9809337dbf902`。
+- [cube.svrm](../../examples/sansaxr/demo1/cube.svrm): 2880 byte、SHA-256 `e990281706105eff3a6e664c9fe5837e1fd481550b77f308abf9049fcd12cf91`。
+- [README / コンテンツ設計と利用・検証手順](../../examples/sansaxr/demo1/README.md)、[番号付き独立結合チェック](../../tests/validator/test_demo1_svrm.py)、[テスト仕様 §14.2](../../docs/ja-JP/03_テスト仕様/01_共通/03_Validatorテスト仕様.md) に記録。既存 Phase 1A CI に実ファイルチェックを追加。
+- 2つの形状は承認された寸法から新規の直方体メッシュとして生成したもので、O3DE Cube/Office_Table の FBX やメッシュの転載ではない。1 Model / Module / Node / Mesh / visual Primitive、24頂点・12三角形、中心原点。ワールド配置・新規物理・材質は含めない。Rights は既存正常系 fixture 由来の明示テスト値のみ。
+- SVRM-FILE-001〜007: 26/26 PASS（正常2、指定データ異常24、FAIL 0）。実 Schema、GLB 構造、限定した glTF 参照・バイナリ、対応 ID、実寸と法線・巻き順を確認。再生成して SHA-256 が同一であることも確認した。
+- Godot 4.8 standalone / headless で、原本から SansaVRM 拡張を取り除いた描画用派生 GLB を GLTFDocument で読込、各1 MeshInstance3D の AABB の寸法と中心原点を確認（2/2 PASS）。派生ファイルは原本ではなく、GitHub に登録しない。
+- SVRM-FILE-008 は NOT RUN、O3DE 実寸・SansaXR 実デモでの両エンジン共通利用、標準 glTF 全体の検証器と製品意味 Validator / Core は未検証。CI 結果は push 後に確認する。現時点で実際の SansaXR リポジトリ、製品ソース、正式 Format / Schema は変更していない。
+- 次工程: SansaXR へコンテンツと SHA-256、利用時の原本・派生物の区別を申し送る。既存テーブルの FBX/材質・必要な権利情報の確認は独立の残件。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
 - ISO/IEC 24216-1: [検討記録](03_ISO_IEC_24216-1_review.md) の ISO-001〜003 の確定方針を維持。規格本文入手まで詳細設計保留。
 - MuJoCo Adapter: [申し送り](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_handoff.md)、[回答](../../traces/cross_project_handoffs/sansavrm_mujoco_adapter_response.md) を保持。後者では draft schema 作成可・正本ではないと整理されている。Adapter 入力 JSON、schema、Extension Property、更新候補、diagnostics / conversion_report、CLI / export API の正本整理は後続対象。Adapter 入力 JSON はコンテンツの交換 Format とは区別する。
 - Studio AI: [回答](../../traces/cross_project_handoffs/sansavrm_studio_ai_response.md)、[分析](../../traces/cross_project_handoffs/sansavrm_studio_ai_feedback_analysis.md)、[追加フィードバック](../../traces/cross_project_handoffs/sansavrm_studio_ai_governance_feedback.md) を保持。layered asset structure、authoring / distribution / export state separation、reversible / irreversible export、preservation / validation / export への責務分離等の後続検討を消失させない。正式仕様化・採否の状態を別途確認する。
-- SansaXR: §2〜§3 の先行利用対象。§4.14〜4.15 のとおり登録済み Godot シーン、過去の O3DE Prefab 記録およびユーザー提供の現行両実シーンを照合済み。§4.16 で Floor / Cube の共通寸法を確定。未取得の Table 参照メッシュは別途確認する。既存ルームを参照し、新しいルームを先に設計しない。
+- SansaXR: §2〜§3 の先行利用対象。§4.14〜4.15 のとおり登録済み Godot シーン、過去の O3DE Prefab 記録およびユーザー提供の現行両実シーンを照合済み。§4.16〜4.17 で Floor / Cube の共通寸法を確定、実ファイル作成と独立検証を実施。未取得の Table 参照メッシュは別途確認する。既存ルームを参照し、新しいルームを先に設計しない。
 
 ## 6. 次工程
 
 1. ISSUE-01 の設計方針確定（C 案、完了）。
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
 3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。実スキーマ整合・構造検証550件の完了および回帰確認の範囲は §4.13 に記録済み。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
-4. §4.16 の先行設計・番号付きテスト仕様に基づき、実ファイルの検証手順を用意し、仕様に沿った床・キューブのコンテンツを作成・検証する。テーブルの元メッシュ等は別途確認する。SansaXR 側で同一データを利用する技術検証へつなげる。ワールド配置作業は対象外。
+4. §4.17 により床・キューブのコンテンツ作成・独立検証が完了。テーブルの元メッシュ等は別途確認する。SansaXR 側で同一データを利用する技術検証（SVRM-FILE-008）へつなげる。ワールド配置作業は対象外。
 
 ## 7. 主要な照合元
 

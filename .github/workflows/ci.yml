@@ -61,3 +61,7 @@ jobs:
       # 現行実スキーマの期待不一致・欠落を成功扱いにしない。
       - name: Run Phase 1A schema cases
         run: python tests/schema/phase1a_runner.py
+
+      # 実 .svrm の先行コンテンツ結合検証。製品 Validator の検証とは区別する。
+      - name: Run Demo1 content file cases
+        run: python tests/validator/test_demo1_svrm.py

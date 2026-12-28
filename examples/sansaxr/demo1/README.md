@@ -28,7 +28,23 @@
 
 ## 検証
 
-[Validatorテスト仕様 §14.2](../../../docs/ja-JP/03_テスト仕様/01_共通/03_Validatorテスト仕様.md) に従う。現在は設計・検証条件確定段階であり、実ファイルの作成・検証は後続。実際の Godot / O3DE の SansaXR デモへの統合は SansaXR 側で実施する。
+[Validatorテスト仕様 §14.2](../../../docs/ja-JP/03_テスト仕様/01_共通/03_Validatorテスト仕様.md) に従う。実ファイルを作成し、独立した実ファイルチェックを行った。
+
+| ファイル | 実寸 (m) | サイズ (byte) | SHA-256 |
+|---|---|---:|---|
+| [floor.svrm](./floor.svrm) | (10, 0.1, 10) | 2920 | `1e1fb9a74a6f74d453800b8e145c3ec7d4a50120c2cda11044a9809337dbf902` |
+| [cube.svrm](./cube.svrm) | (0.5, 0.5, 0.5) | 2880 | `e990281706105eff3a6e664c9fe5837e1fd481550b77f308abf9049fcd12cf91` |
+
+リポジトリルートで再実行する（Python 3.12）:
+
+```bash
+python -m pip install -r tests/schema/requirements-phase1a.txt
+python tests/validator/test_demo1_svrm.py
+```
+
+結果（2026-12-29）: SVRM-FILE-001〜007 の Floor / Cube 別26ケース（正常2・異常24）が全件 PASS。現行実 Schema、限定した GLB/glTF のバイナリ・参照・形状の確認を含む。既存 Phase 1A CI に同チェックを追加。補助スモークテストは Godot 4.8 standalone headless で実施し、原本から SansaVRM 拡張のみを除外した描画用派生 GLB を GLTFDocument で読込、各1 MeshInstance3D の AABB 寸法・中心原点を確認（2/2 PASS）。派生物はリポジトリに含めない。
+
+標準 glTF 全体の検証器、製品 Validator、Core の完全な読込、および SansaXR の実デモによる Godot / O3DE 共通利用 (SVRM-FILE-008) は未検証。実際のデモへの統合は SansaXR 側で実施する。
 
 ## 情報元
 
