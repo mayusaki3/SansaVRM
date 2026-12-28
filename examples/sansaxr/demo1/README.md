@@ -11,7 +11,7 @@
 | `floor.svrm` | (10, 0.1, 10) | 直方体中心 |
 | `cube.svrm` | (0.5, 0.5, 0.5) | 直方体中心 |
 
-各ファイルは独立の SansaVRM Model（内部形式 GLB 2.0）。Cube の3配置は同一データの再利用であり、3ファイルには分割しない。ワールドへの配置・照明・カメラ・XR機器・描画・物理実行は SansaXR 側の責任。テーブルは元メッシュ取得後に追加する。
+各ファイルは独立の SansaVRM Model（内部形式 GLB 2.0）。Cube の3配置は同一データの再利用であり、3ファイルには分割しない。ワールドへの配置・照明・カメラ・XR機器・描画・物理実行は SansaXR 側の責任。O3DE のサンプル由来テーブルは、当初の Godot 同等構成が動作しなかった際の比較調査用に追加されたものであり、共通検証用コンテンツには採用しない。先行対象は床とキューブの2種（2026-12-29 ユーザー確認）。
 
 ## コンテンツ設計
 
@@ -48,7 +48,7 @@ python tests/validator/test_demo1_svrm.py
 
 ## 情報元
 
-- [コンテンツ先行再構成 WORK §4.15〜4.16](../../../llm_workspace/savepoint/05_content_first_reconstruction_work.md)
+- [コンテンツ先行再構成 WORK §4.15〜4.19](../../../llm_workspace/savepoint/05_content_first_reconstruction_work.md)
 - [glTF拡張仕様](../../../docs/ja-JP/02_仕様/01_共通/03_glTF拡張仕様.md)
 - [JSONスキーマ仕様](../../../docs/ja-JP/02_仕様/01_共通/04_JSONスキーマ仕様.md)
 - [現行実スキーマ](../../../schemas/root.schema.json)
