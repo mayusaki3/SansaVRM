@@ -5,11 +5,11 @@
 ## 1. 状態
 
 - 記録日: 2026-12-19
-- 更新日: 2026-12-29
+- 更新日: 2026-12-30
 - 対象: develop
 - 棚卸し基準: [f51c62f91c8f6d99c63feb7a714db0436e02506c](https://github.com/mayusaki3/SansaVRM/commit/f51c62f91c8f6d99c63feb7a714db0436e02506c)
 - 区分: WORK（会話での決定、既存仕様の照合、未決事項の記録）。正式仕様ではない。
-- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14〜4.19、現行両実シーンを確認し、Floor / Cube の先行 .svrm 作成・実ファイル26ケースの合格・申し送りを完了。O3DE サンプル由来 Table は対象外。実デモ統合・製品検証は残件）。製品プログラムは未変更。
+- 現工程: Phase 1A の対象仕様棚卸し完了、ISSUE-01 方針確定、OBJ-01〜07 要件確定、論理データ構造 C 案確定、座標・基本形状・物理値詳細 C 案確定、glTF 格納構造案採用、拡張子 `.svrm` 確定。Phase 1A の共通メタモデル・格納・形状・物理・glTF 変換の正式仕様への初回反映を実施。Phase 1A の JSON Schema 設計（仕様書）を反映。番号付き Phase 1A テスト仕様・テストデータの整備、および設計 Schema に対する独立確認を実施（§4.11）。自動テストランナーの実装・単体テスト・現行実スキーマとの比較を実施（§4.12）。Phase 1A の実スキーマ整合・構造検証550/550 PASSを確認（§4.13）。SansaXR の既存オブジェクト定義の照合を開始（§4.14〜4.19、現行両実シーンを確認し、Floor / Cube の先行 .svrm 作成・実ファイル26ケースの合格・申し送りを完了。O3DE サンプル由来 Table は対象外。実デモ統合・製品検証は残件）。Phase 1B の着手前棚卸しと実施順案を §4.20 に整理。製品プログラムは未変更。
 - HLDocS の最新版規約確認は後続工程へ延期する（ユーザー指示）。
 
 ## 2. 確定した作業方針
@@ -638,6 +638,49 @@ WORK — ユーザー提供の現行実ファイルを直接解析した。過�
 - [SansaXR 申し送り更新](https://github.com/mayusaki3/SansaXR/commit/ffbabbf4ad2b61ece56590fc2ceafe893bc65dac) にて相手側へも対象除外を記録。O3DE のシーン内の既存サンプルは過去の比較調査用と区別し、共通検証対象には含めない。シーンからの除去・非表示等は SansaXR 側で判断する。
 - 本変更は作業記録とコンテンツ README の範囲訂正のみ。正式仕様・プログラム・実コンテンツ・シーンは変更していない。SVRM-FILE-008 は引き続き SansaXR 側の実デモ検証待ち。
 
+### 4.20 Phase 1B 着手前棚卸し・先行工程整理（2026-12-30）
+
+SansaXR へのチャットでの申し送りはユーザーから完了報告を受けた。[SansaXR develop b3bd2ab](https://github.com/mayusaki3/SansaXR/commit/b3bd2ab3e606af3b13e441fb0813ffeadab83404) の [Worklog](https://github.com/mayusaki3/SansaXR/blob/b3bd2ab3e606af3b13e441fb0813ffeadab83404/LLM_Workspace/Worklog/2026-09-14_SansaXR再構成.md) でも、DY-53 完了後に独立の共通コンテンツ検証を着手候補とする記録を確認した。SansaVRM は結果を待たず Phase 1B へ進む。SVRM-FILE-008 が実行済みという意味ではない。
+
+#### 4.20.1 既存仕様・実装の照合（WORK）
+
+照合基準: [SansaVRM develop c07cc1a](https://github.com/mayusaki3/SansaVRM/commit/c07cc1aa7c055efb3f6004fdf01f56080a2c7c8b)。Phase 1A で承認済みの §3、§4.6〜4.10 および 50 件の参照・意味検証を基準にする。
+
+| 対象 | 既存実装で確認した範囲 | Phase 1B で扱う不足 |
+|---|---|---|
+| Core Model | [model.rs](../../crates/sansavrm-core/src/model.rs)、[module.rs](../../crates/sansavrm-core/src/module.rs): ID、Module、Slot、State、Connection、Property 等 | Node 階層・Geometry・Physics・形式バージョン、Rights 等の専用データ・原情報保持。既存の論理 Model を利用し、型ごとの論理 ID を維持 |
+| Core I/O | [io_api.rs](../../crates/sansavrm-core/src/io_api.rs): GltfDocument=String、各 import/export は未実装のエラーを返す。既存テストもその初期状態を対象 | GLB バイト列の安全な処理と正式 .svrm の読込・書込。変換 Adapter と Core の責務・API を整理 |
+| glTF Adapter | [lib.rs](../../crates/sansavrm-gltf/src/lib.rs): asset.version と node.name を読み、各 Node から Module を生成、export は Module ID を node.name として出力 | 明示済み SansaVRM の Model/Module/Node/Geometry/Physics/Rights、標準 glTF の実データを解釈・保持。従来の通常 glTF 向け変換と混同しない |
+| Validator | [validate.rs](../../crates/sansavrm-validator/src/validate.rs) と [validate_api.rs](../../crates/sansavrm-validator/src/validate_api.rs): 既存 Model の ID、Slot/Connection、State、Property 等。ValidateOptions.strict は現時点で挙動に反映しない | JSON Schema 後段の完全モデル対応・Node/Geometry/Physics の意味・参照。diagnostics 側は基本検証と検査範囲が異なるため、同一範囲と誤認しない |
+| Diagnostics | [diagnostics.rs](../../crates/sansavrm-core/src/diagnostics.rs)、[ValidatorResult](../../crates/sansavrm-validator/src/result.rs): code/severity/message/target | §4.11 の期待 path、検証段階を追跡できる診断。既存の診断コードを維持し、不足コードのみ詳細設計で定める |
+| 既存構造・実ファイル試験 | Schema 13種・550件、実ファイル26件、ランナー単体10件。Python 既存実行器と例専用試験は製品共通 Validator ではない | 既存テストを変更前後の回帰基準とし、製品のテストを分離する |
+| 意味・参照試験 | [VALIDATOR-P1A-001〜050](../../tests/validator/phase1a_cases.json) は正常6・異常44で全50件構造前提合格。期待 stage は semantic 48件・gltf_standard 2件 | 50件の期待結果、path、severity、rule、必要な resolved 値を実装に対して検証。JSONのみのケース合格を完全な GLB 合格とみなさない |
+
+根拠仕様: [glTF拡張仕様](../../docs/ja-JP/02_仕様/01_共通/03_glTF拡張仕様.md) §2.1/4.2/6.4、[JSONスキーマ仕様](../../docs/ja-JP/02_仕様/01_共通/04_JSONスキーマ仕様.md) §18.3、[Validator実装仕様](../../docs/ja-JP/02_仕様/01_共通/05_Validator実装仕様.md) §8.10/11/12 と [Layer側](../../docs/ja-JP/02_仕様/50_Validation%20Layer/5002_Validator実装仕様.md)、[CoreAPI仕様](../../docs/ja-JP/02_仕様/01_共通/06_CoreAPI仕様.md) §13/14、[変換仕様](../../docs/ja-JP/02_仕様/01_共通/07_変換仕様.md) §6/12/14、[Validatorテスト仕様](../../docs/ja-JP/03_テスト仕様/01_共通/03_Validatorテスト仕様.md) §14。旧共通文書と Layer 文書を並行参照し、現時点で移行や正式仕様の削除・追加を行わない。
+
+#### 4.20.2 Phase 1B の実施順（提案・詳細設計未着手）
+
+目的は既に提供済みの自己完結 .svrm を製品共通処理で利用可能にし、後続の物理・書込・他形式への展開も既決定の論理データ構造に基づいて実現すること。以下の番号は WORK 内の工程識別子であり、正式な要求・テスト ID ではない。
+
+| 工程 | 対象 | 完了判定の方向 |
+|---|---|---|
+| P1B-01（本工程） | 現状棚卸し、差分と実施順 | 当該記録。実装着手ではない |
+| P1B-02（先行） | GLB 読取と検証境界 | GLB/BIN/JSON の読取、実 Schema のローカル参照解決、標準 glTF 検証・対応拡張確認の分離。完全配布ファイル向けの入力・エラー契約、利用ライブラリ、対応範囲を設計・テストで定める |
+| P1B-03 | 論理 Model・描画コンテンツ読込と参照 Validator | Model/Module/Slot、Node と Geometry、Rights の専用参照、標準配列対応を保持し、床・キューブを共通の読込 API で利用可能にする。VALIDATOR-P1A-001〜028、049〜050 の該当検査を段階的に適用（012〜013 は標準階層検証）。物理を必要とする入力は対応完了前に完全な読込成功としない |
+| P1B-04 | Physics Container・意味 Validator・共通算出 | VALIDATOR-P1A-029〜048 と物理を持つ正常系を含む全50件の照合、既定値・auto、明示値の保持、数値許容差・閉形式・診断を確定して実装。追加が必要な数値・形状実体テストも設計 |
+| P1B-05 | 書込・Core外部利用 API 完成、往復検証 | 読取と同じ意味・参照条件を出力時に満たし、Model ID/論理参照、Node・Geometry・Physics、実バッファ、対応する拡張・原情報を保持。実 .svrm の roundtrip、既存テスト回帰、新規単体テスト100%（行・分岐）の確認 |
+
+一貫した方針候補:
+
+- 早期に read-only の描画コンテンツ対応を提供し、全 Physics・書込・一般変換の完成を待たせない。対応していない必要機能のあるファイルを、完全に検証済み・解釈済みと返さない。既存 .svrm の仕様やバイナリは変更しない。
+- GLB/JSON 構文・標準 glTF・SansaVRM 構造・意味の各判定を区別する。元の不正な対応を自動生成・正規化して検出不能にしてから検証しない。解決済み情報と原本を区別する。
+- Core の論理 Model を正本とし、配列 index を論理 ID の代用にしない。通常 glTF の import と明示済み SansaVRM の読み込みを区別。既存 API は回帰を確認した上で拡張し、Core / Validator / Adapter 間に循環依存を作らない。具体的な crate・型・API とライブラリ選択は P1B-02 の詳細設計で決める。
+- P1B-03 までの描画先行範囲で、通常の既定材質や物理なしを新規物理定義に変換しない。未知必須拡張は完全な読込成功としない。未知任意拡張・保存対象の取り扱いは既存 Preservation / source_raw を尊重し、非可逆性は明示する。
+- 既存 50 ケースの ID・期待を維持し、各工程で実際に実行したケースだけを PASS と記録する。メタデータケース、実 GLB、SansaXR 実デモ検証の完了判定を分ける。
+- 各工程は要件 → 設計・記録 → 番号付きテスト仕様・テストデータ → 実装 → 検証の順。正式仕様変更が必要な場合は差分を示してから反映する。HLDocS 全規約の確認は従来どおり延期し、既存の厳格検査を無効化しない。
+
+今回は棚卸しと WORK 内の工程案のみ。製品コード、正式仕様、テストケース、Schema、実コンテンツは変更しない。次工程 P1B-02 は方針確認後、詳細設計に進む。
+
 ## 5. 保持する追加タスク
 
 - VN3 対応: [VN3 roadmap](../../traces/spec_migration/governance_vn3_policy_extension_roadmap.md) を保持。候補の各モデルが正式採用済みとはみなさない。
@@ -652,6 +695,8 @@ WORK — ユーザー提供の現行実ファイルを直接解析した。過�
 2. Phase 1A の要件一覧を確定（§4.5、完了）。新規要件候補の採否は別途判断する。
 3. 論理データ構造（§4.6）、座標・基本形状・物理値（§4.7）、glTF 格納規則（§4.8〜4.9）確定。Phase 1A の JSON Schema 設計は §4.10 に反映済み。番号付きテスト仕様・テストデータおよび設計 Schema の独立確認は §4.11 に記録済み。自動テストランナーと現行実ファイルとの差異の基準測定は §4.12 に記録済み。実スキーマ整合・構造検証550件の完了および回帰確認の範囲は §4.13 に記録済み。後続の参照・意味 Validator は Phase 1B と区別しつつ先行データの独立検証を行う。
 4. §4.17 により床・キューブのコンテンツ作成・独立検証が完了。§4.19 により O3DE サンプル由来テーブルは共通検証対象外であり、元メッシュ取得不要。§4.18〜4.19 により SansaXR への申し送り・範囲訂正完了。同一データを利用する技術検証（SVRM-FILE-008）は SansaXR 側の実施・結果待ち。ワールド配置作業は対象外。
+
+5. §4.20 の Phase 1B 工程案を確認し、P1B-02（GLB 読取・検証境界）から要件・詳細設計を順次進める。SansaXR 側は DY-53 後の独立検証候補として登録したことを確認済み。
 
 ## 7. 主要な照合元
 
