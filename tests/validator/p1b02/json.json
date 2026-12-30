@@ -1,0 +1,444 @@
+{
+  "format_version": 1,
+  "group": "json",
+  "source_commit": "7b45ea74a1158bbc7fdbc1081c3620da30b4bac0",
+  "cases": [
+    {
+      "id": "P1B02-JSON-001",
+      "title": "JSON末尾の文法上の空白（タブ・改行）",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R11"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-001"
+      },
+      "expected": {
+        "preflight_status": "READY_FOR_SEMANTIC",
+        "gate": true,
+        "full_model_status": "NOT_RUN",
+        "stage_outcomes": {
+          "container": "PASS",
+          "json": "PASS",
+          "gltf_standard": "PASS",
+          "svrm_schema": "PASS",
+          "semantic/extension_manifest": "PASS",
+          "capability": "PASS",
+          "semantic/model": "NOT_RUN",
+          "semantic/physics": "NOT_RUN"
+        },
+        "parsed": true,
+        "independent_schema_oracle": true
+      }
+    },
+    {
+      "id": "P1B02-JSON-002",
+      "title": "UTF-8不正",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-002"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_ENCODING",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-003",
+      "title": "JSON文法不正",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-003"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_SYNTAX",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-004",
+      "title": "JSON root配列",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-004"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_ROOT",
+        "location": {
+          "json_pointer": ""
+        },
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-005",
+      "title": "JSON root null",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-005"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_ROOT",
+        "location": {
+          "json_pointer": ""
+        },
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-006",
+      "title": "root重複キー",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-006"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_DUPLICATE_KEY",
+        "location": {
+          "json_pointer": "/asset"
+        },
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-007",
+      "title": "nested重複キー",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-007"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_DUPLICATE_KEY",
+        "location": {
+          "json_pointer": "/asset/version"
+        },
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-008",
+      "title": "エスケープ後に同一となる重複キー",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-008"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_DUPLICATE_KEY",
+        "location": {
+          "json_pointer": "/asset"
+        },
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-009",
+      "title": "2つ目のJSON値",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-009"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_SYNTAX",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-010",
+      "title": "末尾NUL",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-010"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_SYNTAX",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-011",
+      "title": "有限表現に変換不能な数値",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-011"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_NUMBER",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-JSON-012",
+      "title": "JSON非標準NaN",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "embedded_glb",
+        "vector_id": "P1B02-JSON-012"
+      },
+      "expected": {
+        "stage": "json",
+        "outcome": "FAIL",
+        "code": "READ_JSON_SYNTAX",
+        "preflight_status": "INVALID",
+        "gate": false,
+        "full_model_status": "BLOCKED",
+        "parsed": false,
+        "downstream_not_run": [
+          "gltf_standard",
+          "svrm_schema",
+          "semantic/extension_manifest",
+          "capability",
+          "semantic/model",
+          "semantic/physics"
+        ]
+      }
+    }
+  ],
+  "vectors": {
+    "P1B02-JSON-001": {
+      "encoding": "base64",
+      "byte_count": 580,
+      "sha256": "85cde4c46fa84ef0d866732a12d626269910687b61cce2e7ad45f562f0da77f1",
+      "data": "Z2xURgIAAABEAgAAMAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19fQkNCg=="
+    },
+    "P1B02-JSON-002": {
+      "encoding": "base64",
+      "byte_count": 32,
+      "sha256": "1181fc5de12bb6c189f69a883769c071b7781881fdb85b27785ac7a92f95da22",
+      "data": "Z2xURgIAAAAgAAAADAAAAEpTT057Im5hbWUiOiL/In0="
+    },
+    "P1B02-JSON-003": {
+      "encoding": "base64",
+      "byte_count": 32,
+      "sha256": "e45b540583117e0f525d1d430965ff5778b177d577c8d65392edb071ac437504",
+      "data": "Z2xURgIAAAAgAAAADAAAAEpTT057ImFzc2V0IjogICA="
+    },
+    "P1B02-JSON-004": {
+      "encoding": "base64",
+      "byte_count": 24,
+      "sha256": "257ca395be379dc2807b6d738f8d36152d4d305bc6c0922b146d8133b7869300",
+      "data": "Z2xURgIAAAAYAAAABAAAAEpTT05bXSAg"
+    },
+    "P1B02-JSON-005": {
+      "encoding": "base64",
+      "byte_count": 24,
+      "sha256": "16d6123f8bb49386163415345c35916380590cad1522f36cf2a45d8bb19b9e83",
+      "data": "Z2xURgIAAAAYAAAABAAAAEpTT05udWxs"
+    },
+    "P1B02-JSON-006": {
+      "encoding": "base64",
+      "byte_count": 604,
+      "sha256": "191553fbdfa219e977b6ddf3d44c70a9aadec0e02ebd1aff50d616acac06b7bf",
+      "data": "Z2xURgIAAABcAgAASAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19LCJhc3NldCI6eyJ2ZXJzaW9uIjoiMi4wIn19IA=="
+    },
+    "P1B02-JSON-007": {
+      "encoding": "base64",
+      "byte_count": 596,
+      "sha256": "fce8cd4f96b379f176768657536c27e63cb2dfdb197f555cb700999588e53e6e",
+      "data": "Z2xURgIAAABUAgAAQAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAiLCJ2ZXJzaW9uIjoiMi4wIn0sInNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGVzIjpbMF19XSwibm9kZXMiOlt7Im5hbWUiOiJFbXB0eSB0ZXN0IGFuY2hvciJ9XSwiZXh0ZW5zaW9uc1VzZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9uc1JlcXVpcmVkIjpbIlNhbnNhVlJNX21vZGVsIiwiU2Fuc2FWUk1fbW9kdWxlcyIsIlNhbnNhVlJNX3Nsb3RzIl0sImV4dGVuc2lvbnMiOnsiU2Fuc2FWUk1fbW9kZWwiOnsibW9kZWxfaWQiOiJtb2RlbC90ZXN0L21pbmltYWwiLCJmb3JtYXRfdmVyc2lvbiI6IjEuMCIsIm1vZHVsZXMiOlsibW9kdWxlL2Jhc2UiXSwibm9kZXMiOlt7Im5vZGVfaWQiOiJub2RlL3Jvb3QiLCJub2RlX2luZGV4IjowLCJvd25lcl9tb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSJ9XX0sIlNhbnNhVlJNX21vZHVsZXMiOnsibW9kdWxlcyI6W3sibW9kdWxlX2lkIjoibW9kdWxlL2Jhc2UiLCJ0eXBlIjoiV29ybGRPYmplY3QifV19LCJTYW5zYVZSTV9zbG90cyI6eyJzbG90cyI6W119fX0gICA="
+    },
+    "P1B02-JSON-008": {
+      "encoding": "base64",
+      "byte_count": 608,
+      "sha256": "27be1a24c504bca2443b886d843547eb809fd906d80393a2f6fb1253107a6b7d",
+      "data": "Z2xURgIAAABgAgAATAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19LCJhXHUwMDczc2V0Ijp7InZlcnNpb24iOiIyLjAifX0="
+    },
+    "P1B02-JSON-009": {
+      "encoding": "base64",
+      "byte_count": 580,
+      "sha256": "c71d7235d5641c17d709e37ecb2748903a0d1a90890bc175f26cd78e4dd0bb01",
+      "data": "Z2xURgIAAABEAgAAMAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19fSB7fQ=="
+    },
+    "P1B02-JSON-010": {
+      "encoding": "base64",
+      "byte_count": 580,
+      "sha256": "037c6b39df7f5886c0046671ee2fad2ce85ac7f4b4e106ec31336109425d205e",
+      "data": "Z2xURgIAAABEAgAAMAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19fQAgIA=="
+    },
+    "P1B02-JSON-011": {
+      "encoding": "base64",
+      "byte_count": 604,
+      "sha256": "0f1c21af5a8f8227d19f8f984a01a560ecbfabaeb9e4fe92ca167413b02f69d7",
+      "data": "Z2xURgIAAABcAgAASAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19LCJleHRyYXMiOnsibGFyZ2UiOjFlOTk5fX0gIA=="
+    },
+    "P1B02-JSON-012": {
+      "encoding": "base64",
+      "byte_count": 596,
+      "sha256": "f07163f50cd8e379b2ad3c71dc7687375550bc4830462dfa584e2dc48273c49e",
+      "data": "Z2xURgIAAABUAgAAQAIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibmFtZSI6IkVtcHR5IHRlc3QgYW5jaG9yIn1dLCJleHRlbnNpb25zVXNlZCI6WyJTYW5zYVZSTV9tb2RlbCIsIlNhbnNhVlJNX21vZHVsZXMiLCJTYW5zYVZSTV9zbG90cyJdLCJleHRlbnNpb25zUmVxdWlyZWQiOlsiU2Fuc2FWUk1fbW9kZWwiLCJTYW5zYVZSTV9tb2R1bGVzIiwiU2Fuc2FWUk1fc2xvdHMiXSwiZXh0ZW5zaW9ucyI6eyJTYW5zYVZSTV9tb2RlbCI6eyJtb2RlbF9pZCI6Im1vZGVsL3Rlc3QvbWluaW1hbCIsImZvcm1hdF92ZXJzaW9uIjoiMS4wIiwibW9kdWxlcyI6WyJtb2R1bGUvYmFzZSJdLCJub2RlcyI6W3sibm9kZV9pZCI6Im5vZGUvcm9vdCIsIm5vZGVfaW5kZXgiOjAsIm93bmVyX21vZHVsZV9pZCI6Im1vZHVsZS9iYXNlIn1dfSwiU2Fuc2FWUk1fbW9kdWxlcyI6eyJtb2R1bGVzIjpbeyJtb2R1bGVfaWQiOiJtb2R1bGUvYmFzZSIsInR5cGUiOiJXb3JsZE9iamVjdCJ9XX0sIlNhbnNhVlJNX3Nsb3RzIjp7InNsb3RzIjpbXX19LCJleHRyYXMiOnsibiI6TmFOfX0="
+    }
+  }
+}

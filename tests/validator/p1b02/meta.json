@@ -1,0 +1,167 @@
+{
+  "format_version": 1,
+  "group": "meta",
+  "source_commit": "7b45ea74a1158bbc7fdbc1081c3620da30b4bac0",
+  "cases": [
+    {
+      "id": "P1B02-META-001",
+      "title": "Node階層循環",
+      "requirements": [
+        "P1B02-R06",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-012"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "gltf_standard",
+          "valid": false,
+          "rule": "node_cycle",
+          "path": "/nodes/1/children",
+          "severity": "error"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-META-002",
+      "title": "Node複数親",
+      "requirements": [
+        "P1B02-R06",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-013"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "gltf_standard",
+          "valid": false,
+          "rule": "node_multiple_parents",
+          "path": "/nodes/1/children",
+          "severity": "error"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-META-003",
+      "title": "使用拡張未列挙",
+      "requirements": [
+        "P1B02-R07",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-014"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "semantic",
+          "valid": false,
+          "rule": "extension_not_listed",
+          "path": "/extensionsUsed",
+          "severity": "error"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-META-004",
+      "title": "RequiredがUsedの部分集合でない",
+      "requirements": [
+        "P1B02-R07",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-015"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "semantic",
+          "valid": false,
+          "rule": "required_not_used",
+          "path": "/extensionsRequired",
+          "severity": "error"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-META-005",
+      "title": "未知必須拡張",
+      "requirements": [
+        "P1B02-R07",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-016"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "semantic",
+          "valid": false,
+          "rule": "required_extension_unsupported",
+          "path": "/extensionsRequired",
+          "severity": "error"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-META-006",
+      "title": "未知任意拡張",
+      "requirements": [
+        "P1B02-R07",
+        "P1B02-R08",
+        "P1B02-R10"
+      ],
+      "input": {
+        "kind": "existing_metadata_case",
+        "path": "tests/validator/phase1a_cases.json",
+        "case_id": "VALIDATOR-P1A-017"
+      },
+      "expected": {
+        "legacy": {
+          "stage": "semantic",
+          "valid": true,
+          "rule": "metadata_consistent"
+        },
+        "independent_schema_oracle": true,
+        "assertions": [
+          "JSON限定・完成GLB判定を行わない"
+        ]
+      }
+    }
+  ]
+}

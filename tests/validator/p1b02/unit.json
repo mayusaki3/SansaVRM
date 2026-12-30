@@ -1,0 +1,496 @@
+{
+  "format_version": 1,
+  "group": "unit",
+  "source_commit": "7b45ea74a1158bbc7fdbc1081c3620da30b4bac0",
+  "cases": [
+    {
+      "id": "P1B02-UNIT-001",
+      "title": "固定13 Schema初期化成功",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry",
+          "sources": "schemas/*.schema.json（ルート直下13種）"
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "PASS",
+        "scenario_status": "PASS",
+        "assertions": [
+          "13 meta checks PASS",
+          "全ref local解決",
+          "ネットワーク/ファイルretriever呼出し0"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-002",
+      "title": "Schema欠落",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "remove_schema",
+            "name": "defs.schema.json"
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-003",
+      "title": "不正$id",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "replace",
+            "name": "model.schema.json",
+            "path": "/$id",
+            "value": "https://example.invalid/model.schema.json"
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-004",
+      "title": "重複$id",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "replace",
+            "name": "model.schema.json",
+            "path": "/$id",
+            "value": "https://sansavrm.local/schema/sansavrm/v1/root.schema.json"
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-005",
+      "title": "不正draft",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "replace",
+            "name": "root.schema.json",
+            "path": "/$schema",
+            "value": "https://json-schema.org/draft/2020-12/schema-invalid"
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-006",
+      "title": "不正meta schema",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "replace",
+            "name": "model.schema.json",
+            "path": "/type",
+            "value": "invalid-type"
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-007",
+      "title": "未知外部ref",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "add",
+            "name": "root.schema.json",
+            "path": "/properties/probe",
+            "value": {
+              "$ref": "https://example.invalid/schema.json"
+            }
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-008",
+      "title": "未知file ref",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "add",
+            "name": "root.schema.json",
+            "path": "/properties/probe",
+            "value": {
+              "$ref": "file:///C:/test/never.json"
+            }
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-009",
+      "title": "未解決local fragment",
+      "requirements": [
+        "P1B02-R05",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "initialize_registry_with_private_test_copy",
+          "sources": "13 fixed schemas",
+          "mutation": {
+            "op": "add",
+            "name": "root.schema.json",
+            "path": "/properties/probe",
+            "value": {
+              "$ref": "defs.schema.json#/$defs/MISSING"
+            }
+          }
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_SCHEMA_INIT_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "SvrmReader生成なし",
+          "外部ネットワーク/ファイル取得なし",
+          "入力のINVALIDと混同しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-010",
+      "title": "診断数制限の打切りと既確認違反保持",
+      "requirements": [
+        "P1B02-R02",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "report_aggregator",
+          "max_diagnostics": 2,
+          "emitted": [
+            {
+              "code": "READ_GLTF_INDEX",
+              "severity": "Error",
+              "path": "/nodes/0/mesh"
+            },
+            {
+              "code": "READ_GLTF_INDEX",
+              "severity": "Error",
+              "path": "/nodes/1/mesh"
+            },
+            {
+              "code": "READ_GLTF_INDEX",
+              "severity": "Error",
+              "path": "/nodes/2/mesh"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "LIMIT_EXCEEDED",
+        "code": "READ_RESOURCE_LIMIT",
+        "scenario_status": "LIMIT_EXCEEDED",
+        "assertions": [
+          "打切り診断を確保",
+          "検査段階PASS不可",
+          "既確認の入力不正は全体INVALID優先",
+          "診断数<=2"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-011",
+      "title": "複数段階異常の優先順位",
+      "requirements": [
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "aggregate",
+          "outcome_lists": [
+            [
+              "UNSUPPORTED",
+              "LIMIT_EXCEEDED"
+            ],
+            [
+              "INVALID",
+              "LIMIT_EXCEEDED"
+            ],
+            [
+              "INVALID",
+              "ERROR"
+            ],
+            [
+              "READY_FOR_SEMANTIC",
+              "UNSUPPORTED"
+            ]
+          ],
+          "expected": [
+            "LIMIT_EXCEEDED",
+            "INVALID",
+            "ERROR",
+            "UNSUPPORTED"
+          ]
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "PASS",
+        "scenario_status": "PASS",
+        "assertions": [
+          "各組合せの全体結果が表と一致",
+          "Model/使用成功にしない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-012",
+      "title": "不明なlibrary Unsupportedを一律抑制しない",
+      "requirements": [
+        "P1B02-R06",
+        "P1B02-R08",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "classify_library_diagnostic",
+          "required": [
+            "SansaVRM_model"
+          ],
+          "diagnostics": [
+            {
+              "kind": "Unsupported",
+              "path_builder": [
+                "extensionsRequired",
+                0,
+                "SansaVRM_model"
+              ]
+            },
+            {
+              "kind": "Unsupported",
+              "path_builder": [
+                "textures",
+                0,
+                "extensions",
+                "OTHER"
+              ]
+            }
+          ],
+          "expected": [
+            "handoff_to_capability",
+            "retain_standard_issue"
+          ]
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "PASS",
+        "scenario_status": "PASS",
+        "assertions": [
+          "第1のみ対応判定へ",
+          "第2は保持"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-013",
+      "title": "同じpathでもUnsupported以外は自前判定へ移さない",
+      "requirements": [
+        "P1B02-R06",
+        "P1B02-R08",
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "classify_library_diagnostic",
+          "required": [
+            "SansaVRM_model"
+          ],
+          "diagnostics": [
+            {
+              "kind": "Invalid",
+              "path_builder": [
+                "extensionsRequired",
+                0,
+                "SansaVRM_model"
+              ]
+            }
+          ],
+          "expected": [
+            "retain_standard_issue"
+          ]
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "PASS",
+        "scenario_status": "PASS",
+        "assertions": [
+          "エラーを削除しない"
+        ]
+      }
+    },
+    {
+      "id": "P1B02-UNIT-014",
+      "title": "読取器内部異常時に成功値を返さない",
+      "requirements": [
+        "P1B02-R09"
+      ],
+      "input": {
+        "kind": "unit_scenario",
+        "setup": {
+          "operation": "inject_internal_error_private_seam",
+          "stage": "svrm_schema",
+          "message": "synthetic internal error"
+        }
+      },
+      "expected": {
+        "stage": "unit",
+        "outcome": "ERROR",
+        "code": "READ_INTERNAL_ERROR",
+        "scenario_status": "ERROR",
+        "assertions": [
+          "ERROR・gateなし・full_model BLOCKED",
+          "後段 NOT_RUN"
+        ]
+      }
+    }
+  ]
+}
