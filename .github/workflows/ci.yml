@@ -65,3 +65,10 @@ jobs:
       # 実 .svrm の先行コンテンツ結合検証。製品 Validator の検証とは区別する。
       - name: Run Demo1 content file cases
         run: python tests/validator/test_demo1_svrm.py
+
+      # P1B-02 の契約照合器と138件の入力準備を検証する。
+      - name: Test P1B-02 contract runner
+        run: |
+          python -m coverage run --branch --include="*/tests/validator/p1b02_*.py" -m unittest discover -s tests/validator -p test_p1b02_runner.py
+          python -m coverage report --fail-under=100 -m
+          python tests/validator/p1b02_runner.py --prepare
