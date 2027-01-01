@@ -10,6 +10,8 @@ serde_json = "1"
 
 sansavrm-validator = { path = "../sansavrm-validator" }
 
-[dev-dependencies]
 base64 = "=0.22.1"
+gltf-json = { version = "=1.4.1", default-features = false, features = ["extras"] }
+
+[dev-dependencies]
 sha2 = "0.10"

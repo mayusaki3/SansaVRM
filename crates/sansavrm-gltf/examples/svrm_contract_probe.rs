@@ -57,8 +57,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     if let Some(parsed) = inspection.parsed() {
         observation["source_json"] = parsed.document().clone();
+        let matrix_reads: usize = parsed
+            .document()
+            .get("accessors")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .enumerate()
+            .filter(|(_, item)| matches!(item["type"].as_str(), Some("MAT2" | "MAT3" | "MAT4")))
+            .map(|(i, _)| parsed.binary_values_read(i))
+            .sum();
+        observation["matrix_values_read"] = json!(matrix_reads);
         observation["source_sha256"] = json!(digest(parsed.source()));
         observation["bin_bytes"] = json!(parsed.bin_chunk().map_or(0, |b| b.len()));
+        if let Some(count) = parsed.resolved_buffer_count() {
+            let buffers = (0..count)
+                .map(|i| {
+                    parsed
+                        .resolved_buffer(i)
+                        .expect("resolved buffer invariant")
+                })
+                .collect::<Vec<_>>();
+            observation["resolved_buffer_lengths"] =
+                json!(buffers.iter().map(|b| b.len()).collect::<Vec<_>>());
+            observation["resolved_buffer_hashes"] =
+                json!(buffers.iter().map(|b| digest(b)).collect::<Vec<_>>());
+            // 画像原圧縮バイト列の取得のみ。完全デコードするAPIは未実装。
+            observation["image_decode_coverage"] = json!("NOT_RUN");
+            let images = parsed
+                .document()
+                .get("images")
+                .and_then(Value::as_array)
+                .map_or(0, Vec::len);
+            observation["resolved_image_lengths"] = json!(
+                (0..images)
+                    .map(|i| parsed.resolved_image_bytes(i).map(|b| b.len()))
+                    .collect::<Vec<_>>()
+            );
+        }
         observation["chunks"] = json!(parsed.chunks().iter().map(|chunk| json!({
             "type_hex": chunk.tag.iter().map(|byte| format!("{byte:02x}")).collect::<String>(),
             "offset": chunk.offset, "length": chunk.length,

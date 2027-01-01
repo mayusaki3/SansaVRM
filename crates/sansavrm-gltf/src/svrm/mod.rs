@@ -1,7 +1,12 @@
 //! 配布 .svrm バイト列の前段検査。従来の import_gltf と独立する。
+mod accessors;
 mod container;
 mod json;
+mod library;
+mod materials;
+mod references;
 mod report;
+mod resources;
 
 pub use report::*;
 pub use sansavrm_validator::svrm_schema::SvrmInitError;
@@ -51,6 +56,8 @@ pub struct ParsedSvrm<'a> {
     source: &'a [u8],
     document: Value,
     chunks: Vec<Chunk>,
+    resources: Option<resources::Resources<'a>>,
+    binary_reads: Vec<usize>,
 }
 impl<'a> ParsedSvrm<'a> {
     /// 入力と同一のバイト列。
@@ -64,6 +71,22 @@ impl<'a> ParsedSvrm<'a> {
     /// 未知chunkを含む元の順序と範囲。
     pub fn chunks(&self) -> &[Chunk] {
         &self.chunks
+    }
+    /// 埋込資源検査が成立した場合のみ、宣言範囲内のバッファを返す。
+    pub fn resolved_buffer(&self, index: usize) -> Option<&[u8]> {
+        self.resources.as_ref()?.buffer(index)
+    }
+    /// 検査済みに限り、画像の原圧縮バイト列を返す。画像デコード済みではない。
+    pub fn resolved_image_bytes(&self, index: usize) -> Option<&[u8]> {
+        self.resources.as_ref()?.image(index)
+    }
+    /// 各accessorで実際に走査した成分数。未走査は0。
+    pub fn binary_values_read(&self, index: usize) -> usize {
+        self.binary_reads.get(index).copied().unwrap_or(0)
+    }
+    /// 解決済みbuffer数。資源検査未成立ならNone。
+    pub fn resolved_buffer_count(&self) -> Option<usize> {
+        Some(self.resources.as_ref()?.buffers.len())
     }
     /// paddingを含むBIN chunk。解決済みbufferとは区別する。
     pub fn bin_chunk(&self) -> Option<&'a [u8]> {
@@ -124,7 +147,7 @@ impl SvrmReader {
 
     /// 供給された原本だけを検査し、正規化・ファイル読取・完全モデル生成をしない。
     ///
-    /// 現段階の標準・拡張検査は未接続のため六段階ゲートは閉じたまま。
+    /// 拡張一覧・対応判定は未接続のため六段階ゲートは閉じたまま。
     pub fn inspect<'a>(&self, input: &'a [u8], limits: &SvrmReadLimits) -> SvrmInspection<'a> {
         let mut report = SvrmReadReport::new(limits.max_diagnostics);
         let parsed = self.inspect_stages(input, limits, &mut report);
@@ -176,28 +199,57 @@ impl SvrmReader {
             vec!["utf8", "syntax", "duplicate_key", "root", "budget"],
         );
 
-        if let Some(version) = document.pointer("/asset/version") {
-            if version.as_str() != Some("2.0") {
-                report.issue(
-                    StageOutcome::Fail,
-                    SvrmReadDiagnostic::new(
-                        Stage::GltfStandard,
-                        "READ_GLTF_VERSION",
-                        Location::json("/asset/version"),
-                        "asset.version must be 2.0",
-                    ),
-                );
+        for result in [
+            references::version(&document),
+            references::check(&document),
+            materials::check(&document),
+        ] {
+            if let Err((outcome, diagnostic)) = result {
+                report.issue(outcome, diagnostic);
             }
         }
-        report.issue(
-            StageOutcome::Unsupported,
-            SvrmReadDiagnostic::new(
+        let bin = chunks
+            .iter()
+            .find(|chunk| &chunk.tag == b"BIN\0")
+            .map(|chunk| &input[chunk.offset..chunk.offset + chunk.length]);
+        let resources = match resources::resolve(&document, bin, limits) {
+            Ok(resources) => Some(resources),
+            Err((outcome, diagnostic)) => {
+                report.issue(outcome, diagnostic);
+                None
+            }
+        };
+        let mut binary_reads = Vec::new();
+        if let Some(resolved) = &resources {
+            if let Err((outcome, diagnostic)) =
+                accessors::check(&document, resolved, limits, &mut binary_reads)
+            {
+                report.issue(outcome, diagnostic);
+            }
+        }
+        // 生参照検査を通過していない入力ではlibraryのindex変換・hookを呼ばない。
+        if report.outcome(Stage::GltfStandard) == StageOutcome::NotRun {
+            library::check(&document, report);
+        }
+        if report.outcome(Stage::GltfStandard) == StageOutcome::NotRun {
+            // 静的先行profileについてのみPASS。拡張・完全画像decodeは別検査。
+            report.pass(
                 Stage::GltfStandard,
-                "READ_PROFILE_UNSUPPORTED",
-                Location::default(),
-                "standard validation not yet connected",
-            ),
-        );
+                vec![
+                    "asset_version",
+                    "raw_references",
+                    "node_hierarchy",
+                    "transforms",
+                    "embedded_resources",
+                    "image_signature",
+                    "accessor_ranges",
+                    "binary_finite",
+                    "primitive_values",
+                    "material_values",
+                    "gltf_json_validate",
+                ],
+            );
+        }
         // 標準検査の結果と独立し元JSONを固定Schemaで検証。
         {
             let mut errors = self.schema.issues(&document);
@@ -229,6 +281,11 @@ impl SvrmReader {
             source: input,
             document,
             chunks,
+            resources,
+            binary_reads,
         })
     }
 }
+
+#[cfg(test)]
+mod tests;
