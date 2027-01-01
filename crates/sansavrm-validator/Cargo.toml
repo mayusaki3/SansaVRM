@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 sansavrm-core = { path = "../sansavrm-core" }
+serde_json = "1"
+jsonschema = { version = "=0.68.0", default-features = false }

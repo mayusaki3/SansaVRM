@@ -12,3 +12,4 @@ pub use result::*;
 pub use validate::*;
 pub use validate_api::*;
 pub use mujoco_api::*;
+pub mod svrm_schema;

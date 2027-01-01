@@ -107,3 +107,5 @@ pub fn export_gltf(model: &Model) -> CoreResult<GltfDocument> {
         ))),
     }
 }
+
+pub mod svrm;
