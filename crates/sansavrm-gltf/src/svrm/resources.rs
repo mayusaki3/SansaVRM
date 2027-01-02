@@ -541,3 +541,386 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use serde_json::json;
+
+    /// 資源段階の異常時に診断code・位置・結果分類を確認する。
+    fn assert_failure<T: std::fmt::Debug>(
+        result: Result<T>,
+        outcome: StageOutcome,
+        code: &str,
+        path: &str,
+    ) {
+        let (actual, diagnostic) = result.unwrap_err();
+        assert_eq!(
+            (
+                actual,
+                diagnostic.code,
+                diagnostic.location.json_pointer.as_deref()
+            ),
+            (outcome, code, Some(path)),
+            "{diagnostic:?}"
+        );
+        assert_eq!(diagnostic.stage, Stage::GltfStandard);
+    }
+
+    /// P1B02-B6B-UNIT-007: 整数表現・Data URIの構文・予算境界。
+    #[test]
+    fn p1b02_b6b_unit_007_integer_and_uri() {
+        use StageOutcome::{Fail, Unsupported};
+        assert!(array(&json!({}), "values").unwrap().is_empty());
+        assert_failure(
+            array(&json!({"values":null}), "values"),
+            Fail,
+            "READ_GLTF_STRUCTURE",
+            "/values",
+        );
+        assert_failure(
+            object(&json!([]), "/object"),
+            Fail,
+            "READ_GLTF_STRUCTURE",
+            "/object",
+        );
+        assert_eq!(integer(&json!(5), 5, "READ_BUFFER_RANGE", "/n").unwrap(), 5);
+        for value in [json!(6), json!(6.0), json!(-1.0), json!(1.5), json!("5")] {
+            assert_failure(
+                integer(&value, 5, "READ_BUFFER_RANGE", "/n"),
+                Fail,
+                "READ_BUFFER_RANGE",
+                "/n",
+            );
+        }
+        assert_failure(
+            integer(&json!(5.0), 5, "READ_BUFFER_RANGE", "/n"),
+            Unsupported,
+            "READ_PROFILE_UNSUPPORTED",
+            "/n",
+        );
+        let limits = SvrmReadLimits {
+            max_decoded_data_uri_bytes: 3,
+            ..Default::default()
+        };
+        let allowed = ["application/octet-stream"];
+        let mut used = 0;
+        for (uri, outcome, code) in [
+            (
+                "data:application/octet-stream;utf8,AQID",
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+            ),
+            (
+                "data:application/octet-stream;foo=bar;base64,AQID",
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+            ),
+            (
+                "data:application/octet-stream;base64,%",
+                Fail,
+                "READ_BUFFER_RANGE",
+            ),
+            (
+                "data:application/octet-stream;base64,%Q0",
+                Fail,
+                "READ_BUFFER_RANGE",
+            ),
+            (
+                "data:application/octet-stream;base64,%41",
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+            ),
+            (
+                "data:application/octet-stream;base64,AB==",
+                Fail,
+                "READ_BUFFER_RANGE",
+            ),
+            (
+                "data:application/octet-stream;base64,A===",
+                Fail,
+                "READ_BUFFER_RANGE",
+            ),
+        ] {
+            assert_failure(
+                data_uri(
+                    uri,
+                    &allowed,
+                    "READ_BUFFER_RANGE",
+                    "/uri",
+                    &mut used,
+                    &limits,
+                ),
+                outcome,
+                code,
+                "/uri",
+            );
+            assert_eq!(used, 0);
+        }
+        assert_eq!(
+            data_uri(
+                "DATA:APPLICATION/OCTET-STREAM;BASE64,AQID",
+                &allowed,
+                "READ_BUFFER_RANGE",
+                "/uri",
+                &mut used,
+                &limits
+            )
+            .unwrap()
+            .1,
+            [1, 2, 3]
+        );
+        assert_eq!(used, 3);
+        assert!(
+            data_uri(
+                "data:application/octet-stream;base64,",
+                &allowed,
+                "READ_BUFFER_RANGE",
+                "/uri",
+                &mut used,
+                &limits
+            )
+            .unwrap()
+            .1
+            .is_empty()
+        );
+        let (outcome, diagnostic) = data_uri(
+            "data:application/octet-stream;base64,AA==",
+            &allowed,
+            "READ_BUFFER_RANGE",
+            "/uri",
+            &mut used,
+            &limits,
+        )
+        .unwrap_err();
+        assert_eq!(outcome, StageOutcome::LimitExceeded);
+        assert_eq!(diagnostic.location.json_pointer.as_deref(), Some("/uri"));
+        let budget = diagnostic.limit.unwrap();
+        assert_eq!(
+            (budget.name, budget.ceiling, budget.measured),
+            ("max_decoded_data_uri_bytes", 3, 4)
+        );
+        assert_eq!(used, 3);
+    }
+
+    /// P1B02-B6B-UNIT-008: 実バッファ・view範囲、BIN所有と宣言外データ。
+    #[test]
+    fn p1b02_b6b_unit_008_buffer_view_boundaries() {
+        use StageOutcome::Fail;
+        let limits = SvrmReadLimits::default();
+        for (d, bin, code, path) in [
+            (
+                json!({}),
+                Some(&[0u8; 4][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers",
+            ),
+            (
+                json!({"buffers":[{"byteLength":1,"uri":"data:application/octet-stream;base64,AQ=="}]}),
+                Some(&[0; 4][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers",
+            ),
+            (
+                json!({"buffers":[{"byteLength":0}]}),
+                None,
+                "READ_BUFFER_RANGE",
+                "/buffers/0",
+            ),
+            (
+                json!({"buffers":[{"byteLength":1,"uri":7}]}),
+                None,
+                "READ_GLTF_STRUCTURE",
+                "/buffers/0/uri",
+            ),
+            (
+                json!({"buffers":[{"byteLength":2,"uri":"data:application/octet-stream;base64,AQ=="}]}),
+                None,
+                "READ_BUFFER_RANGE",
+                "/buffers/0",
+            ),
+            (
+                json!({"buffers":[{"byteLength":1},{"byteLength":1}]}),
+                Some(&[0; 4][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers/1",
+            ),
+            (
+                json!({"buffers":[{"byteLength":5}]}),
+                Some(&[0; 4][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers/0",
+            ),
+            (
+                json!({"buffers":[{"byteLength":4}]}),
+                Some(&[0; 8][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers/0",
+            ),
+            (
+                json!({"buffers":[{"byteLength":3}]}),
+                Some(&[1, 2, 3, 1][..]),
+                "READ_BUFFER_RANGE",
+                "/buffers/0",
+            ),
+        ] {
+            assert_failure(resolve(&d, bin, &limits), Fail, code, path);
+        }
+        let d = json!({"buffers":[{"byteLength":1},{"byteLength":2,"uri":"data:application/gltf-buffer;base64,AQID"}],
+            "bufferViews":[{"buffer":1,"byteLength":2}]});
+        let r = resolve(&d, Some(&[9, 0, 0, 0]), &limits).unwrap();
+        assert_eq!(r.buffer(0), Some(&[9][..]));
+        assert_eq!(r.buffer(1), Some(&[1, 2][..]));
+        assert_eq!(r.view(0), Some(&[1, 2][..]));
+        let d = json!({"buffers":[{"byteLength":1,"uri":"data:application/octet-stream;base64,AQ=="},
+            {"byteLength":1,"uri":"data:application/gltf-buffer;base64,Ag=="}]});
+        let tight = SvrmReadLimits {
+            max_decoded_data_uri_bytes: 1,
+            ..Default::default()
+        };
+        let (outcome, diagnostic) = resolve(&d, None, &tight).unwrap_err();
+        assert_eq!(outcome, StageOutcome::LimitExceeded);
+        assert_eq!(
+            diagnostic.location.json_pointer.as_deref(),
+            Some("/buffers/1/uri")
+        );
+        let bytes = [0; 256];
+        for (key, value, code, path) in [
+            (
+                "byteLength",
+                json!(0),
+                "READ_BUFFER_RANGE",
+                "/bufferViews/0",
+            ),
+            (
+                "byteOffset",
+                json!(usize::MAX),
+                "READ_BUFFER_RANGE",
+                "/bufferViews/0",
+            ),
+            (
+                "byteOffset",
+                json!(253),
+                "READ_BUFFER_RANGE",
+                "/bufferViews/0",
+            ),
+            (
+                "byteStride",
+                json!(3),
+                "READ_ACCESSOR_RANGE",
+                "/bufferViews/0/byteStride",
+            ),
+            (
+                "byteStride",
+                json!(256),
+                "READ_ACCESSOR_RANGE",
+                "/bufferViews/0/byteStride",
+            ),
+            (
+                "byteStride",
+                json!(5),
+                "READ_ACCESSOR_RANGE",
+                "/bufferViews/0/byteStride",
+            ),
+            (
+                "target",
+                json!(1),
+                "READ_GLTF_VALUE",
+                "/bufferViews/0/target",
+            ),
+            (
+                "buffer",
+                json!(1),
+                "READ_GLTF_INDEX",
+                "/bufferViews/0/buffer",
+            ),
+        ] {
+            let mut d =
+                json!({"buffers":[{"byteLength":256}],"bufferViews":[{"buffer":0,"byteLength":4}]});
+            d["bufferViews"][0][key] = value;
+            assert_failure(resolve(&d, Some(&bytes), &limits), Fail, code, path);
+        }
+        for (stride, target) in [(4, 34962), (252, 34963)] {
+            let d = json!({"buffers":[{"byteLength":256}],
+                "bufferViews":[{"buffer":0,"byteOffset":4,"byteLength":252,"byteStride":stride,"target":target}]});
+            assert_eq!(
+                resolve(&d, Some(&bytes), &limits)
+                    .unwrap()
+                    .view(0)
+                    .unwrap()
+                    .len(),
+                252
+            );
+        }
+    }
+
+    /// P1B02-B6B-UNIT-009: URIとbufferViewの画像signature・型・単一参照。
+    #[test]
+    fn p1b02_b6b_unit_009_image_boundaries() {
+        use StageOutcome::{Fail, Unsupported};
+        let limits = SvrmReadLimits::default();
+        let bytes = *b"\x89PNG\r\n\x1a\n\xff\xd8\xff\x00";
+        let mut d = json!({"buffers":[{"byteLength":12}],
+          "bufferViews":[{"buffer":0,"byteLength":8},{"buffer":0,"byteOffset":8,"byteLength":3}]});
+        for (item, outcome, code, path) in [
+            (
+                json!({"mimeType":0,"bufferView":0}),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/images/0/mimeType",
+            ),
+            (
+                json!({"uri":0}),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/images/0/uri",
+            ),
+            (
+                json!({"bufferView":0}),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/images/0",
+            ),
+            (
+                json!({"uri":"data:image/png;base64,iVBORw0KGgo=","bufferView":0}),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/images/0",
+            ),
+            (json!({}), Fail, "READ_GLTF_STRUCTURE", "/images/0"),
+            (
+                json!({"bufferView":0,"mimeType":"image/jpeg"}),
+                Fail,
+                "READ_IMAGE_RESOURCE",
+                "/images/0",
+            ),
+            (
+                json!({"bufferView":0,"mimeType":"image/webp"}),
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+                "/images/0",
+            ),
+            (
+                json!({"bufferView":2,"mimeType":"image/png"}),
+                Fail,
+                "READ_GLTF_INDEX",
+                "/images/0/bufferView",
+            ),
+            (
+                json!({"uri":"data:image/png;base64,iVBORw0KGgo=","mimeType":"image/jpeg"}),
+                Fail,
+                "READ_IMAGE_RESOURCE",
+                "/images/0",
+            ),
+        ] {
+            d["images"] = json!([item]);
+            assert_failure(resolve(&d, Some(&bytes), &limits), outcome, code, path);
+        }
+        d["images"] = json!([{"bufferView":0,"mimeType":"image/png"},{"bufferView":1,"mimeType":"image/jpeg"},
+            {"uri":"data:image/png;base64,iVBORw0KGgo=","mimeType":"IMAGE/PNG"}]);
+        let r = resolve(&d, Some(&bytes), &limits).unwrap();
+        assert_eq!(r.image(0), Some(&bytes[..8]));
+        assert_eq!(r.image(1), Some(&bytes[8..11]));
+        assert_eq!(r.image(2), Some(&bytes[..8]));
+    }
+}

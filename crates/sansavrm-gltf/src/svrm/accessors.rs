@@ -545,3 +545,440 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use crate::svrm::resources;
+    use serde_json::json;
+
+    /// 実際の資源解決から単体検査へ渡す小規模静的profile入力。
+    fn fixture() -> Value {
+        json!({"buffers":[{"byteLength":64}],"bufferViews":[{"buffer":0,"byteLength":64}],
+            "accessors":[{"bufferView":0,"componentType":5126,"count":1,"type":"VEC3"}]})
+    }
+
+    /// 同じ診断契約（段階結果・code・入力位置）を全ケースで確認する。
+    fn assert_failure<T: std::fmt::Debug>(
+        result: Result<T>,
+        outcome: StageOutcome,
+        code: &str,
+        path: &str,
+    ) {
+        let (actual, diagnostic) = result.unwrap_err();
+        assert_eq!(
+            (
+                actual,
+                diagnostic.code,
+                diagnostic.location.json_pointer.as_deref()
+            ),
+            (outcome, code, Some(path)),
+            "{diagnostic:?}"
+        );
+        assert_eq!(diagnostic.stage, Stage::GltfStandard);
+    }
+
+    /// P1B02-B6B-UNIT-001: 宣言範囲、alignment、未対応と整数演算境界。
+    #[test]
+    fn p1b02_b6b_unit_001_accessor_declarations() {
+        let limits = SvrmReadLimits::default();
+        let bytes = [0; 64];
+        for (key, value, outcome, suffix) in [
+            ("type", json!("BAD"), StageOutcome::Fail, "/type"),
+            ("type", json!("MAT2"), StageOutcome::Unsupported, "/type"),
+            ("type", json!("MAT3"), StageOutcome::Unsupported, "/type"),
+            ("type", json!("MAT4"), StageOutcome::Unsupported, "/type"),
+            (
+                "componentType",
+                json!(null),
+                StageOutcome::Fail,
+                "/componentType",
+            ),
+            (
+                "componentType",
+                json!(5124),
+                StageOutcome::Fail,
+                "/componentType",
+            ),
+            (
+                "normalized",
+                json!("true"),
+                StageOutcome::Fail,
+                "/normalized",
+            ),
+            ("normalized", json!(true), StageOutcome::Fail, "/normalized"),
+            ("count", json!(0), StageOutcome::Fail, "/count"),
+            ("count", json!(-1), StageOutcome::Fail, "/count"),
+            ("count", json!(usize::MAX), StageOutcome::Fail, ""),
+            ("byteOffset", json!(1), StageOutcome::Fail, "/byteOffset"),
+            ("sparse", json!({}), StageOutcome::Unsupported, "/sparse"),
+        ] {
+            let mut d = fixture();
+            d["accessors"][0][key] = value;
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            let mut reads = vec![];
+            assert_failure(
+                check(&d, &r, &limits, &mut reads),
+                outcome,
+                if outcome == StageOutcome::Unsupported {
+                    "READ_PROFILE_UNSUPPORTED"
+                } else {
+                    "READ_ACCESSOR_RANGE"
+                },
+                &format!("/accessors/0{suffix}"),
+            );
+            assert_eq!(reads, [0]);
+        }
+        let mut d = fixture();
+        d["accessors"][0]
+            .as_object_mut()
+            .unwrap()
+            .remove("bufferView");
+        let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+        assert_failure(
+            check(&d, &r, &limits, &mut vec![]),
+            StageOutcome::Unsupported,
+            "READ_PROFILE_UNSUPPORTED",
+            "/accessors/0/bufferView",
+        );
+        for (view_offset, length, accessor_offset) in [(1, 63, 0), (4, 60, usize::MAX)] {
+            let mut d = fixture();
+            d["bufferViews"][0]["byteOffset"] = json!(view_offset);
+            d["bufferViews"][0]["byteLength"] = json!(length);
+            d["accessors"][0]["byteOffset"] = json!(accessor_offset);
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            assert_failure(
+                check(&d, &r, &limits, &mut vec![]),
+                StageOutcome::Fail,
+                "READ_ACCESSOR_RANGE",
+                "/accessors/0/byteOffset",
+            );
+        }
+        for (stride, count, ok) in [(4, 1, false), (16, 2, true), (16, 3, false)] {
+            let mut d = fixture();
+            d["bufferViews"][0]["byteLength"] = json!(28);
+            d["bufferViews"][0]["byteStride"] = json!(stride);
+            d["accessors"][0]["count"] = json!(count);
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            let mut reads = vec![];
+            let result = check(&d, &r, &limits, &mut reads);
+            if ok {
+                result.unwrap();
+                assert_eq!(reads, [6]);
+            } else {
+                assert_failure(
+                    result,
+                    StageOutcome::Fail,
+                    "READ_ACCESSOR_RANGE",
+                    "/accessors/0",
+                );
+                assert_eq!(reads, [0]);
+            }
+        }
+    }
+
+    /// P1B02-B6B-UNIT-002: 実資源から得たaccessorの属性別格納条件。
+    #[test]
+    fn p1b02_b6b_unit_002_attribute_formats() {
+        let bytes = [0; 64];
+        let limits = SvrmReadLimits::default();
+        use StageOutcome::{Fail, Pass, Unsupported};
+        for (name, kind, ty, normalized, expected) in [
+            ("POSITION", 5126, "VEC3", false, Pass),
+            ("POSITION", 5126, "VEC2", false, Fail),
+            ("NORMAL", 5123, "VEC3", true, Fail),
+            ("NORMAL", 5126, "VEC3", false, Pass),
+            ("TANGENT", 5126, "VEC4", false, Pass),
+            ("TANGENT", 5126, "VEC3", false, Fail),
+            ("TANGENT", 5123, "VEC4", true, Fail),
+            ("TEXCOORD_0", 5126, "VEC2", false, Pass),
+            ("TEXCOORD_1", 5121, "VEC2", true, Pass),
+            ("TEXCOORD_12", 5123, "VEC2", true, Pass),
+            ("TEXCOORD_0", 5123, "VEC2", false, Fail),
+            ("TEXCOORD_0", 5122, "VEC2", true, Fail),
+            ("TEXCOORD_0", 5126, "VEC3", false, Fail),
+            ("COLOR_0", 5126, "VEC3", false, Pass),
+            ("COLOR_1", 5123, "VEC4", true, Pass),
+            ("COLOR_0", 5121, "VEC4", false, Fail),
+            ("COLOR_0", 5126, "VEC2", false, Fail),
+            ("JOINTS_0", 5121, "VEC4", false, Pass),
+            ("JOINTS_0", 5123, "VEC4", true, Fail),
+            ("JOINTS_0", 5126, "VEC4", false, Fail),
+            ("JOINTS_0", 5121, "VEC3", false, Fail),
+            ("WEIGHTS_0", 5126, "VEC4", false, Pass),
+            ("WEIGHTS_0", 5121, "VEC4", true, Pass),
+            ("WEIGHTS_0", 5121, "VEC4", false, Fail),
+            ("WEIGHTS_0", 5126, "VEC3", false, Fail),
+            ("_CUSTOM", 5122, "VEC2", false, Pass),
+            ("_CUSTOM", 5125, "SCALAR", false, Fail),
+            ("TEXCOORD_", 5126, "VEC2", false, Unsupported),
+            ("TEXCOORD_X", 5126, "VEC2", false, Unsupported),
+            ("TEXCOORD_12x", 5126, "VEC2", false, Unsupported),
+            ("UNKNOWN", 5126, "VEC3", false, Unsupported),
+        ] {
+            let mut d = fixture();
+            d["bufferViews"][0]["byteStride"] = json!(16);
+            d["accessors"][0] = json!({"bufferView":0,"componentType":kind,"type":ty,"count":1,"normalized":normalized});
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            let a = accessor(&d["accessors"][0], 0, &d, &r).unwrap();
+            let result = attribute_format(name, &a, "/attribute");
+            if expected == Pass {
+                result.unwrap();
+            } else {
+                assert_failure(
+                    result,
+                    expected,
+                    if expected == Unsupported {
+                        "READ_PROFILE_UNSUPPORTED"
+                    } else {
+                        "READ_GLTF_VALUE"
+                    },
+                    "/attribute",
+                );
+            }
+            assert_eq!(a.reads.get(), 0, "{name}");
+        }
+        // component単位の整列を満たしても頂点属性の4-byte整列は別条件。
+        for (kind, ty, offset) in [(5123, "VEC2", 2), (5121, "VEC3", 0)] {
+            let mut d = fixture();
+            d["accessors"][0] = json!({"bufferView":0,"componentType":kind,"type":ty,"count":1,"byteOffset":offset});
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            let a = accessor(&d["accessors"][0], 0, &d, &r).unwrap();
+            assert_failure(
+                attribute_format("_CUSTOM", &a, "/attribute"),
+                Fail,
+                "READ_ACCESSOR_RANGE",
+                "/attribute",
+            );
+        }
+    }
+
+    /// 正常な3頂点と独立index用viewを持つ。両viewは同一BINの範囲内。
+    fn primitive_fixture() -> Value {
+        json!({"buffers":[{"byteLength":64}],
+          "bufferViews":[{"buffer":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":12}],
+          "accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[0,0,0]},
+            {"bufferView":1,"componentType":5121,"count":3,"type":"SCALAR"}],
+          "meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}]})
+    }
+
+    /// P1B02-B6B-UNIT-003: primitive構造・profile・位置値・finite・参照の診断。
+    #[test]
+    fn p1b02_b6b_unit_003_primitive_boundaries() {
+        use StageOutcome::{Fail, Unsupported};
+        let limits = SvrmReadLimits::default();
+        let bytes = [0; 64];
+        for (pointer, value, outcome, code, path) in [
+            (
+                "/skins",
+                json!([{}]),
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+                "/skins",
+            ),
+            (
+                "/animations",
+                json!([{}]),
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+                "/animations",
+            ),
+            (
+                "/meshes/0/primitives",
+                json!(null),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/meshes/0/primitives",
+            ),
+            (
+                "/meshes/0/primitives/0/targets",
+                json!([]),
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+                "/meshes/0/primitives/0/targets",
+            ),
+            (
+                "/meshes/0/primitives/0/attributes",
+                json!(null),
+                Fail,
+                "READ_GLTF_STRUCTURE",
+                "/meshes/0/primitives/0/attributes",
+            ),
+            (
+                "/meshes/0/primitives/0/attributes",
+                json!({}),
+                Unsupported,
+                "READ_PROFILE_UNSUPPORTED",
+                "/meshes/0/primitives/0/attributes",
+            ),
+            (
+                "/meshes/0/primitives/0/attributes/POSITION",
+                json!(3),
+                Fail,
+                "READ_GLTF_INDEX",
+                "/meshes/0/primitives/0/attributes/POSITION",
+            ),
+            (
+                "/meshes/0/primitives/0/attributes",
+                json!({"POSITION":0,"_A~/":2}),
+                Fail,
+                "READ_GLTF_INDEX",
+                "/meshes/0/primitives/0/attributes/_A~0~1",
+            ),
+            (
+                "/bufferViews/0/target",
+                json!(34963),
+                Fail,
+                "READ_GLTF_VALUE",
+                "/meshes/0/primitives/0/attributes/POSITION",
+            ),
+            (
+                "/accessors/0/min",
+                json!([0, 0]),
+                Fail,
+                "READ_GLTF_VALUE",
+                "/accessors/0/min",
+            ),
+            (
+                "/accessors/0/max",
+                json!([1, 0, 0]),
+                Fail,
+                "READ_GLTF_VALUE",
+                "/accessors/0/max",
+            ),
+            (
+                "/meshes/0/primitives/0/mode",
+                json!("4"),
+                Fail,
+                "READ_GLTF_VALUE",
+                "/meshes/0/primitives/0/mode",
+            ),
+            (
+                "/meshes/0/primitives/0/mode",
+                json!(1),
+                Fail,
+                "READ_GLTF_VALUE",
+                "/meshes/0/primitives/0/attributes/POSITION",
+            ),
+        ] {
+            let mut d = primitive_fixture();
+            // 既存キーを更新、または親objectに新しいキーを追加する。
+            let (parent, key) = pointer.rsplit_once('/').unwrap();
+            let item = d.pointer_mut(parent).unwrap();
+            item[key] = value;
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            assert_failure(check(&d, &r, &limits, &mut vec![]), outcome, code, path);
+        }
+        let mut d = primitive_fixture();
+        d["accessors"][1]["count"] = json!(1);
+        d["meshes"][0]["primitives"][0]["attributes"]["_A"] = json!(1);
+        let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+        assert_failure(
+            check(&d, &r, &limits, &mut vec![]),
+            Fail,
+            "READ_GLTF_VALUE",
+            "/meshes/0/primitives/0/attributes/_A",
+        );
+        let d = primitive_fixture();
+        let mut bad = bytes;
+        bad[..4].copy_from_slice(&f32::NAN.to_le_bytes());
+        let r = resources::resolve(&d, Some(&bad), &limits).unwrap();
+        let mut reads = vec![];
+        assert_failure(
+            check(&d, &r, &limits, &mut reads),
+            Fail,
+            "READ_GLTF_VALUE",
+            "/accessors/0",
+        );
+        assert_eq!(reads, [1, 0]);
+        let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+        check(&d, &r, &limits, &mut reads).unwrap();
+        assert_eq!(reads, [18, 0]);
+        let budget = SvrmReadLimits {
+            max_binary_values_checked: 9,
+            ..Default::default()
+        };
+        let (outcome, diagnostic) = check(&d, &r, &budget, &mut reads).unwrap_err();
+        assert_eq!(outcome, StageOutcome::LimitExceeded);
+        assert_eq!(diagnostic.limit.unwrap().measured, 18);
+        assert_eq!(reads, [9, 0]);
+    }
+
+    /// P1B02-B6B-UNIT-004: indexの実バイトと禁止値、宣言・mode・予算。
+    #[test]
+    fn p1b02_b6b_unit_004_index_boundaries() {
+        // LINESでは2未満を偶数性判定より先に拒否する。
+        assert_failure(
+            primitive_count(1, 1, "/indices"),
+            StageOutcome::Fail,
+            "READ_GLTF_VALUE",
+            "/indices",
+        );
+        let limits = SvrmReadLimits::default();
+        let path = "/meshes/0/primitives/0/indices";
+        for kind in [5121, 5123, 5125] {
+            let mut d = primitive_fixture();
+            d["meshes"][0]["primitives"][0]["indices"] = json!(1);
+            d["accessors"][1]["componentType"] = json!(kind);
+            let size = match kind {
+                5121 => 1,
+                5123 => 2,
+                _ => 4,
+            };
+            let mut bytes = [0; 64];
+            for (i, value) in [0u32, 1, 2].iter().enumerate() {
+                bytes[36 + i * size..36 + (i + 1) * size]
+                    .copy_from_slice(&value.to_le_bytes()[..size]);
+            }
+            let r = resources::resolve(&d, Some(&bytes), &limits).unwrap();
+            let mut reads = vec![];
+            check(&d, &r, &limits, &mut reads).unwrap();
+            assert_eq!(reads, [18, 3]);
+            let budget = SvrmReadLimits {
+                max_binary_values_checked: 20,
+                ..Default::default()
+            };
+            let (outcome, diagnostic) = check(&d, &r, &budget, &mut reads).unwrap_err();
+            assert_eq!(outcome, StageOutcome::LimitExceeded);
+            assert_eq!(diagnostic.limit.unwrap().measured, 21);
+            assert_eq!(reads, [18, 0]);
+            for last in [3u32, u32::MAX] {
+                let mut invalid = bytes;
+                invalid[36 + 2 * size..36 + 3 * size].copy_from_slice(&last.to_le_bytes()[..size]);
+                let r = resources::resolve(&d, Some(&invalid), &limits).unwrap();
+                assert_failure(
+                    check(&d, &r, &limits, &mut reads),
+                    StageOutcome::Fail,
+                    "READ_GLTF_VALUE",
+                    path,
+                );
+                assert_eq!(reads, [18, 3]);
+            }
+        }
+        for (pointer, value, code) in [
+            ("/accessors/1/componentType", json!(5120), "READ_GLTF_VALUE"),
+            ("/accessors/1/type", json!("VEC2"), "READ_GLTF_VALUE"),
+            ("/accessors/1/normalized", json!(true), "READ_GLTF_VALUE"),
+            ("/bufferViews/1/byteStride", json!(4), "READ_GLTF_VALUE"),
+            ("/bufferViews/1/target", json!(34962), "READ_GLTF_VALUE"),
+            ("/accessors/1/count", json!(2), "READ_GLTF_VALUE"),
+            (
+                "/meshes/0/primitives/0/indices",
+                json!(2),
+                "READ_GLTF_INDEX",
+            ),
+        ] {
+            let mut d = primitive_fixture();
+            d["meshes"][0]["primitives"][0]["indices"] = json!(1);
+            let (parent, key) = pointer.rsplit_once('/').unwrap();
+            d.pointer_mut(parent).unwrap()[key] = value;
+            let r = resources::resolve(&d, Some(&[0; 64]), &limits).unwrap();
+            assert_failure(
+                check(&d, &r, &limits, &mut vec![]),
+                StageOutcome::Fail,
+                code,
+                path,
+            );
+        }
+    }
+}

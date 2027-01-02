@@ -399,3 +399,162 @@ mod tests {
         assert!(check(&json!({"textures":[{"source":1}],"images":[{}]})).is_err());
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use crate::svrm::{Stage, StageOutcome};
+    use serde_json::json;
+
+    /// 生JSON参照段階の診断位置・分類を照合する。
+    fn assert_failure(result: Result<()>, outcome: StageOutcome, code: &str, path: &str) {
+        let (actual, diagnostic) = result.unwrap_err();
+        assert_eq!(
+            (
+                actual,
+                diagnostic.code,
+                diagnostic.location.json_pointer.as_deref()
+            ),
+            (outcome, code, Some(path)),
+            "{diagnostic:?}"
+        );
+        assert_eq!(diagnostic.stage, Stage::GltfStandard);
+    }
+
+    /// P1B02-B6B-UNIT-005: versionの厳密形式・変換型・階層。
+    #[test]
+    fn p1b02_b6b_unit_005_versions_transforms() {
+        use StageOutcome::{Fail, Unsupported};
+        for value in [
+            json!(".0"),
+            json!("2."),
+            json!("2.x"),
+            json!("02.0"),
+            json!("2.01"),
+            json!("4294967296.0"),
+            json!("2.0.0"),
+            json!(2),
+        ] {
+            assert_failure(
+                version(&json!({"asset":{"version":"2.0","minVersion":value}})),
+                Fail,
+                "READ_GLTF_VERSION",
+                "/asset/minVersion",
+            );
+        }
+        for value in ["0.0", "1.9", "2.0"] {
+            version(&json!({"asset":{"version":"2.0","minVersion":value}})).unwrap();
+        }
+        assert_failure(
+            version(&json!({"asset":{"version":"2.0","minVersion":"3.0"}})),
+            Unsupported,
+            "READ_PROFILE_UNSUPPORTED",
+            "/asset/minVersion",
+        );
+        transform(
+            &json!({"matrix":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}),
+            "/node",
+        )
+        .unwrap();
+        transform(
+            &json!({"translation":[1,2,3],"rotation":[0,0,0,1],"scale":[1,1,1]}),
+            "/node",
+        )
+        .unwrap();
+        for (value, path) in [
+            (json!({"matrix":[],"rotation":[0,0,0,1]}), "/node"),
+            (json!({"matrix":{}}), "/node/matrix"),
+            (json!({"translation":[1,2,"NaN"]}), "/node/translation"),
+            (json!({"translation":[1,2,1e40]}), "/node/translation"),
+            (json!({"rotation":[0,0,0,2]}), "/node/rotation"),
+            (json!({"scale":[1,2]}), "/node/scale"),
+        ] {
+            assert_failure(transform(&value, "/node"), Fail, "READ_GLTF_VALUE", path);
+        }
+        // 後から検査する親が既に終了済みの子を参照する正当な順序。
+        check(&json!({"nodes":[{},{"children":[0]}],"scenes":[{"nodes":[1]}]})).unwrap();
+    }
+
+    /// P1B02-B6B-UNIT-006: 生JSON参照段階の全参照種別。静的profileの
+    /// skin/animation/sparse等の実値対応を意味しない。
+    #[test]
+    fn p1b02_b6b_unit_006_reference_boundaries() {
+        let valid = json!({
+          "scene":0,"scenes":[{"nodes":[1]}],
+          "nodes":[{},{"children":[0],"mesh":0,"camera":0,"skin":0}],
+          "cameras":[{}],"bufferViews":[{}],
+          "accessors":[{"bufferView":0,"sparse":{"indices":{"bufferView":0},"values":{"bufferView":0}}}],
+          "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":0,"material":0,"targets":[{"POSITION":0}]}]}],
+          "images":[{}],"samplers":[{}],"textures":[{"source":0,"sampler":0}],
+          "materials":[{"normalTexture":{"index":0},"occlusionTexture":{"index":0},"emissiveTexture":{"index":0},
+            "pbrMetallicRoughness":{"baseColorTexture":{"index":0},"metallicRoughnessTexture":{"index":0}}}],
+          "skins":[{"inverseBindMatrices":0,"skeleton":1,"joints":[0]}],
+          "animations":[{"samplers":[{"input":0,"output":0}],"channels":[{"sampler":0,"target":{"node":0}}]}]
+        });
+        check(&valid).unwrap();
+        let mut without_pbr = valid.clone();
+        without_pbr["materials"][0]
+            .as_object_mut()
+            .unwrap()
+            .remove("pbrMetallicRoughness");
+        check(&without_pbr).unwrap();
+        for (path, value) in [
+            ("/nodes/1/children", json!("0")),
+            ("/meshes/0/primitives", json!({})),
+            ("/meshes/0/primitives/0/attributes", json!([])),
+            ("/meshes/0/primitives/0/targets", json!({})),
+            ("/meshes/0/primitives/0/targets/0", json!([])),
+            ("/materials/0/normalTexture", json!([])),
+            ("/materials/0/pbrMetallicRoughness", json!([])),
+            ("/skins/0/joints", json!({})),
+        ] {
+            let mut d = valid.clone();
+            *d.pointer_mut(path).unwrap() = value;
+            assert_failure(check(&d), StageOutcome::Fail, "READ_GLTF_STRUCTURE", path);
+        }
+        for path in [
+            "/scene",
+            "/scenes/0/nodes/0",
+            "/nodes/1/children/0",
+            "/nodes/1/mesh",
+            "/nodes/1/camera",
+            "/nodes/1/skin",
+            "/accessors/0/bufferView",
+            "/accessors/0/sparse/indices/bufferView",
+            "/accessors/0/sparse/values/bufferView",
+            "/meshes/0/primitives/0/attributes/POSITION",
+            "/meshes/0/primitives/0/indices",
+            "/meshes/0/primitives/0/material",
+            "/meshes/0/primitives/0/targets/0/POSITION",
+            "/textures/0/source",
+            "/textures/0/sampler",
+            "/materials/0/normalTexture/index",
+            "/materials/0/occlusionTexture/index",
+            "/materials/0/emissiveTexture/index",
+            "/materials/0/pbrMetallicRoughness/baseColorTexture/index",
+            "/materials/0/pbrMetallicRoughness/metallicRoughnessTexture/index",
+            "/skins/0/inverseBindMatrices",
+            "/skins/0/skeleton",
+            "/skins/0/joints/0",
+            "/animations/0/samplers/0/input",
+            "/animations/0/samplers/0/output",
+            "/animations/0/channels/0/sampler",
+            "/animations/0/channels/0/target/node",
+        ] {
+            let mut d = valid.clone();
+            *d.pointer_mut(path).unwrap() = json!(9);
+            assert_failure(check(&d), StageOutcome::Fail, "READ_GLTF_INDEX", path);
+        }
+        let mut d = valid.clone();
+        d["meshes"][0]["primitives"][0]["attributes"]["_A~/"] = json!(9);
+        assert_failure(
+            check(&d),
+            StageOutcome::Fail,
+            "READ_GLTF_INDEX",
+            "/meshes/0/primitives/0/attributes/_A~0~1",
+        );
+        let mut d = valid;
+        d["animations"][0]["channels"][0]["target"] = json!({});
+        check(&d).unwrap();
+    }
+}
