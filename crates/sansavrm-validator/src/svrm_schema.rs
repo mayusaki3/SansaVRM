@@ -1,7 +1,15 @@
 //! 配布 .svrm の固定 Schema 検証器。外部リソース取得を許可しない。
 use jsonschema::{Registry, Retrieve, Uri, Validator};
 use serde_json::Value;
-use std::{collections::BTreeMap, error::Error, fmt};
+use std::{
+    collections::BTreeMap,
+    error::Error,
+    fmt,
+    sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    },
+};
 
 const BASE: &str = "https://sansavrm.local/schema/sansavrm/v1/";
 const DRAFT: &str = "https://json-schema.org/draft/2020-12/schema";
@@ -60,9 +68,12 @@ const SOURCES: [(&str, &str); 13] = [
     ),
 ];
 
-struct DenyRetriever;
+/// 登録外参照の要求数だけを計測し、取得は常に拒否する。
+#[derive(Clone, Default)]
+struct DenyRetriever(Arc<AtomicUsize>);
 impl Retrieve for DenyRetriever {
     fn retrieve(&self, uri: &Uri<String>) -> Result<Value, Box<dyn Error + Send + Sync>> {
+        self.0.fetch_add(1, Ordering::Relaxed);
         Err(format!("unregistered schema URI: {uri}").into())
     }
 }
@@ -133,6 +144,15 @@ impl SvrmSchema {
     }
 
     fn compile(schemas: &BTreeMap<&str, Value>) -> Result<Self, SvrmInitError> {
+        Self::compile_observed(schemas, &DenyRetriever::default(), || {})
+    }
+
+    /// 固定登録の実処理。各meta検査成立時の観測と取得拒否は共通経路。
+    fn compile_observed(
+        schemas: &BTreeMap<&str, Value>,
+        retriever: &DenyRetriever,
+        mut meta_passed: impl FnMut(),
+    ) -> Result<Self, SvrmInitError> {
         if schemas.len() != SOURCES.len() {
             return Err(init_error("incorrect schema inventory"));
         }
@@ -146,10 +166,11 @@ impl SvrmSchema {
                 return Err(init_error(format!("incorrect schema identity: {name}")));
             }
             jsonschema::draft202012::meta::validate(schema).map_err(init_error)?;
+            meta_passed();
             check_refs(schema, schemas)?;
         }
         let registry = Registry::new()
-            .retriever(DenyRetriever)
+            .retriever(retriever.clone())
             .extend(
                 schemas
                     .iter()
@@ -161,7 +182,7 @@ impl SvrmSchema {
         let options = jsonschema::draft202012::options()
             .should_validate_formats(false)
             .with_registry(&registry)
-            .with_retriever(DenyRetriever);
+            .with_retriever(retriever.clone());
         // root 以外の参照も初期化時にコンパイルする。
         for schema in schemas.values() {
             options.build(schema).map_err(init_error)?;
@@ -171,6 +192,23 @@ impl SvrmSchema {
                 .build(&schemas["root.schema.json"])
                 .map_err(init_error)?,
         })
+    }
+
+    /// 検証専用: 試験入力のSchema群を実登録し、meta合格数と取得拒否要求数を返す。
+    /// 通常ビルドでは利用できない。外部取得は許可しない。
+    #[cfg(feature = "contract-probe")]
+    #[doc(hidden)]
+    pub fn contract_initialize(
+        schemas: &serde_json::Map<String, Value>,
+    ) -> (Result<Self, SvrmInitError>, usize, usize) {
+        let sources = schemas
+            .iter()
+            .map(|(name, value)| (name.as_str(), value.clone()))
+            .collect();
+        let retriever = DenyRetriever::default();
+        let mut meta_checks = 0;
+        let result = Self::compile_observed(&sources, &retriever, || meta_checks += 1);
+        (result, meta_checks, retriever.0.load(Ordering::Relaxed))
     }
 
     /// 元 JSON を変更せず構造診断を列挙する。
@@ -233,6 +271,8 @@ mod tests {
     #[test]
     fn p1b02_b1_unit_001_retriever_denies() {
         let uri = Uri::parse("https://example.invalid/schema.json".to_string()).unwrap();
-        assert!(DenyRetriever.retrieve(&uri).is_err());
+        let retriever = DenyRetriever::default();
+        assert!(retriever.retrieve(&uri).is_err());
+        assert_eq!(retriever.0.load(Ordering::Relaxed), 1);
     }
 }

@@ -1,6 +1,9 @@
 //! 配布 .svrm バイト列の前段検査。従来の import_gltf と独立する。
 mod accessors;
 mod container;
+#[cfg(feature = "contract-probe")]
+#[doc(hidden)]
+pub mod contract_probe;
 mod extensions;
 mod json;
 mod library;
@@ -153,8 +156,21 @@ impl SvrmReader {
     ///
     /// 先行profileの六段階がPASSの場合のみ後段ゲートが成立する。
     pub fn inspect<'a>(&self, input: &'a [u8], limits: &SvrmReadLimits) -> SvrmInspection<'a> {
+        self.inspect_with_schema_check(input, limits, |document, report| {
+            self.check_schema(document, report);
+            Ok(())
+        })
+    }
+
+    /// 共通読取経路。Schema段階の内部異常を診断へ変換し、後段を実行しない。
+    fn inspect_with_schema_check<'a>(
+        &self,
+        input: &'a [u8],
+        limits: &SvrmReadLimits,
+        schema_check: impl FnOnce(&Value, &mut SvrmReadReport) -> Result<(), String>,
+    ) -> SvrmInspection<'a> {
         let mut report = SvrmReadReport::new(limits.max_diagnostics);
-        let parsed = self.inspect_stages(input, limits, &mut report);
+        let parsed = self.inspect_stages(input, limits, &mut report, schema_check);
         report.finish();
         SvrmInspection { report, parsed }
     }
@@ -164,6 +180,7 @@ impl SvrmReader {
         input: &'a [u8],
         limits: &SvrmReadLimits,
         report: &mut SvrmReadReport,
+        schema_check: impl FnOnce(&Value, &mut SvrmReadReport) -> Result<(), String>,
     ) -> Option<ParsedSvrm<'a>> {
         // serde の既定再帰制限より手前で予算超過を検出する。
         if limits.max_json_depth > 96 || limits.max_diagnostics == 0 {
@@ -255,31 +272,16 @@ impl SvrmReader {
             );
         }
         // 標準検査の結果と独立し元JSONを固定Schemaで検証。
-        {
-            let mut errors = self.schema.issues(&document);
-            if let Some(first_error) = errors.next() {
-                for issue in std::iter::once(first_error).chain(errors) {
-                    let code = if issue.instance_path == "/extensions/SansaVRM_model/format_version"
-                    {
-                        "READ_SVRM_VERSION"
-                    } else {
-                        "READ_SVRM_SCHEMA"
-                    };
-                    let mut diagnostic = SvrmReadDiagnostic::new(
-                        Stage::SvrmSchema,
-                        code,
-                        Location::json(issue.instance_path),
-                        issue.message,
-                    );
-                    diagnostic.schema_path = Some(issue.schema_path);
-                    report.issue(StageOutcome::Fail, diagnostic);
-                    if report.truncated {
-                        break;
-                    }
-                }
-            } else {
-                report.pass(Stage::SvrmSchema, vec!["fixed_draft2020_12_root"]);
-            }
+        if let Err(message) = schema_check(&document, report) {
+            report.issue(
+                StageOutcome::Error,
+                SvrmReadDiagnostic::new(
+                    Stage::SvrmSchema,
+                    "READ_INTERNAL_ERROR",
+                    Location::default(),
+                    message,
+                ),
+            );
         }
         extensions::check(&document, report);
         Some(ParsedSvrm {
@@ -289,6 +291,33 @@ impl SvrmReader {
             resources,
             binary_reads,
         })
+    }
+
+    /// 元JSONの固定Schema検査。診断予算を超えた場合は打切る。
+    fn check_schema(&self, document: &Value, report: &mut SvrmReadReport) {
+        let mut errors = self.schema.issues(document);
+        if let Some(first_error) = errors.next() {
+            for issue in std::iter::once(first_error).chain(errors) {
+                let code = if issue.instance_path == "/extensions/SansaVRM_model/format_version" {
+                    "READ_SVRM_VERSION"
+                } else {
+                    "READ_SVRM_SCHEMA"
+                };
+                let mut diagnostic = SvrmReadDiagnostic::new(
+                    Stage::SvrmSchema,
+                    code,
+                    Location::json(issue.instance_path),
+                    issue.message,
+                );
+                diagnostic.schema_path = Some(issue.schema_path);
+                report.issue(StageOutcome::Fail, diagnostic);
+                if report.truncated {
+                    break;
+                }
+            }
+        } else {
+            report.pass(Stage::SvrmSchema, vec!["fixed_draft2020_12_root"]);
+        }
     }
 }
 

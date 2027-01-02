@@ -9,7 +9,7 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 
 /// 元JSONから必須拡張の厳密なPath候補を求める。任意のprefix一致は禁止。
-fn required_paths(document: &Value) -> BTreeSet<String> {
+pub(super) fn required_paths(document: &Value) -> BTreeSet<String> {
     document
         .get("extensionsRequired")
         .and_then(Value::as_array)
@@ -29,7 +29,7 @@ fn required_paths(document: &Value) -> BTreeSet<String> {
 }
 
 /// 必須拡張のUnsupportedのみ後段の対応判定へ引き渡す。
-fn deferred(paths: &BTreeSet<String>, path: &Path, error: Error) -> bool {
+pub(super) fn deferred(paths: &BTreeSet<String>, path: &Path, error: Error) -> bool {
     error == Error::Unsupported && paths.contains(path.as_str())
 }
 

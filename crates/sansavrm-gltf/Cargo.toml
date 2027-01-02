@@ -3,6 +3,9 @@ name = "sansavrm-gltf"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+contract-probe = ["sansavrm-validator/contract-probe"]
+
 [dependencies]
 sansavrm-core = { path = "../sansavrm-core" }
 serde = { version = "1", features = ["derive"] }

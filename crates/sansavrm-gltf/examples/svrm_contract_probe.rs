@@ -9,12 +9,19 @@ fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-/// inspect 操作を観測。未接続の操作を実測と偽らない。
+/// 既存契約の実観測。内部操作は明示feature有効時に限る。
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut request = String::new();
     io::stdin().read_to_string(&mut request)?;
     let request: Value = serde_json::from_str(&request)?;
     if request["operation"] != "inspect" {
+        #[cfg(feature = "contract-probe")]
+        {
+            let observation = sansavrm_gltf::svrm::contract_probe::observe(&request)?;
+            println!("{}", serde_json::to_string(&observation)?);
+            return Ok(());
+        }
+        #[cfg(not(feature = "contract-probe"))]
         return Err("operation not connected".into());
     }
     let data = STANDARD.decode(request["data"].as_str().ok_or("missing data")?)?;
