@@ -1,5 +1,5 @@
 //! 配布 .svrm の固定 Schema 検証器。外部リソース取得を許可しない。
-use jsonschema::{Registry, Retrieve, Uri, Validator};
+use jsonschema::{Registry, Retrieve, Uri, ValidationOptions, Validator};
 use serde_json::Value;
 use std::{
     collections::BTreeMap,
@@ -129,64 +129,98 @@ fn check_refs(value: &Value, schemas: &BTreeMap<&str, Value>) -> Result<(), Svrm
     Ok(())
 }
 
+/// 組込み正本のJSONをパースする。ファイル読取は行わない。
+fn fixed_sources() -> Result<BTreeMap<&'static str, Value>, SvrmInitError> {
+    SOURCES
+        .iter()
+        .map(|(name, source)| {
+            serde_json::from_str(source)
+                .map(|value| (*name, value))
+                .map_err(init_error)
+        })
+        .collect()
+}
+
+/// 固定inventory、識別子、Draft、meta、登録外参照を検査し、オフライン登録する。
+fn prepare_registry<'a>(
+    schemas: &'a BTreeMap<&str, Value>,
+    retriever: &DenyRetriever,
+    mut meta_passed: impl FnMut(),
+) -> Result<Registry<'a>, SvrmInitError> {
+    if schemas.len() != SOURCES.len() {
+        return Err(init_error("incorrect schema inventory"));
+    }
+    for (name, _) in SOURCES {
+        let schema = schemas
+            .get(name)
+            .ok_or_else(|| init_error(format!("missing schema: {name}")))?;
+        if schema.get("$id").and_then(Value::as_str) != Some(format!("{BASE}{name}").as_str())
+            || schema.get("$schema").and_then(Value::as_str) != Some(DRAFT)
+        {
+            return Err(init_error(format!("incorrect schema identity: {name}")));
+        }
+        jsonschema::draft202012::meta::validate(schema).map_err(init_error)?;
+        meta_passed();
+        check_refs(schema, schemas)?;
+    }
+    Registry::new()
+        .retriever(retriever.clone())
+        .extend(
+            schemas
+                .iter()
+                .map(|(name, value)| (format!("{BASE}{name}"), value)),
+        )
+        .map_err(init_error)?
+        .prepare()
+        .map_err(init_error)
+}
+
+/// 本番と検証用で同じDraft・format方針・禁止retrieverを使用する。
+fn fixed_options<'a>(
+    registry: &'a Registry<'a>,
+    retriever: &DenyRetriever,
+) -> ValidationOptions<'a> {
+    jsonschema::draft202012::options()
+        .should_validate_formats(false)
+        .with_registry(registry)
+        .with_retriever(retriever.clone())
+}
+
+/// root以外も含め全登録Schemaをコンパイルし、成功した型を観測側へ渡す。
+fn compile_all(
+    schemas: &BTreeMap<&str, Value>,
+    options: &ValidationOptions<'_>,
+    mut compiled: impl FnMut(&str, Validator),
+) -> Result<(), SvrmInitError> {
+    for (name, schema) in schemas {
+        compiled(name, options.build(schema).map_err(init_error)?);
+    }
+    Ok(())
+}
+
+#[cfg(feature = "contract-probe")]
+#[doc(hidden)]
+pub mod differential;
+
 impl SvrmSchema {
     /// 正本をパースし固定の Draft 2020-12 レジストリを初期化する。
     pub fn new() -> Result<Self, SvrmInitError> {
-        let schemas = SOURCES
-            .iter()
-            .map(|(name, source)| {
-                serde_json::from_str(source)
-                    .map(|value| (*name, value))
-                    .map_err(init_error)
-            })
-            .collect::<Result<BTreeMap<_, _>, _>>()?;
-        Self::compile(&schemas)
+        Self::compile(&fixed_sources()?)
     }
 
     fn compile(schemas: &BTreeMap<&str, Value>) -> Result<Self, SvrmInitError> {
         Self::compile_observed(schemas, &DenyRetriever::default(), || {})
     }
 
-    /// 固定登録の実処理。各meta検査成立時の観測と取得拒否は共通経路。
+    /// 固定登録の実処理。meta検査と全Schemaコンパイルは検証専用経路でも共用。
     fn compile_observed(
         schemas: &BTreeMap<&str, Value>,
         retriever: &DenyRetriever,
-        mut meta_passed: impl FnMut(),
+        meta_passed: impl FnMut(),
     ) -> Result<Self, SvrmInitError> {
-        if schemas.len() != SOURCES.len() {
-            return Err(init_error("incorrect schema inventory"));
-        }
-        for (name, _) in SOURCES {
-            let schema = schemas
-                .get(name)
-                .ok_or_else(|| init_error(format!("missing schema: {name}")))?;
-            if schema.get("$id").and_then(Value::as_str) != Some(format!("{BASE}{name}").as_str())
-                || schema.get("$schema").and_then(Value::as_str) != Some(DRAFT)
-            {
-                return Err(init_error(format!("incorrect schema identity: {name}")));
-            }
-            jsonschema::draft202012::meta::validate(schema).map_err(init_error)?;
-            meta_passed();
-            check_refs(schema, schemas)?;
-        }
-        let registry = Registry::new()
-            .retriever(retriever.clone())
-            .extend(
-                schemas
-                    .iter()
-                    .map(|(name, value)| (format!("{BASE}{name}"), value)),
-            )
-            .map_err(init_error)?
-            .prepare()
-            .map_err(init_error)?;
-        let options = jsonschema::draft202012::options()
-            .should_validate_formats(false)
-            .with_registry(&registry)
-            .with_retriever(retriever.clone());
-        // root 以外の参照も初期化時にコンパイルする。
-        for schema in schemas.values() {
-            options.build(schema).map_err(init_error)?;
-        }
+        let registry = prepare_registry(schemas, retriever, meta_passed)?;
+        let options = fixed_options(&registry, retriever);
+        compile_all(schemas, &options, |_, _| {})?;
         Ok(Self {
             root: options
                 .build(&schemas["root.schema.json"])
