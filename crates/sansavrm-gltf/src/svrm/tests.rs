@@ -117,3 +117,99 @@ fn p1b02_b3_unit_005_native_reader_cases() {
     }
     assert_eq!(count, 118);
 }
+
+/// Test-only: 既存ベクトルから番号指定で原本を取得する。
+fn coverage_vector(id: &str, group: &str) -> Vec<u8> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let file = root.join(format!("tests/validator/p1b02/{group}.json"));
+    let group: Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    let case = group["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == id)
+        .unwrap();
+    let vector = &group["vectors"][case["input"]["vector_id"].as_str().unwrap()];
+    let bytes = STANDARD.decode(vector["data"].as_str().unwrap()).unwrap();
+    assert_eq!(
+        format!("{:x}", Sha256::digest(&bytes)),
+        vector["sha256"].as_str().unwrap()
+    );
+    bytes
+}
+
+/// P1B02-B6-UNIT-001: 原本・解決済みデータ・失敗時の取得境界。
+#[test]
+fn p1b02_b6_unit_001_parsed_access() {
+    let floor = include_bytes!("../../../../examples/sansaxr/demo1/floor.svrm");
+    let reader = SvrmReader::new().unwrap();
+    let limits = SvrmReadLimits::default();
+    let checked = reader.inspect(floor, &limits).into_prevalidated().unwrap();
+    let parsed = checked.parsed();
+    assert_eq!(parsed.source(), floor);
+    assert_eq!(parsed.document()["asset"]["version"], "2.0");
+    assert_eq!(parsed.resolved_buffer_count(), Some(1));
+    assert_eq!(parsed.bin_chunk().unwrap().len(), 648);
+    assert_eq!(parsed.resolved_buffer(0), parsed.bin_chunk());
+    assert_eq!(parsed.resolved_buffer(1), None);
+    assert_eq!(parsed.resolved_image_bytes(0), None);
+    assert!(parsed.binary_values_read(0) >= 72);
+    assert_eq!(parsed.binary_values_read(usize::MAX), 0);
+
+    // 既存の画像内包方式2種と無資源の実検証ベクトル。
+    for (id, group) in [("P1B02-GLTF-004", "gltf_01"), ("P1B02-GLTF-005", "gltf_01")] {
+        let bytes = coverage_vector(id, group);
+        let checked = reader.inspect(&bytes, &limits).into_prevalidated().unwrap();
+        assert_eq!(checked.parsed().resolved_image_bytes(0).unwrap().len(), 70);
+        assert_eq!(checked.parsed().resolved_image_bytes(1), None);
+    }
+    let bytes = coverage_vector("P1B02-GLB-003", "glb");
+    let checked = reader.inspect(&bytes, &limits).into_prevalidated().unwrap();
+    assert_eq!(checked.parsed().bin_chunk(), None);
+    assert_eq!(checked.parsed().resolved_buffer_count(), Some(0));
+
+    let bytes = coverage_vector("P1B02-GLTF-006", "gltf_01");
+    let inspection = reader.inspect(&bytes, &limits);
+    assert_eq!(
+        inspection.report().preflight_status,
+        PreflightStatus::Invalid
+    );
+    let parsed = inspection.parsed().unwrap();
+    assert_eq!(parsed.resolved_buffer(0), None);
+    assert_eq!(parsed.resolved_image_bytes(0), None);
+    assert_eq!(parsed.resolved_buffer_count(), None);
+    assert!(inspection.into_prevalidated().is_err());
+}
+
+/// P1B02-B6-UNIT-002: 不正設定およびSchema診断の打切り。
+#[test]
+fn p1b02_b6_unit_002_reader_limits() {
+    let reader = SvrmReader::new().unwrap();
+    let floor = include_bytes!("../../../../examples/sansaxr/demo1/floor.svrm");
+    for limits in [
+        SvrmReadLimits {
+            max_json_depth: 97,
+            ..Default::default()
+        },
+        SvrmReadLimits {
+            max_diagnostics: 0,
+            ..Default::default()
+        },
+    ] {
+        let inspection = reader.inspect(floor, &limits);
+        assert_eq!(inspection.report().preflight_status, PreflightStatus::Error);
+        assert_eq!(
+            inspection.report().diagnostics[0].code,
+            "READ_INTERNAL_ERROR"
+        );
+        assert!(inspection.parsed().is_none());
+        assert!(inspection.into_prevalidated().is_err());
+    }
+    let mut report = SvrmReadReport::new(1);
+    reader.check_schema(&serde_json::json!({}), &mut report);
+    report.finish();
+    assert!(report.truncated);
+    assert_eq!(report.preflight_status, PreflightStatus::Invalid);
+    assert_eq!(report.diagnostics[0].code, "READ_RESOURCE_LIMIT");
+    assert_eq!(report.outcome(Stage::SvrmSchema), StageOutcome::Fail);
+}

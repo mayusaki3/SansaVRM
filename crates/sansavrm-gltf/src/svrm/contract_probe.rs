@@ -304,3 +304,119 @@ mod tests {
         assert_eq!(original, FLOOR);
     }
 }
+
+#[cfg(test)]
+mod coverage_tests {
+    use super::*;
+
+    /// P1B02-B6-UNIT-003: 固定Schema登録とJSON限定の実観測。
+    #[test]
+    fn p1b02_b6_unit_003_registry_metadata() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut schemas = Map::new();
+        for entry in std::fs::read_dir(root.join("schemas")).unwrap() {
+            let path = entry.unwrap().path();
+            let name = path.file_name().unwrap().to_str().unwrap();
+            if name.ends_with(".schema.json") {
+                schemas.insert(
+                    name.to_owned(),
+                    serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap(),
+                );
+            }
+        }
+        let observed =
+            observe(&json!({"operation":"initialize_registry","schemas":schemas})).unwrap();
+        assert_eq!(observed["meta_checks_passed"], 13);
+        assert_eq!(observed["reader_created"], true);
+        assert_eq!(observed["denied_retrieval_attempts"], 0);
+        schemas.remove("defs.schema.json");
+        let observed = observe(
+            &json!({"operation":"initialize_registry_with_private_test_copy","schemas":schemas}),
+        )
+        .unwrap();
+        assert_eq!(observed["reader_created"], false);
+        assert_eq!(observed["outcome"], "ERROR");
+
+        let base: Value = serde_json::from_slice(include_bytes!(
+            "../../../../tests/schema/valid/phase1a/root_visual.json"
+        ))
+        .unwrap();
+        let check = |document: Value, rule: &str, valid: bool| {
+            let observed = observe(&json!({"operation":"metadata","document":document})).unwrap();
+            assert_eq!(observed["legacy"]["rule"], rule);
+            assert_eq!(observed["legacy"]["valid"], valid);
+            assert_eq!(observed["glb_inspections"], 0);
+        };
+        check(base.clone(), "metadata_consistent", true);
+        for (node, rule) in [(0, "node_cycle"), (2, "node_multiple_parents")] {
+            let mut bad = base.clone();
+            bad["nodes"][1]["children"] = json!([node]);
+            check(bad, rule, false);
+        }
+        let mut bad = base.clone();
+        bad["extensionsUsed"].as_array_mut().unwrap().pop();
+        check(bad, "extension_not_listed", false);
+        let mut bad = base.clone();
+        bad["extensionsRequired"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!("TEST_missing"));
+        check(bad, "required_not_used", false);
+        let mut bad = base;
+        bad["extensions"]["TEST_required"] = json!({});
+        for key in ["extensionsUsed", "extensionsRequired"] {
+            bad[key]
+                .as_array_mut()
+                .unwrap()
+                .push(json!("TEST_required"));
+        }
+        check(bad, "required_extension_unsupported", false);
+    }
+
+    /// P1B02-B6-UNIT-004: 実集約と分類・内部エラー、試験入力境界。
+    #[test]
+    fn p1b02_b6_unit_004_unit_operations() {
+        let events =
+            vec![json!({"code":"READ_GLTF_INDEX","severity":"Error","path":"/nodes/0/mesh"}); 3];
+        for (limit, expected) in [(2, "LIMIT_EXCEEDED"), (4, "PASS")] {
+            let result = observe(
+                &json!({"operation":"report_aggregator","max_diagnostics":limit,"emitted":events}),
+            )
+            .unwrap();
+            assert_eq!(result["outcome"], expected);
+            assert_eq!(result["preflight_status"], "INVALID");
+            assert_eq!(result["truncated"], limit == 2);
+        }
+        let result=observe(&json!({"operation":"aggregate","outcome_lists":[["READY_FOR_SEMANTIC"],["UNSUPPORTED"],["INVALID","LIMIT_EXCEEDED"],["ERROR"]]})).unwrap();
+        assert_eq!(
+            result["results"],
+            json!(["READY_FOR_SEMANTIC", "UNSUPPORTED", "INVALID", "ERROR"])
+        );
+        let result=observe(&json!({"operation":"classify_library_diagnostic","required":["SansaVRM_model"],"diagnostics":[
+            {"kind":"Unsupported","path_builder":["extensionsRequired",0,"SansaVRM_model"]},
+            {"kind":"Invalid","path_builder":["extensionsRequired",0,"SansaVRM_model"]},
+            {"kind":"Unsupported","path_builder":["textures",1,"extensions","OTHER"]}
+        ]})).unwrap();
+        assert_eq!(
+            result["results"],
+            json!([
+                "handoff_to_capability",
+                "retain_standard_issue",
+                "retain_standard_issue"
+            ])
+        );
+        let result=observe(&json!({"operation":"inject_internal_error_private_seam","stage":"svrm_schema","message":"test"})).unwrap();
+        assert_eq!(result["gate"], false);
+        assert_eq!(result["stages"]["semantic/model"], "NOT_RUN");
+        assert_eq!(result["preflight_status"], "ERROR");
+        assert_eq!(result["diagnostics"][0]["code"], "READ_INTERNAL_ERROR");
+        for request in [
+            json!({"operation":"classify_library_diagnostic","required":[],"diagnostics":[{"kind":"Unsupported","path_builder":[false,"x"]}]}),
+            json!({"operation":"classify_library_diagnostic","required":[],"diagnostics":[{"kind":"OTHER","path_builder":["x"]}]}),
+            json!({"operation":"inject_internal_error_private_seam","stage":"svrm_schema"}),
+            json!({"operation":"report_aggregator","max_diagnostics":2,"emitted":[{"code":"READ_GLTF_INDEX","severity":"Info"}]}),
+        ] {
+            assert!(observe(&request).is_err());
+        }
+    }
+}

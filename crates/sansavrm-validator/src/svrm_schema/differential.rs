@@ -133,3 +133,43 @@ mod tests {
         assert_eq!(output["observations"][1]["valid"], true);
     }
 }
+
+#[cfg(test)]
+mod coverage_tests {
+    use super::*;
+
+    /// P1B02-B6-UNIT-005: 実fragmentと複合エラーの子を観測する。
+    #[test]
+    fn p1b02_b6_unit_005_fragment_and_compound() {
+        let base: Value = serde_json::from_str(include_str!(
+            "../../../../tests/schema/valid/phase1a/property.json"
+        ))
+        .unwrap();
+        let mut invalid = base.clone();
+        invalid["value"] = json!({"type":"Bool","data":"invalid"});
+        let result = observe(&json!({"cases":[
+            {"schema":"defs.schema.json#/$defs/Property","document":base},
+            {"schema":"defs.schema.json#/$defs/Property","document":invalid}
+        ]}))
+        .unwrap();
+        assert_eq!(result["observations"][0]["valid"], true);
+        assert_eq!(result["observations"][1]["valid"], false);
+        let diagnostics = result["observations"][1]["diagnostics"].as_array().unwrap();
+        assert!(
+            diagnostics
+                .iter()
+                .any(|item| item["path"] == "/value" && item["keyword"] == "oneOf")
+        );
+        assert!(
+            diagnostics
+                .iter()
+                .any(|item| item["path"] == "/value/data" && item["keyword"] == "type")
+        );
+        for case in [
+            json!({"schema":"defs.schema.json#invalid","document":{}}),
+            json!({"document":{}}),
+        ] {
+            assert!(observe(&json!({"cases":[case]})).is_err());
+        }
+    }
+}
