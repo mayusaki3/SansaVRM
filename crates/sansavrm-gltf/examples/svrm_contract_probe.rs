@@ -50,6 +50,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "stages": stages, "truncated": report.truncated, "parsed": inspection.parsed().is_some(),
         "input_after_sha256": digest(&data)
     });
+    observation["extension_capabilities"] = json!(report.extension_capabilities);
+    // Capabilityのruleを既存semantic観測形式へ変換する。入力期待値は参照しない。
+    if let Some(diagnostic) = report
+        .diagnostics
+        .iter()
+        .find(|d| d.rule == Some("required_extension_unsupported"))
+    {
+        observation["legacy"] = json!({"valid":false,"rule":diagnostic.rule});
+    }
+    // 前段readerに拡張実行器はなく、未知拡張を処理する経路も存在しない。
+    observation["unknown_extensions_executed"] = json!(0);
     if let Some(limit) = report.diagnostics.iter().find_map(|d| d.limit.as_ref()) {
         observation["limit_name"] = json!(limit.name);
         observation["limit_value"] = json!(limit.ceiling);

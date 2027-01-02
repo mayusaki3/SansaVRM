@@ -1,5 +1,6 @@
 //! 配布 .svrm の前段検査結果と診断。既存 Model 用 ValidatorResult から独立する。
 
+use super::extensions::ExtensionCapability;
 use sansavrm_core::DiagnosticSeverity;
 use serde::Serialize;
 
@@ -163,6 +164,8 @@ pub struct StageReport {
 pub struct SvrmReadReport {
     pub stages: [StageReport; 8],
     pub diagnostics: Vec<SvrmReadDiagnostic>,
+    /// 固定対応判定の内訳。未検査時は空。
+    pub extension_capabilities: Vec<ExtensionCapability>,
     pub truncated: bool,
     pub preflight_status: PreflightStatus,
     pub full_model_status: FullModelStatus,
@@ -184,6 +187,7 @@ impl SvrmReadReport {
                 coverage: vec![],
             }),
             diagnostics: vec![],
+            extension_capabilities: vec![],
             truncated: false,
             preflight_status: PreflightStatus::Unsupported,
             full_model_status: FullModelStatus::Blocked,

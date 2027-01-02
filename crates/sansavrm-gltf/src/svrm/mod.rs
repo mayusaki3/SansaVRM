@@ -1,6 +1,7 @@
 //! 配布 .svrm バイト列の前段検査。従来の import_gltf と独立する。
 mod accessors;
 mod container;
+mod extensions;
 mod json;
 mod library;
 mod materials;
@@ -8,6 +9,9 @@ mod references;
 mod report;
 mod resources;
 
+pub use extensions::{
+    ExtensionCapability, ExtensionPreflight, ExtensionSemanticReadiness, ExtensionStructure,
+};
 pub use report::*;
 pub use sansavrm_validator::svrm_schema::SvrmInitError;
 use sansavrm_validator::svrm_schema::SvrmSchema;
@@ -147,7 +151,7 @@ impl SvrmReader {
 
     /// 供給された原本だけを検査し、正規化・ファイル読取・完全モデル生成をしない。
     ///
-    /// 拡張一覧・対応判定は未接続のため六段階ゲートは閉じたまま。
+    /// 先行profileの六段階がPASSの場合のみ後段ゲートが成立する。
     pub fn inspect<'a>(&self, input: &'a [u8], limits: &SvrmReadLimits) -> SvrmInspection<'a> {
         let mut report = SvrmReadReport::new(limits.max_diagnostics);
         let parsed = self.inspect_stages(input, limits, &mut report);
@@ -277,6 +281,7 @@ impl SvrmReader {
                 report.pass(Stage::SvrmSchema, vec!["fixed_draft2020_12_root"]);
             }
         }
+        extensions::check(&document, report);
         Some(ParsedSvrm {
             source: input,
             document,

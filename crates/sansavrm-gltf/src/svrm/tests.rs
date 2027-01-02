@@ -4,16 +4,26 @@ use base64::{Engine as _, engine::general_purpose::STANDARD};
 use sha2::{Digest, Sha256};
 use std::path::Path;
 
-/// P1B02-B2-UNIT-009: 既存契約108件の初期段階期待を実APIで確認。
+/// P1B02-B3-UNIT-005（B2-UNIT-009継続）: 既存GLB118件を実APIで確認。
 /// 全フィールドの契約照合・二度観測はPythonランナーを正とする。
 #[test]
-fn p1b02_b2_unit_009_native_reader_cases() {
+fn p1b02_b3_unit_005_native_reader_cases() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let reader = SvrmReader::new().unwrap();
     let mut count = 0;
     for name in [
-        "glb", "json", "gltf_01", "gltf_02", "gltf_03", "gltf_04", "gltf_05", "gltf_06", "gltf_07",
-        "schema", "limit",
+        "glb",
+        "json",
+        "gltf_01",
+        "gltf_02",
+        "gltf_03",
+        "gltf_04",
+        "gltf_05",
+        "gltf_06",
+        "gltf_07",
+        "schema",
+        "limit",
+        "extension",
     ] {
         let file = root.join(format!("tests/validator/p1b02/{name}.json"));
         let group: Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
@@ -90,9 +100,20 @@ fn p1b02_b2_unit_009_native_reader_cases() {
                 assert_eq!(parsed.source(), data.as_slice(), "{id}");
                 assert!(!parsed.chunks().is_empty(), "{id}");
             }
-            assert!(inspection.into_prevalidated().is_err(), "{id}");
+            assert_eq!(
+                serde_json::to_value(report.full_model_status).unwrap(),
+                expected["full_model_status"],
+                "{id}"
+            );
+            assert_eq!(report.outcome(Stage::Model), StageOutcome::NotRun, "{id}");
+            assert_eq!(report.outcome(Stage::Physics), StageOutcome::NotRun, "{id}");
+            let actual = inspection.into_prevalidated();
+            assert_eq!(actual.is_ok(), expected["gate"].as_bool().unwrap(), "{id}");
+            if let Ok(validated) = actual {
+                assert_eq!(validated.parsed().source(), data.as_slice(), "{id}");
+            }
             count += 1;
         }
     }
-    assert_eq!(count, 108);
+    assert_eq!(count, 118);
 }
