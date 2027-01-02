@@ -191,3 +191,99 @@ pub(super) fn parse(bytes: &[u8], limits: &SvrmReadLimits) -> Result<Value, Fail
     }
     Ok(value)
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use serde::de::{
+        Deserializer,
+        value::{
+            BytesDeserializer, Error as ValueError, F64Deserializer, StringDeserializer,
+            UnitDeserializer,
+        },
+    };
+    use serde_json::json;
+
+    /// Serde Visitor単体で利用する、通常の初期状態。
+    fn seed<'a, 'b>(budget: &'a mut Budget<'b>) -> Seed<'a, 'b> {
+        Seed {
+            budget,
+            depth: 1,
+            path: String::new(),
+        }
+    }
+
+    /// P1B02-B6C-UNIT-002: 実JSONパーサとSerde Visitor各入口の契約を区別して確認。
+    #[test]
+    fn p1b02_b6c_unit_002_json_visitor() {
+        let limits = SvrmReadLimits {
+            max_json_depth: 3,
+            max_json_entries: 4,
+            ..Default::default()
+        };
+        let input = br#"{"k":[null,-1,2.5]}"#;
+        assert_eq!(parse(input, &limits).unwrap(), json!({"k":[null,-1,2.5]}));
+        let shallow = SvrmReadLimits {
+            max_json_depth: 2,
+            ..limits.clone()
+        };
+        let (outcome, diagnostic) = parse(input, &shallow).unwrap_err();
+        assert_eq!(outcome, StageOutcome::LimitExceeded);
+        let limit = diagnostic.limit.unwrap();
+        assert_eq!(
+            (limit.name, limit.ceiling, limit.measured),
+            ("max_json_depth", 2, 3)
+        );
+        let tight = SvrmReadLimits {
+            max_json_entries: 3,
+            ..limits.clone()
+        };
+        let (outcome, diagnostic) = parse(input, &tight).unwrap_err();
+        assert_eq!(outcome, StageOutcome::LimitExceeded);
+        let limit = diagnostic.limit.unwrap();
+        assert_eq!(
+            (limit.name, limit.ceiling, limit.measured),
+            ("max_json_entries", 3, 4)
+        );
+        for (bytes, code) in [
+            (&br#"{"n":1e999}"#[..], "READ_JSON_NUMBER"),
+            (&br#"{"s":"\uZZZZ"}"#[..], "READ_JSON_SYNTAX"),
+            (&[0xff][..], "READ_JSON_ENCODING"),
+            (&br#"{"x":0,"\u0078":1}"#[..], "READ_JSON_DUPLICATE_KEY"),
+        ] {
+            let (outcome, d) = parse(bytes, &limits).unwrap_err();
+            assert_eq!(
+                (outcome, d.stage, d.code),
+                (StageOutcome::Fail, Stage::Json, code)
+            );
+            if code == "READ_JSON_DUPLICATE_KEY" {
+                assert_eq!(d.location.json_pointer.as_deref(), Some("/x"));
+            }
+        }
+        // 独立serde value deserializerによるVisitor単体。実JSONのdeserialize_anyとは異なる。
+        let mut budget = Budget {
+            limits: &limits,
+            entries: 0,
+            failure: None,
+        };
+        let d = StringDeserializer::<ValueError>::new("owned".into());
+        assert_eq!(seed(&mut budget).deserialize(d).unwrap(), json!("owned"));
+        let d = UnitDeserializer::<ValueError>::new();
+        assert_eq!(
+            d.deserialize_option(seed(&mut budget)).unwrap(),
+            Value::Null
+        );
+        let d = BytesDeserializer::<ValueError>::new(b"not a JSON value");
+        let error = seed(&mut budget).deserialize(d).unwrap_err();
+        assert!(error.to_string().contains("expected JSON value"));
+        for non_finite in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let d = F64Deserializer::<ValueError>::new(non_finite);
+            assert_eq!(
+                seed(&mut budget).deserialize(d).unwrap_err().to_string(),
+                "number out of range"
+            );
+        }
+        assert_eq!(budget.entries, 0);
+        assert!(budget.failure.is_none());
+    }
+}

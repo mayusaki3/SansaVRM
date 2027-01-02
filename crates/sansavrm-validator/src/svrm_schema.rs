@@ -310,3 +310,24 @@ mod tests {
         assert_eq!(retriever.0.load(Ordering::Relaxed), 1);
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+
+    /// P1B02-B6C-UNIT-007: 同数でも固定名が不足した試験用複製を拒否。
+    #[test]
+    fn p1b02_b6c_unit_007_inventory_identity() {
+        let mut sources = fixed_sources().unwrap();
+        let removed = sources.remove("defs.schema.json").unwrap();
+        sources.insert("replacement.schema.json", removed);
+        assert_eq!(sources.len(), SOURCES.len());
+        let retriever = DenyRetriever::default();
+        let mut meta = 0;
+        let result = prepare_registry(&sources, &retriever, || meta += 1);
+        let error = result.err().expect("same count is not the fixed inventory");
+        assert_eq!(error.to_string(), "missing schema: defs.schema.json");
+        assert_eq!(meta, 1);
+        assert_eq!(retriever.0.load(Ordering::Relaxed), 0);
+    }
+}

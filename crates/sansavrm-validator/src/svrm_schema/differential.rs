@@ -173,3 +173,31 @@ mod coverage_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+
+    /// P1B02-B6C-UNIT-008: 固定SchemaにないpropertyNamesも実ライブラリ診断で
+    /// 補助平坦化関数を検証。ここでの最小Schemaは製品固定登録と独立。
+    #[test]
+    fn p1b02_b6c_unit_008_property_names_diagnostic() {
+        let schema = json!({"$schema":DRAFT,"type":"object","propertyNames":{"pattern":"^good"}});
+        let validator = jsonschema::draft202012::options()
+            .with_retriever(DenyRetriever::default())
+            .build(&schema)
+            .unwrap();
+        let valid = json!({"goodName":1});
+        assert!(validator.is_valid(&valid));
+        assert_eq!(validator.iter_errors(&valid).count(), 0);
+        let invalid = json!({"wrongName":1});
+        assert!(!validator.is_valid(&invalid));
+        let mut output = Vec::new();
+        for error in validator.iter_errors(&invalid) {
+            diagnostic(&error, &mut output);
+        }
+        assert_eq!(output.len(), 2);
+        assert_eq!(output[0], json!({"path":"","keyword":"propertyNames"}));
+        assert_eq!(output[1], json!({"path":"","keyword":"pattern"}));
+    }
+}

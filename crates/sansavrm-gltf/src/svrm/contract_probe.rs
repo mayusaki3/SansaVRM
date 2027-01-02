@@ -420,3 +420,35 @@ mod coverage_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+
+    /// P1B02-B6C-UNIT-006: 実集約の予算変換境界と打切り後イベント。
+    #[test]
+    fn p1b02_b6c_unit_006_probe_budget() {
+        let events =
+            vec![json!({"code":"READ_GLTF_INDEX","severity":"Error","path":"/nodes/0/mesh"}); 4];
+        let output =
+            observe(&json!({"operation":"report_aggregator","max_diagnostics":1,"emitted":events}))
+                .unwrap();
+        assert_eq!(output["outcome"], "LIMIT_EXCEEDED");
+        assert_eq!(output["preflight_status"], "INVALID");
+        assert_eq!(output["truncated"], true);
+        assert_eq!(output["diagnostics"].as_array().unwrap().len(), 1);
+        assert_eq!(output["diagnostics"][0]["code"], "READ_RESOURCE_LIMIT");
+        assert_eq!(output["diagnostics"][0]["limit"]["measured"], 2);
+        let result = observe(
+            &json!({"operation":"report_aggregator","max_diagnostics":u64::MAX,"emitted":[]}),
+        );
+        if usize::try_from(u64::MAX).is_ok() {
+            let output = result.unwrap();
+            assert_eq!(output["outcome"], "PASS");
+            assert_eq!(output["truncated"], false);
+            assert_eq!(output["diagnostics"], json!([]));
+        } else {
+            assert!(result.is_err());
+        }
+    }
+}

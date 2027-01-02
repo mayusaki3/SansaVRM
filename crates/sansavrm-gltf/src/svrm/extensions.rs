@@ -667,3 +667,60 @@ mod tests {
         assert_eq!(report.outcome(Stage::Capability), StageOutcome::NotRun);
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use crate::svrm::PreflightStatus;
+    use serde_json::json;
+
+    /// P1B02-B6C-UNIT-004: 空拡張名と、正規の診断打切り経由での前提条件。
+    #[test]
+    fn p1b02_b6c_unit_004_manifest_preconditions() {
+        let malformed = json!({"extensionsUsed":[],"extensionsRequired":[],"extensions":{"":{}}});
+        let d = manifest(&malformed)
+            .err()
+            .expect("empty extension name must fail");
+        assert_eq!(d.stage, Stage::ExtensionManifest);
+        assert_eq!(d.code, "READ_GLTF_STRUCTURE");
+        assert_eq!(d.location.json_pointer.as_deref(), Some("/extensions"));
+        let document = json!({"extensionsUsed":["TEST_optional"],"extensionsRequired":[],
+            "extensions":{"TEST_optional":{}}});
+        let mut report = SvrmReadReport::new(1);
+        // 先行glTF検査が診断を複数発行し、独立Schemaが合格する場合。
+        for path in ["/nodes/0/mesh", "/nodes/1/mesh"] {
+            report.issue(
+                StageOutcome::Fail,
+                SvrmReadDiagnostic::new(
+                    Stage::GltfStandard,
+                    "READ_GLTF_INDEX",
+                    Location::json(path),
+                    "invalid index",
+                ),
+            );
+        }
+        report.pass(Stage::SvrmSchema, vec![]);
+        assert!(report.truncated);
+        check(&document, &mut report);
+        report.finish();
+        assert_eq!(
+            report.outcome(Stage::ExtensionManifest),
+            StageOutcome::NotRun
+        );
+        assert_eq!(report.outcome(Stage::Capability), StageOutcome::NotRun);
+        assert!(report.extension_capabilities.is_empty());
+        assert_eq!(report.preflight_status, PreflightStatus::Invalid);
+        assert_eq!(report.diagnostics[0].code, "READ_RESOURCE_LIMIT");
+        // 同じ拡張入力の通常経路は任意拡張を保持する。
+        let mut report = SvrmReadReport::new(1);
+        report.pass(Stage::SvrmSchema, vec![]);
+        report.pass(Stage::GltfStandard, vec![]);
+        check(&document, &mut report);
+        assert_eq!(report.outcome(Stage::ExtensionManifest), StageOutcome::Pass);
+        assert_eq!(report.outcome(Stage::Capability), StageOutcome::Pass);
+        assert_eq!(
+            report.extension_capabilities[0].preflight,
+            ExtensionPreflight::Preserved
+        );
+    }
+}

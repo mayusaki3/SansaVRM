@@ -336,3 +336,54 @@ mod tests {
         assert_eq!(report.full_model_status, FullModelStatus::NotRun);
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+
+    /// P1B02-B6C-UNIT-005: 打切り済みでも追加診断の優先度を集約し、
+    /// 既存の打切り証跡を上書きしない。
+    #[test]
+    fn p1b02_b6c_unit_005_after_truncation() {
+        let mut report = SvrmReadReport::new(1);
+        for _ in 0..2 {
+            let mut diagnostic = SvrmReadDiagnostic::new(
+                Stage::Capability,
+                "READ_OPTIONAL_EXTENSION_PRESERVED",
+                Location::json("/extensionsUsed"),
+                "optional",
+            );
+            diagnostic.severity = DiagnosticSeverity::Info;
+            report.issue(StageOutcome::Pass, diagnostic);
+        }
+        assert!(report.truncated);
+        report.finish();
+        assert_eq!(report.preflight_status, PreflightStatus::LimitExceeded);
+        assert_eq!(report.diagnostics[0].limit.as_ref().unwrap().measured, 2);
+        let actual = serde_json::to_value(&report.diagnostics).unwrap();
+        for (outcome, stage, code, expected) in [
+            (
+                StageOutcome::Fail,
+                Stage::GltfStandard,
+                "READ_GLTF_INDEX",
+                PreflightStatus::Invalid,
+            ),
+            (
+                StageOutcome::Error,
+                Stage::SvrmSchema,
+                "READ_INTERNAL_ERROR",
+                PreflightStatus::Error,
+            ),
+        ] {
+            report.issue(
+                outcome,
+                SvrmReadDiagnostic::new(stage, code, Location::default(), "late diagnostic"),
+            );
+            report.finish();
+            assert_eq!(report.outcome(stage), outcome);
+            assert_eq!(report.preflight_status, expected);
+            assert_eq!(report.full_model_status, FullModelStatus::Blocked);
+            assert_eq!(serde_json::to_value(&report.diagnostics).unwrap(), actual);
+        }
+    }
+}

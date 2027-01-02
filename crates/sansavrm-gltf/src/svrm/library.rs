@@ -140,3 +140,84 @@ mod tests {
         assert!(report.diagnostics.is_empty());
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use serde_json::json;
+
+    /// P1B02-B6C-UNIT-001: 実デシリアライズと実Validate診断の変換。
+    /// 先行参照検査とは別の段階単体。全体のglTF合格を意味しない。
+    #[test]
+    fn p1b02_b6c_unit_001_library_diagnostics() {
+        for (document, code, message) in [
+            (
+                json!({"asset":false}),
+                "READ_GLTF_STRUCTURE",
+                "gltf-json deserialize:",
+            ),
+            (
+                json!({"asset":{"version":"2.0"},"cameras":[{"type":"perspective"}]}),
+                "READ_GLTF_STRUCTURE",
+                "gltf-json Missing: cameras[0]",
+            ),
+            (
+                json!({"asset":{"version":"2.0"},"cameras":[{"type":"unknown",
+                "perspective":{"yfov":1,"znear":0.1}}]}),
+                "READ_GLTF_VALUE",
+                "gltf-json Invalid: cameras[0]",
+            ),
+            (
+                json!({"asset":{"version":"2.0"},"scene":1,"scenes":[{"nodes":[]}]}),
+                "READ_GLTF_INDEX",
+                "gltf-json IndexOutOfBounds: scene",
+            ),
+        ] {
+            let before = document.clone();
+            let mut report = SvrmReadReport::new(8);
+            check(&document, &mut report);
+            assert_eq!(document, before);
+            assert_eq!(report.outcome(Stage::GltfStandard), StageOutcome::Fail);
+            assert_eq!(
+                report.diagnostics.len(),
+                1,
+                "{document}: {:?}",
+                report.diagnostics
+            );
+            let d = &report.diagnostics[0];
+            assert_eq!((d.stage, d.code), (Stage::GltfStandard, code));
+            assert!(d.message.starts_with(message), "{d:?}");
+            assert_eq!(d.location, Location::default());
+        }
+        // 必須未知拡張だけを引き渡す。同時発生した実Missingは保持する。
+        let document = json!({"asset":{"version":"2.0"},
+            "extensionsRequired":["TEST_unknown"],"extensionsUsed":["TEST_unknown"],
+            "cameras":[{"type":"orthographic"}]});
+        let mut report = SvrmReadReport::new(8);
+        check(&document, &mut report);
+        assert_eq!(report.diagnostics.len(), 1);
+        assert_eq!(report.diagnostics[0].code, "READ_GLTF_STRUCTURE");
+        assert!(
+            report.diagnostics[0]
+                .message
+                .starts_with("gltf-json Missing: cameras[0]")
+        );
+        // USize64の実検査。64bitではu64値が表現可能、32bitではOversize。
+        let document = json!({"asset":{"version":"2.0"},"buffers":[{"byteLength":u64::MAX}]});
+        let mut report = SvrmReadReport::new(8);
+        check(&document, &mut report);
+        if usize::try_from(u64::MAX).is_ok() {
+            assert!(report.diagnostics.is_empty());
+            assert_eq!(report.outcome(Stage::GltfStandard), StageOutcome::NotRun);
+        } else {
+            assert_eq!(report.diagnostics.len(), 1);
+            assert_eq!(report.diagnostics[0].code, "READ_BUFFER_RANGE");
+            assert!(
+                report.diagnostics[0]
+                    .message
+                    .starts_with("gltf-json Oversize: buffers[0]")
+            );
+            assert_eq!(report.outcome(Stage::GltfStandard), StageOutcome::Fail);
+        }
+    }
+}

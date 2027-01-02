@@ -140,3 +140,53 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+    use crate::svrm::{Stage, StageOutcome};
+    use serde_json::json;
+
+    /// P1B02-B6C-UNIT-003: 数値・texCoord・列挙・任意textureの実境界。
+    #[test]
+    fn p1b02_b6c_unit_003_material_boundaries() {
+        let original = json!({"materials":[{"emissiveFactor":[0,0.5,1],"alphaCutoff":0,
+            "pbrMetallicRoughness":{"metallicFactor":0,"roughnessFactor":1,
+                "baseColorFactor":[1,1,1,1],"baseColorTexture":{"index":0,"texCoord":0}},
+            "emissiveTexture":{"index":0,"texCoord":u32::MAX},
+            "normalTexture":{"index":0,"scale":-1},"occlusionTexture":{"index":0,"strength":1}}],
+            "textures":[{"source":0}],"samplers":[{"magFilter":9728,"minFilter":9984,"wrapS":33071,"wrapT":33648}]});
+        check(&original).unwrap();
+        for (path, value) in [
+            ("/materials/0/alphaCutoff", json!(-0.1)),
+            ("/materials/0/normalTexture/scale", json!(1e40)),
+            ("/materials/0/normalTexture/scale", json!("1")),
+            ("/materials/0/emissiveFactor/2", json!(1.1)),
+            (
+                "/materials/0/pbrMetallicRoughness/metallicFactor",
+                json!(-0.1),
+            ),
+            (
+                "/materials/0/pbrMetallicRoughness/roughnessFactor",
+                json!(1.1),
+            ),
+            (
+                "/materials/0/emissiveTexture/texCoord",
+                json!(u64::from(u32::MAX) + 1),
+            ),
+            ("/materials/0/emissiveTexture/texCoord", json!(null)),
+            ("/materials/0/occlusionTexture/strength", json!(-1)),
+            ("/samplers/0/wrapT", json!(0)),
+            ("/samplers/0/minFilter", json!("9984")),
+        ] {
+            let mut document = original.clone();
+            *document.pointer_mut(path).unwrap() = value;
+            let (outcome, d) = check(&document).unwrap_err();
+            assert_eq!(
+                (outcome, d.stage, d.code),
+                (StageOutcome::Fail, Stage::GltfStandard, "READ_GLTF_VALUE")
+            );
+            assert_eq!(d.location.json_pointer.as_deref(), Some(path));
+        }
+    }
+}
